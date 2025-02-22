@@ -17,7 +17,8 @@ import OpenAPIRuntime
 
     for content in messagesResponse.content {
         switch content {
-        case .ToolUseContent(.ComputerToolUse(let computerToolUse)):
+        case .tool_use(.ComputerToolUse(let computerToolUse)):
+//        case .ToolUseContent(.ComputerToolUse(let computerToolUse)):
             customDump(computerToolUse.input)
         // dump(computerToolUse.input)
         // print(computerToolUse.input)
