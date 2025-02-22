@@ -28,10 +28,10 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-openapi-runtime", from: "1.7.0"),
         .package(url: "https://github.com/apple/swift-openapi-urlsession", from: "1.0.0"),
         .package(url: "https://github.com/swift-server/swift-openapi-async-http-client", from: "1.0.0"),
+        .package(url: "https://github.com/pointfreeco/swift-custom-dump", from: "1.3.3"),
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
+
         .target(
             name: "AnthropicAPI",
             dependencies: [
@@ -41,8 +41,15 @@ let package = Package(
         ),
         .testTarget(
             name: "AnthropicAPITests",
-            dependencies: ["AnthropicAPI"]
+            dependencies: [
+                "AnthropicAPI",
+                .product(name: "CustomDump", package: "swift-custom-dump"),
+            ],
+            resources: [
+                .copy("Resources")
+            ]
         ),
+
         .target(
             name: "AnthropicAPI_AHC",
             dependencies: [
@@ -50,10 +57,10 @@ let package = Package(
                 .product(name: "OpenAPIAsyncHTTPClient", package: "swift-openapi-async-http-client"),
             ]
         ),
-        .executableTarget(name: "Prepare"),
         .testTarget(
             name: "AnthropicAPI_AHCTests",
             dependencies: ["AnthropicAPI_AHC"]
         ),
+        .executableTarget(name: "Prepare"),
     ]
 )

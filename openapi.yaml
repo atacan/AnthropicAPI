@@ -9,6 +9,7 @@ servers:
 paths:
   /messages:
     post:
+      operationId: messagesCreate
       tags:
         - Messages
       summary: Create a chat completion
@@ -206,7 +207,7 @@ paths:
                               enum: [text]
                             text:
                               type: string
-                        - $ref: '#/components/schemas/ToolUse'
+                        - $ref: '#/components/schemas/ToolUseContent'
                   model:
                     type: string
                     minLength: 1
@@ -550,7 +551,12 @@ components:
                   - $ref: '#/components/schemas/ToolResultTextContent'
                   - $ref: '#/components/schemas/ToolResultImageContent'
 
-    ToolUse:
+    ToolUseContent:
+      oneOf:
+        - $ref: '#/components/schemas/ComputerToolUse'
+        - $ref: '#/components/schemas/GenericToolUse'
+
+    GenericToolUse:
       type: object
       required:
         - type
@@ -569,7 +575,7 @@ components:
         input:
           type: object
 
-    ToolUseContent:
+    ComputerToolUse:
       type: object
       required:
         - type
@@ -577,24 +583,93 @@ components:
         - name
         - input
       properties:
-        id:
-          type: string
-        input:
-          type: object
-        name:
-          type: string
-          minLength: 1
-          maxLength: 64
         type:
           type: string
           enum: [tool_use]
-        cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+        id:
+          type: string
+        name:
+          type: string
+          enum: [computer]
+        input:
+          $ref: '#/components/schemas/ComputerToolUseInput'
+
+    ComputerToolUseInput:
+      oneOf:
+        - $ref: '#/components/schemas/ComputerToolUseInputMouseMove'
+        - $ref: '#/components/schemas/ComputerToolUseInputLeftClick'
+        - $ref: '#/components/schemas/ComputerToolUseInputType'
+        - $ref: '#/components/schemas/ComputerToolUseInputKey'
+        - $ref: '#/components/schemas/ComputerToolUseInputScreenshot'
+      discriminator:
+        propertyName: action
+        mapping:
+          mouse_move: '#/components/schemas/ComputerToolUseInputMouseMove'
+          left_click: '#/components/schemas/ComputerToolUseInputLeftClick'
+          type: '#/components/schemas/ComputerToolUseInputType'
+          key: '#/components/schemas/ComputerToolUseInputKey'
+          screenshot: '#/components/schemas/ComputerToolUseInputScreenshot'
+
+    ComputerToolUseInputMouseMove:
+      type: object
+      required:
+        - action
+        - coordinate
+      properties:
+        action:
+          type: string
+          enum: [mouse_move]
+        coordinate:
+          type: array
+          items:
+            type: integer
+          minItems: 2
+          maxItems: 2
+          description: "Coordinates for mouse movement (e.g. [x, y])."
+
+    ComputerToolUseInputLeftClick:
+      type: object
+      required:
+        - action
+      properties:
+        action:
+          type: string
+          enum: [left_click]
+
+    ComputerToolUseInputType:
+      type: object
+      required:
+        - action
+        - text
+      properties:
+        action:
+          type: string
+          enum: [type]
+        text:
+          type: string
+          description: "Text to be input/typed."
+
+    ComputerToolUseInputKey:
+      type: object
+      required:
+        - action
+        - text
+      properties:
+        action:
+          type: string
+          enum: [key]
+        text:
+          type: string
+          description: "The key pressed (for example, 'Return')."
+
+    ComputerToolUseInputScreenshot:
+      type: object
+      required:
+        - action
+      properties:
+        action:
+          type: string
+          enum: [screenshot]
 
     Tool:
       oneOf:
