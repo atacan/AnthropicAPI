@@ -36,5 +36,5 @@ download-openapi:
 generate-openapi:
 	swift run swift-openapi-generator generate \
 		--output-directory Sources/AnthropicAPI_AHC/GeneratedSources \
-		--config Sources/AnthropicAPI_AHC/openapi-generator-config.yaml \
+		--config ./openapi-generator-config.yaml \
 		./openapi.yaml

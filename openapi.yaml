@@ -206,7 +206,7 @@ paths:
                               enum: [text]
                             text:
                               type: string
-                        - $ref: '#/components/schemas/ToolCall'
+                        - $ref: '#/components/schemas/ToolUse'
                   model:
                     type: string
                     minLength: 1
@@ -364,6 +364,8 @@ components:
         type: integer
 
   schemas:
+  # Input
+
     Message:
       type: object
       required:
@@ -378,184 +380,230 @@ components:
             - type: string
             - type: array
               items:
-                type: object
-                required:
-                  - type  
+                $ref: '#/components/schemas/ContentElement'
+    
+    ContentElement:
+      type: object
+      required:
+        - type
+      oneOf:
+        - $ref: '#/components/schemas/TextContent'
+        - $ref: '#/components/schemas/ImageContent'
+        - $ref: '#/components/schemas/ToolUseContent'
+        - $ref: '#/components/schemas/ToolResultContent'
+        - $ref: '#/components/schemas/DocumentContent'
+      discriminator:
+        propertyName: type
+        mapping:
+          text: '#/components/schemas/TextContent'
+          image: '#/components/schemas/ImageContent'
+          tool_use: '#/components/schemas/ToolUseContent'
+          tool_result: '#/components/schemas/ToolResultContent'
+          document: '#/components/schemas/DocumentContent'
+
+    TextContent:
+      type: object
+      required:
+        - type
+        - text
+      properties:
+        type:
+          type: string
+          enum: [text]
+        text:
+          type: string
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+          minLength: 1
+
+    ImageContent:
+      type: object
+      required:
+        - type
+        - source
+      properties:
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+        type:
+          type: string
+          enum: [image]
+        source:
+          type: object
+          required:
+            - type
+            - media_type
+            - data
+          properties:
+            type:
+              type: string
+              enum: [base64]
+            media_type:
+              type: string
+              enum: [image/jpeg, image/png, image/gif, image/webp]
+            data:
+              type: string
+
+    DocumentContent:
+      type: object
+      required:
+        - type
+        - source
+      properties:
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+        type:
+          type: string
+          enum: [document]
+        source:
+          type: object
+          required:
+            - type
+            - media_type
+            - data
+          properties:
+            type:
+              type: string
+              enum: [base64]
+            media_type:
+              type: string
+              enum: [application/pdf]
+            data:
+              type: string
+
+    ToolResultTextContent:
+      type: object
+      required:
+        - type
+        - text
+      properties:
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+        type:
+          type: string
+          enum: [text]
+        text:
+          type: string
+          minLength: 1
+
+    ToolResultImageContent:
+      type: object
+      required:
+        - type
+        - media_type
+        - data
+      properties:
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+        type:
+          type: string
+          enum: [base64]
+        media_type:
+          type: string
+          enum: [image/jpeg, image/png, image/gif, image/webp]
+        data:
+          type: string
+
+    ToolResultContent:
+      type: object
+      required:
+        - type
+        - tool_use_id
+      properties:
+        type:
+          type: string
+          enum: [tool_result]
+        tool_use_id:
+          type: string
+        is_error:
+          type: boolean
+        content:
+          oneOf:
+            - type: string
+            - type: array
+              items:
                 oneOf:
-                  # Text Content
-                  - type: object
-                    required:
-                      - type
-                      - text
-                    properties:
-                      cache_control:
-                        type: object
-                        nullable: true
-                        properties:
-                          type:
-                            type: string
-                            enum: [ephemeral]
-                      type:
-                        type: string
-                        enum: [text]
-                      text:
-                        type: string
-                        minLength: 1
+                  - $ref: '#/components/schemas/ToolResultTextContent'
+                  - $ref: '#/components/schemas/ToolResultImageContent'
 
-                  # Image Content
-                  - type: object
-                    required:
-                      - type
-                      - source
-                    properties:
-                      cache_control:
-                        type: object
-                        nullable: true
-                        properties:
-                          type:
-                            type: string
-                            enum: [ephemeral]
-                      type:
-                        type: string
-                        enum: [image]
-                      source:
-                        type: object
-                        required:
-                          - type
-                          - media_type
-                          - data
-                        properties:
-                          type:
-                            type: string
-                            enum: [base64]
-                          media_type:
-                            type: string
-                            enum: [image/jpeg, image/png, image/gif, image/webp]
-                          data:
-                            type: string
+    ToolUse:
+      type: object
+      required:
+        - type
+        - id
+        - name
+        - input
+      properties:
+        type:
+          type: string
+          enum: [tool_use]
+        id:
+          type: string
+        name:
+          type: string
+          minLength: 1
+        input:
+          type: object
 
-                  # Tool Use Content
-                  - type: object
-                    required:
-                      - type
-                      - id
-                      - name
-                      - input
-                    properties:
-                      cache_control:
-                        type: object
-                        nullable: true
-                        properties:
-                          type:
-                            type: string
-                            enum: [ephemeral]
-                      type:
-                        type: string
-                        enum: [tool_use]
-                      id:
-                        type: string
-                      name:
-                        type: string
-                        minLength: 1
-                        maxLength: 64
-                      input:
-                        type: object
-
-                  # Tool Result Content
-                  - type: object
-                    required:
-                      - type
-                      - tool_use_id
-                    properties:
-                      type:
-                        type: string
-                        enum: [tool_result]
-                      tool_use_id:
-                        type: string
-                      is_error:
-                        type: boolean
-                      content:
-                        oneOf:
-                          - type: string
-                          - type: array
-                            items:
-                              oneOf:
-                                # Text Content
-                                - type: object
-                                  required:
-                                    - type
-                                    - text
-                                  properties:
-                                    cache_control:
-                                      type: object
-                                      nullable: true
-                                      properties:
-                                        type:
-                                          type: string
-                                          enum: [ephemeral]
-                                    type:
-                                      type: string
-                                      enum: [text]
-                                    text:
-                                      type: string
-                                      minLength: 1
-                                
-                                # Image Content
-                                - type: object
-                                  required:
-                                    - type
-                                    - media_type
-                                    - data
-                                  properties:
-                                    cache_control:
-                                      type: object
-                                      nullable: true
-                                      properties:
-                                        type:
-                                          type: string
-                                          enum: [ephemeral]
-                                    type:
-                                      type: string
-                                      enum: [base64]
-                                    media_type:
-                                      type: string
-                                      enum: [image/jpeg, image/png, image/gif, image/webp]
-                                    data:
-                                      type: string
-
-                  # Document Content
-                  - type: object
-                    required:
-                      - type
-                      - source
-                    properties:
-                      cache_control:
-                        type: object
-                        nullable: true
-                        properties:
-                          type:
-                            type: string
-                            enum: [ephemeral]
-                      type:
-                        type: string
-                        enum: [document]
-                      source:
-                        type: object
-                        required:
-                          - type
-                          - media_type
-                          - data
-                        properties:
-                          type:
-                            type: string
-                            enum: [base64]
-                          media_type:
-                            type: string
-                            enum: [application/pdf]
-                          data:
-                            type: string
+    ToolUseContent:
+      type: object
+      required:
+        - type
+        - id
+        - name
+        - input
+      properties:
+        id:
+          type: string
+        input:
+          type: object
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+        type:
+          type: string
+          enum: [tool_use]
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
 
     Tool:
+      oneOf:
+        - $ref: '#/components/schemas/GenericTool'
+        - $ref: '#/components/schemas/ComputerUseTool_20241022'
+        - $ref: '#/components/schemas/BashTool_20241022'
+        - $ref: '#/components/schemas/TextEditorTool_20241022'
+
+    GenericTool:
       type: object
       required:
         - name
@@ -588,25 +636,72 @@ components:
               type: string
               enum: [ephemeral]
 
-    ToolCall:
+    ComputerUseTool_20241022:
       type: object
       required:
         - type
-        - id
-        - name
-        - input
       properties:
-        type:
-          type: string
-          enum: [tool_use]
-        id:
-          type: string
+        display_height_px:
+          type: integer
+          minimum: 2
+        display_width_px:
+          type: integer
+          minimum: 2
         name:
           type: string
-          minLength: 1
-        input:
+          enum: [computer]
+        type:
+          type: string
+          enum: [computer_20241022]
+        cache_control:
           type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+        display_number:
+          type: integer
+          minimum: 1
+    
+    BashTool_20241022:
+      type: object
+      required:
+        - type
+      properties:
+        name:
+          type: string
+          enum: [bash]
+        type:
+          type: string
+          enum: [bash_20241022]
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
 
+    TextEditorTool_20241022:
+      type: object
+      required:
+        - type
+      properties:
+        name:
+          type: string
+          enum: [text_editor]
+        type:
+          type: string
+          enum: [text_editor_20241022]
+        cache_control:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [ephemeral]
+          
     Error:
       type: object
       required:
