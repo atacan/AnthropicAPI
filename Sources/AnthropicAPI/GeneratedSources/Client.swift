@@ -148,7 +148,7 @@ public struct Client: APIProtocol {
                     switch chosenContentType {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
-                            Operations.messagesCreate.Output.Ok.Body.jsonPayload.self,
+                            Components.Schemas.MessagesResponse.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)

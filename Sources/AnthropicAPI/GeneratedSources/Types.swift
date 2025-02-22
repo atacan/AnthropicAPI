@@ -62,6 +62,95 @@ public enum Servers {
 public enum Components {
     /// Types generated from the `#/components/schemas` section of the OpenAPI document.
     public enum Schemas {
+        /// A system prompt providing context and instructions to Claude, such as specifying a particular goal or role. Can be provided either as a simple string or as a structured object with cache control options.
+        ///
+        /// - Remark: Generated from `#/components/schemas/SystemPrompt`.
+        @frozen public enum SystemPrompt: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/SystemPrompt/case1`.
+            case case1(Swift.String)
+            /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2`.
+            public struct Case2Payload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control`.
+                public struct cache_controlPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control/type`.
+                    @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case ephemeral = "ephemeral"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control/type`.
+                    public var _type: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload._typePayload?
+                    /// Creates a new `cache_controlPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - _type:
+                    public init(_type: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload._typePayload? = nil) {
+                        self._type = _type
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case _type = "type"
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control`.
+                public var cache_control: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload?
+                /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/type`.
+                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                    case text = "text"
+                }
+                /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/type`.
+                public var _type: Components.Schemas.SystemPrompt.Case2Payload._typePayload
+                /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/text`.
+                public var text: Swift.String
+                /// Creates a new `Case2Payload`.
+                ///
+                /// - Parameters:
+                ///   - cache_control:
+                ///   - _type:
+                ///   - text:
+                public init(
+                    cache_control: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload? = nil,
+                    _type: Components.Schemas.SystemPrompt.Case2Payload._typePayload,
+                    text: Swift.String
+                ) {
+                    self.cache_control = cache_control
+                    self._type = _type
+                    self.text = text
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case cache_control
+                    case _type = "type"
+                    case text
+                }
+            }
+            /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2`.
+            case case2(Components.Schemas.SystemPrompt.Case2Payload)
+            public init(from decoder: any Decoder) throws {
+                var errors: [any Error] = []
+                do {
+                    self = .case1(try decoder.decodeFromSingleValueContainer())
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .case2(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    type: Self.self,
+                    codingPath: decoder.codingPath,
+                    errors: errors
+                )
+            }
+            public func encode(to encoder: any Encoder) throws {
+                switch self {
+                case let .case1(value):
+                    try encoder.encodeToSingleValueContainer(value)
+                case let .case2(value):
+                    try value.encode(to: encoder)
+                }
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/Message`.
         public struct Message: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/Message/role`.
@@ -1270,6 +1359,223 @@ public enum Components {
                 case cache_control
             }
         }
+        /// - Remark: Generated from `#/components/schemas/LLMModel`.
+        @frozen public enum LLMModel: String, Codable, Hashable, Sendable, CaseIterable {
+            case claude_hyphen_3_hyphen_5_hyphen_sonnet_hyphen_20241022 = "claude-3-5-sonnet-20241022"
+        }
+        /// - Remark: Generated from `#/components/schemas/MessagesResponse`.
+        public struct MessagesResponse: Codable, Hashable, Sendable {
+            /// Unique object identifier. The format and length of IDs may change over time.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/id`.
+            public var id: Swift.String
+            /// Object type. For Messages, this is always "message".
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/type`.
+            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case message = "message"
+            }
+            /// Object type. For Messages, this is always "message".
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/type`.
+            public var _type: Components.Schemas.MessagesResponse._typePayload
+            /// Conversational role of the generated message. This will always be "assistant".
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/role`.
+            @frozen public enum rolePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case assistant = "assistant"
+            }
+            /// Conversational role of the generated message. This will always be "assistant".
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/role`.
+            public var role: Components.Schemas.MessagesResponse.rolePayload
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload`.
+            @frozen public enum contentPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload/case1`.
+                public struct Case1Payload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload/case1/type`.
+                    @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                        case text = "text"
+                    }
+                    /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload/case1/type`.
+                    public var _type: Components.Schemas.MessagesResponse.contentPayloadPayload.Case1Payload._typePayload?
+                    /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload/case1/text`.
+                    public var text: Swift.String?
+                    /// Creates a new `Case1Payload`.
+                    ///
+                    /// - Parameters:
+                    ///   - _type:
+                    ///   - text:
+                    public init(
+                        _type: Components.Schemas.MessagesResponse.contentPayloadPayload.Case1Payload._typePayload? = nil,
+                        text: Swift.String? = nil
+                    ) {
+                        self._type = _type
+                        self.text = text
+                    }
+                    public enum CodingKeys: String, CodingKey {
+                        case _type = "type"
+                        case text
+                    }
+                }
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload/case1`.
+                case case1(Components.Schemas.MessagesResponse.contentPayloadPayload.Case1Payload)
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/contentPayload/case2`.
+                case ToolUseContent(Components.Schemas.ToolUseContent)
+                public init(from decoder: any Decoder) throws {
+                    var errors: [any Error] = []
+                    do {
+                        self = .case1(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    do {
+                        self = .ToolUseContent(try .init(from: decoder))
+                        return
+                    } catch {
+                        errors.append(error)
+                    }
+                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                        type: Self.self,
+                        codingPath: decoder.codingPath,
+                        errors: errors
+                    )
+                }
+                public func encode(to encoder: any Encoder) throws {
+                    switch self {
+                    case let .case1(value):
+                        try value.encode(to: encoder)
+                    case let .ToolUseContent(value):
+                        try value.encode(to: encoder)
+                    }
+                }
+            }
+            /// Content generated by the model. This is an array of content blocks, each of which has a type that determines its shape.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/content`.
+            public typealias contentPayload = [Components.Schemas.MessagesResponse.contentPayloadPayload]
+            /// Content generated by the model. This is an array of content blocks, each of which has a type that determines its shape.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/content`.
+            public var content: Components.Schemas.MessagesResponse.contentPayload
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/model`.
+            public var model: Components.Schemas.LLMModel
+            /// The reason that we stopped. This may be one of the following values:
+            /// - "end_turn": the model reached a natural stopping point
+            /// - "max_tokens": we exceeded the requested max_tokens or the model's maximum
+            /// - "stop_sequence": one of your provided custom stop_sequences was generated
+            /// - "tool_use": the model invoked one or more tools
+            ///
+            /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the message_start event and non-null otherwise.
+            ///
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/stop_reason`.
+            @frozen public enum stop_reasonPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case end_turn = "end_turn"
+                case max_tokens = "max_tokens"
+                case stop_sequence = "stop_sequence"
+                case tool_use = "tool_use"
+            }
+            /// The reason that we stopped. This may be one of the following values:
+            /// - "end_turn": the model reached a natural stopping point
+            /// - "max_tokens": we exceeded the requested max_tokens or the model's maximum
+            /// - "stop_sequence": one of your provided custom stop_sequences was generated
+            /// - "tool_use": the model invoked one or more tools
+            ///
+            /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the message_start event and non-null otherwise.
+            ///
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/stop_reason`.
+            public var stop_reason: Components.Schemas.MessagesResponse.stop_reasonPayload?
+            /// Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated.
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/stop_sequence`.
+            public var stop_sequence: Swift.String?
+            /// Billing and rate-limit usage.
+            ///
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/usage`.
+            public struct usagePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/usage/input_tokens`.
+                public var input_tokens: Swift.Int
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/usage/cache_creation_input_tokens`.
+                public var cache_creation_input_tokens: Swift.Int
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/usage/cache_read_input_tokens`.
+                public var cache_read_input_tokens: Swift.Int
+                /// - Remark: Generated from `#/components/schemas/MessagesResponse/usage/output_tokens`.
+                public var output_tokens: Swift.Int
+                /// Creates a new `usagePayload`.
+                ///
+                /// - Parameters:
+                ///   - input_tokens:
+                ///   - cache_creation_input_tokens:
+                ///   - cache_read_input_tokens:
+                ///   - output_tokens:
+                public init(
+                    input_tokens: Swift.Int,
+                    cache_creation_input_tokens: Swift.Int,
+                    cache_read_input_tokens: Swift.Int,
+                    output_tokens: Swift.Int
+                ) {
+                    self.input_tokens = input_tokens
+                    self.cache_creation_input_tokens = cache_creation_input_tokens
+                    self.cache_read_input_tokens = cache_read_input_tokens
+                    self.output_tokens = output_tokens
+                }
+                public enum CodingKeys: String, CodingKey {
+                    case input_tokens
+                    case cache_creation_input_tokens
+                    case cache_read_input_tokens
+                    case output_tokens
+                }
+            }
+            /// Billing and rate-limit usage.
+            ///
+            ///
+            /// - Remark: Generated from `#/components/schemas/MessagesResponse/usage`.
+            public var usage: Components.Schemas.MessagesResponse.usagePayload
+            /// Creates a new `MessagesResponse`.
+            ///
+            /// - Parameters:
+            ///   - id: Unique object identifier. The format and length of IDs may change over time.
+            ///   - _type: Object type. For Messages, this is always "message".
+            ///   - role: Conversational role of the generated message. This will always be "assistant".
+            ///   - content: Content generated by the model. This is an array of content blocks, each of which has a type that determines its shape.
+            ///   - model:
+            ///   - stop_reason: The reason that we stopped. This may be one of the following values:
+            ///   - stop_sequence: Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated.
+            ///   - usage: Billing and rate-limit usage.
+            public init(
+                id: Swift.String,
+                _type: Components.Schemas.MessagesResponse._typePayload,
+                role: Components.Schemas.MessagesResponse.rolePayload,
+                content: Components.Schemas.MessagesResponse.contentPayload,
+                model: Components.Schemas.LLMModel,
+                stop_reason: Components.Schemas.MessagesResponse.stop_reasonPayload? = nil,
+                stop_sequence: Swift.String? = nil,
+                usage: Components.Schemas.MessagesResponse.usagePayload
+            ) {
+                self.id = id
+                self._type = _type
+                self.role = role
+                self.content = content
+                self.model = model
+                self.stop_reason = stop_reason
+                self.stop_sequence = stop_sequence
+                self.usage = usage
+            }
+            public enum CodingKeys: String, CodingKey {
+                case id
+                case _type = "type"
+                case role
+                case content
+                case model
+                case stop_reason
+                case stop_sequence
+                case usage
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/Error`.
         public struct _Error: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/Error/type`.
@@ -1668,10 +1974,8 @@ public enum Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/messages/POST/requestBody/json`.
                 public struct jsonPayload: Codable, Hashable, Sendable {
-                    /// The model that will complete your prompt. Must be between 1 and 256 characters.
-                    ///
                     /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/model`.
-                    public var model: Swift.String
+                    public var model: Components.Schemas.LLMModel
                     /// A list of messages comprising the conversation so far.
                     ///
                     /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/messages`.
@@ -1692,99 +1996,8 @@ public enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/stream`.
                     public var stream: Swift.Bool?
-                    /// A system prompt providing context and instructions to Claude, such as specifying a particular goal or role. Can be provided either as a simple string or as a structured object with cache control options.
-                    ///
                     /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system`.
-                    @frozen public enum systemPayload: Codable, Hashable, Sendable {
-                        /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case1`.
-                        case case1(Swift.String)
-                        /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2`.
-                        public struct Case2Payload: Codable, Hashable, Sendable {
-                            /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/cache_control`.
-                            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                                /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/cache_control/type`.
-                                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                                    case ephemeral = "ephemeral"
-                                }
-                                /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/cache_control/type`.
-                                public var _type: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload.cache_controlPayload._typePayload?
-                                /// Creates a new `cache_controlPayload`.
-                                ///
-                                /// - Parameters:
-                                ///   - _type:
-                                public init(_type: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload.cache_controlPayload._typePayload? = nil) {
-                                    self._type = _type
-                                }
-                                public enum CodingKeys: String, CodingKey {
-                                    case _type = "type"
-                                }
-                            }
-                            /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/cache_control`.
-                            public var cache_control: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload.cache_controlPayload?
-                            /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/type`.
-                            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                                case text = "text"
-                            }
-                            /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/type`.
-                            public var _type: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload._typePayload
-                            /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2/text`.
-                            public var text: Swift.String
-                            /// Creates a new `Case2Payload`.
-                            ///
-                            /// - Parameters:
-                            ///   - cache_control:
-                            ///   - _type:
-                            ///   - text:
-                            public init(
-                                cache_control: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload.cache_controlPayload? = nil,
-                                _type: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload._typePayload,
-                                text: Swift.String
-                            ) {
-                                self.cache_control = cache_control
-                                self._type = _type
-                                self.text = text
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case cache_control
-                                case _type = "type"
-                                case text
-                            }
-                        }
-                        /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system/case2`.
-                        case case2(Operations.messagesCreate.Input.Body.jsonPayload.systemPayload.Case2Payload)
-                        public init(from decoder: any Decoder) throws {
-                            var errors: [any Error] = []
-                            do {
-                                self = .case1(try decoder.decodeFromSingleValueContainer())
-                                return
-                            } catch {
-                                errors.append(error)
-                            }
-                            do {
-                                self = .case2(try .init(from: decoder))
-                                return
-                            } catch {
-                                errors.append(error)
-                            }
-                            throw Swift.DecodingError.failedToDecodeOneOfSchema(
-                                type: Self.self,
-                                codingPath: decoder.codingPath,
-                                errors: errors
-                            )
-                        }
-                        public func encode(to encoder: any Encoder) throws {
-                            switch self {
-                            case let .case1(value):
-                                try encoder.encodeToSingleValueContainer(value)
-                            case let .case2(value):
-                                try value.encode(to: encoder)
-                            }
-                        }
-                    }
-                    /// A system prompt providing context and instructions to Claude, such as specifying a particular goal or role. Can be provided either as a simple string or as a structured object with cache control options.
-                    ///
-                    /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/system`.
-                    public var system: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload?
+                    public var system: Components.Schemas.SystemPrompt?
                     /// Amount of randomness injected into the response. Defaults to 1.0. Use lower values for analytical tasks and higher values for creative tasks.
                     ///
                     /// - Remark: Generated from `#/paths/messages/POST/requestBody/json/temperature`.
@@ -1956,26 +2169,26 @@ public enum Operations {
                     /// Creates a new `jsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - model: The model that will complete your prompt. Must be between 1 and 256 characters.
+                    ///   - model:
                     ///   - messages: A list of messages comprising the conversation so far.
                     ///   - max_tokens: The maximum number of tokens to generate before stopping. Models may stop before reaching this maximum.
                     ///   - metadata: An object describing metadata about the request. Can include user_id for tracking purposes.
                     ///   - stop_sequences: Custom text sequences that will cause the model to stop generating. The model will stop when it encounters any of these sequences.
                     ///   - stream: Whether to incrementally stream the response using server-sent events.
-                    ///   - system: A system prompt providing context and instructions to Claude, such as specifying a particular goal or role. Can be provided either as a simple string or as a structured object with cache control options.
+                    ///   - system:
                     ///   - temperature: Amount of randomness injected into the response. Defaults to 1.0. Use lower values for analytical tasks and higher values for creative tasks.
                     ///   - tool_choice:
                     ///   - tools: List of tools that the model may use during the conversation
                     ///   - top_k: Only sample from the top K options for each subsequent token
                     ///   - top_p: Only sample from tokens with cumulative probability less than this value
                     public init(
-                        model: Swift.String,
+                        model: Components.Schemas.LLMModel,
                         messages: [Components.Schemas.Message],
                         max_tokens: Swift.Int? = nil,
                         metadata: OpenAPIRuntime.OpenAPIObjectContainer? = nil,
                         stop_sequences: [Swift.String]? = nil,
                         stream: Swift.Bool? = nil,
-                        system: Operations.messagesCreate.Input.Body.jsonPayload.systemPayload? = nil,
+                        system: Components.Schemas.SystemPrompt? = nil,
                         temperature: Swift.Double? = nil,
                         tool_choice: Operations.messagesCreate.Input.Body.jsonPayload.tool_choicePayload? = nil,
                         tools: [Components.Schemas.Tool]? = nil,
@@ -2126,228 +2339,13 @@ public enum Operations {
                 public var headers: Operations.messagesCreate.Output.Ok.Headers
                 /// - Remark: Generated from `#/paths/messages/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
-                    /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json`.
-                    public struct jsonPayload: Codable, Hashable, Sendable {
-                        /// Unique object identifier. The format and length of IDs may change over time.
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/id`.
-                        public var id: Swift.String
-                        /// Object type. For Messages, this is always "message".
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/type`.
-                        @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                            case message = "message"
-                        }
-                        /// Object type. For Messages, this is always "message".
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/type`.
-                        public var _type: Operations.messagesCreate.Output.Ok.Body.jsonPayload._typePayload
-                        /// Conversational role of the generated message. This will always be "assistant".
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/role`.
-                        @frozen public enum rolePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                            case assistant = "assistant"
-                        }
-                        /// Conversational role of the generated message. This will always be "assistant".
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/role`.
-                        public var role: Operations.messagesCreate.Output.Ok.Body.jsonPayload.rolePayload
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload`.
-                        @frozen public enum contentPayloadPayload: Codable, Hashable, Sendable {
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload/case1`.
-                            public struct Case1Payload: Codable, Hashable, Sendable {
-                                /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload/case1/type`.
-                                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                                    case text = "text"
-                                }
-                                /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload/case1/type`.
-                                public var _type: Operations.messagesCreate.Output.Ok.Body.jsonPayload.contentPayloadPayload.Case1Payload._typePayload?
-                                /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload/case1/text`.
-                                public var text: Swift.String?
-                                /// Creates a new `Case1Payload`.
-                                ///
-                                /// - Parameters:
-                                ///   - _type:
-                                ///   - text:
-                                public init(
-                                    _type: Operations.messagesCreate.Output.Ok.Body.jsonPayload.contentPayloadPayload.Case1Payload._typePayload? = nil,
-                                    text: Swift.String? = nil
-                                ) {
-                                    self._type = _type
-                                    self.text = text
-                                }
-                                public enum CodingKeys: String, CodingKey {
-                                    case _type = "type"
-                                    case text
-                                }
-                            }
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload/case1`.
-                            case case1(Operations.messagesCreate.Output.Ok.Body.jsonPayload.contentPayloadPayload.Case1Payload)
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/contentPayload/case2`.
-                            case ToolUseContent(Components.Schemas.ToolUseContent)
-                            public init(from decoder: any Decoder) throws {
-                                var errors: [any Error] = []
-                                do {
-                                    self = .case1(try .init(from: decoder))
-                                    return
-                                } catch {
-                                    errors.append(error)
-                                }
-                                do {
-                                    self = .ToolUseContent(try .init(from: decoder))
-                                    return
-                                } catch {
-                                    errors.append(error)
-                                }
-                                throw Swift.DecodingError.failedToDecodeOneOfSchema(
-                                    type: Self.self,
-                                    codingPath: decoder.codingPath,
-                                    errors: errors
-                                )
-                            }
-                            public func encode(to encoder: any Encoder) throws {
-                                switch self {
-                                case let .case1(value):
-                                    try value.encode(to: encoder)
-                                case let .ToolUseContent(value):
-                                    try value.encode(to: encoder)
-                                }
-                            }
-                        }
-                        /// Content generated by the model. This is an array of content blocks, each of which has a type that determines its shape.
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/content`.
-                        public typealias contentPayload = [Operations.messagesCreate.Output.Ok.Body.jsonPayload.contentPayloadPayload]
-                        /// Content generated by the model. This is an array of content blocks, each of which has a type that determines its shape.
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/content`.
-                        public var content: Operations.messagesCreate.Output.Ok.Body.jsonPayload.contentPayload
-                        /// The model that handled the request.
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/model`.
-                        public var model: Swift.String
-                        /// The reason that we stopped. This may be one of the following values:
-                        /// - "end_turn": the model reached a natural stopping point
-                        /// - "max_tokens": we exceeded the requested max_tokens or the model's maximum
-                        /// - "stop_sequence": one of your provided custom stop_sequences was generated
-                        /// - "tool_use": the model invoked one or more tools
-                        ///
-                        /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the message_start event and non-null otherwise.
-                        ///
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/stop_reason`.
-                        @frozen public enum stop_reasonPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                            case end_turn = "end_turn"
-                            case max_tokens = "max_tokens"
-                            case stop_sequence = "stop_sequence"
-                            case tool_use = "tool_use"
-                        }
-                        /// The reason that we stopped. This may be one of the following values:
-                        /// - "end_turn": the model reached a natural stopping point
-                        /// - "max_tokens": we exceeded the requested max_tokens or the model's maximum
-                        /// - "stop_sequence": one of your provided custom stop_sequences was generated
-                        /// - "tool_use": the model invoked one or more tools
-                        ///
-                        /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the message_start event and non-null otherwise.
-                        ///
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/stop_reason`.
-                        public var stop_reason: Operations.messagesCreate.Output.Ok.Body.jsonPayload.stop_reasonPayload?
-                        /// Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated.
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/stop_sequence`.
-                        public var stop_sequence: Swift.String?
-                        /// Billing and rate-limit usage.
-                        ///
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/usage`.
-                        public struct usagePayload: Codable, Hashable, Sendable {
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/usage/input_tokens`.
-                            public var input_tokens: Swift.Int
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/usage/cache_creation_input_tokens`.
-                            public var cache_creation_input_tokens: Swift.Int
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/usage/cache_read_input_tokens`.
-                            public var cache_read_input_tokens: Swift.Int
-                            /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/usage/output_tokens`.
-                            public var output_tokens: Swift.Int
-                            /// Creates a new `usagePayload`.
-                            ///
-                            /// - Parameters:
-                            ///   - input_tokens:
-                            ///   - cache_creation_input_tokens:
-                            ///   - cache_read_input_tokens:
-                            ///   - output_tokens:
-                            public init(
-                                input_tokens: Swift.Int,
-                                cache_creation_input_tokens: Swift.Int,
-                                cache_read_input_tokens: Swift.Int,
-                                output_tokens: Swift.Int
-                            ) {
-                                self.input_tokens = input_tokens
-                                self.cache_creation_input_tokens = cache_creation_input_tokens
-                                self.cache_read_input_tokens = cache_read_input_tokens
-                                self.output_tokens = output_tokens
-                            }
-                            public enum CodingKeys: String, CodingKey {
-                                case input_tokens
-                                case cache_creation_input_tokens
-                                case cache_read_input_tokens
-                                case output_tokens
-                            }
-                        }
-                        /// Billing and rate-limit usage.
-                        ///
-                        ///
-                        /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/json/usage`.
-                        public var usage: Operations.messagesCreate.Output.Ok.Body.jsonPayload.usagePayload
-                        /// Creates a new `jsonPayload`.
-                        ///
-                        /// - Parameters:
-                        ///   - id: Unique object identifier. The format and length of IDs may change over time.
-                        ///   - _type: Object type. For Messages, this is always "message".
-                        ///   - role: Conversational role of the generated message. This will always be "assistant".
-                        ///   - content: Content generated by the model. This is an array of content blocks, each of which has a type that determines its shape.
-                        ///   - model: The model that handled the request.
-                        ///   - stop_reason: The reason that we stopped. This may be one of the following values:
-                        ///   - stop_sequence: Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated.
-                        ///   - usage: Billing and rate-limit usage.
-                        public init(
-                            id: Swift.String,
-                            _type: Operations.messagesCreate.Output.Ok.Body.jsonPayload._typePayload,
-                            role: Operations.messagesCreate.Output.Ok.Body.jsonPayload.rolePayload,
-                            content: Operations.messagesCreate.Output.Ok.Body.jsonPayload.contentPayload,
-                            model: Swift.String,
-                            stop_reason: Operations.messagesCreate.Output.Ok.Body.jsonPayload.stop_reasonPayload? = nil,
-                            stop_sequence: Swift.String? = nil,
-                            usage: Operations.messagesCreate.Output.Ok.Body.jsonPayload.usagePayload
-                        ) {
-                            self.id = id
-                            self._type = _type
-                            self.role = role
-                            self.content = content
-                            self.model = model
-                            self.stop_reason = stop_reason
-                            self.stop_sequence = stop_sequence
-                            self.usage = usage
-                        }
-                        public enum CodingKeys: String, CodingKey {
-                            case id
-                            case _type = "type"
-                            case role
-                            case content
-                            case model
-                            case stop_reason
-                            case stop_sequence
-                            case usage
-                        }
-                    }
                     /// - Remark: Generated from `#/paths/messages/POST/responses/200/content/application\/json`.
-                    case json(Operations.messagesCreate.Output.Ok.Body.jsonPayload)
+                    case json(Components.Schemas.MessagesResponse)
                     /// The associated value of the enum case if `self` is `.json`.
                     ///
                     /// - Throws: An error if `self` is not `.json`.
                     /// - SeeAlso: `.json`.
-                    public var json: Operations.messagesCreate.Output.Ok.Body.jsonPayload {
+                    public var json: Components.Schemas.MessagesResponse {
                         get throws {
                             switch self {
                             case let .json(body):
