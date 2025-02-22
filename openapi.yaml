@@ -29,6 +29,7 @@ paths:
               required:
                 - model
                 - messages
+                - max_tokens
               properties:
                 model:
                   $ref: '#/components/schemas/LLMModel'
