@@ -1,0 +1,67 @@
+{
+  "id": "msg_01WBuLGZ1UregcQttTLBJzPK",
+  "content": [
+    {
+      "citations": null,
+      "text": "Let me analyze the captured text and help you book a table at Torstrasse.\n\nI notice that Torstrasse is not shown among the available restaurants in the captured text. However, I can help you search for it. Let me interact with the search functionality.\n\nLet's first click on the search field for restaurants:",
+      "type": "text"
+    },
+    {
+      "id": "toolu_01P1DaAmZ531oY9fJ1tYfxTL",
+      "input": {
+        "action": "mouse_move",
+        "coordinate": [
+          958,
+          1194
+        ]
+      },
+      "name": "computer",
+      "type": "tool_use"
+    },
+    {
+      "id": "toolu_01W3PDev44YbbEJNVGEeLCDZ",
+      "input": {
+        "action": "left_click"
+      },
+      "name": "computer",
+      "type": "tool_use"
+    },
+    {
+      "id": "toolu_01XQdQZrTciysKC43rGLKVfj",
+      "input": {
+        "action": "type",
+        "text": "Torstrasse"
+      },
+      "name": "computer",
+      "type": "tool_use"
+    },
+    {
+      "id": "toolu_012RPwJFYumDiJt3aKxgUTYf",
+      "input": {
+        "action": "key",
+        "text": "Return"
+      },
+      "name": "computer",
+      "type": "tool_use"
+    },
+    {
+      "id": "toolu_014jetYzUksb8Q2dHxuEeh2k",
+      "input": {
+        "action": "screenshot"
+      },
+      "name": "computer",
+      "type": "tool_use"
+    }
+  ],
+  "model": "claude-3-5-sonnet-20241022",
+  "role": "assistant",
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 5631,
+    "output_tokens": 320
+  }
+}
