@@ -278,12 +278,7 @@ components:
             - text
           properties:
             cache_control:
-              type: object
-              nullable: true
-              properties:
-                type:
-                  type: string
-                  enum: [ephemeral]
+              $ref: '#/components/schemas/CacheControl'
             type:
               type: string
               enum: [text]
@@ -339,13 +334,7 @@ components:
         text:
           type: string
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
-          minLength: 1
+          $ref: '#/components/schemas/CacheControl'
 
     ImageContent:
       type: object
@@ -354,12 +343,7 @@ components:
         - source
       properties:
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
         type:
           type: string
           enum: [image]
@@ -386,12 +370,7 @@ components:
         - source
       properties:
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
         type:
           type: string
           enum: [document]
@@ -418,12 +397,7 @@ components:
         - text
       properties:
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
         type:
           type: string
           enum: [text]
@@ -439,12 +413,7 @@ components:
         - data
       properties:
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
         type:
           type: string
           enum: [base64]
@@ -852,12 +821,7 @@ components:
             properties:
               type: object
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
 
     ComputerUseTool_20250124:
       type: object
@@ -877,12 +841,7 @@ components:
           type: string
           enum: [computer_20250124]
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
         display_number:
           type: integer
           minimum: 1
@@ -899,12 +858,7 @@ components:
           type: string
           enum: [bash_20250124]
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
     BashToolUseInput:
       type: object
       properties:
@@ -927,12 +881,7 @@ components:
           type: string
           enum: [text_editor_20250124]
         cache_control:
-          type: object
-          nullable: true
-          properties:
-            type:
-              type: string
-              enum: [ephemeral]
+          $ref: '#/components/schemas/CacheControl'
     
     LLMModel:
       type: string
@@ -1098,6 +1047,13 @@ components:
           enum: [str_replace_editor]
         input:
           $ref: '#/components/schemas/TextEditorToolUseInput'
+    CacheControl:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [ephemeral]
+          
 
   responses:
     Error400:

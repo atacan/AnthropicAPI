@@ -51,7 +51,10 @@ struct ComputerToolUseInput {
                 .init(
                     model: .claude_hyphen_3_hyphen_7_hyphen_sonnet_hyphen_latest,
                     messages: [
-                        .init(role: .user, content: .case1("Hello, world!"))
+                        // .init(role: .user, content: .case1("Hello, world!"))
+                        .init(role: .user, content: .case2([
+                            .text(.init(_type: .text, text: "Hello, world!", cache_control: .init(_type: .ephemeral)))
+                        ]))
                     ],
                     max_tokens: 1023
                 )
