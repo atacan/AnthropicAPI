@@ -735,7 +735,11 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/ToolUseContent/case1`.
             case ComputerToolUse(Components.Schemas.ComputerToolUse)
             /// - Remark: Generated from `#/components/schemas/ToolUseContent/case2`.
-            case GenericToolUse(Components.Schemas.GenericToolUse)
+            case BashToolUse(Components.Schemas.BashToolUse)
+            /// - Remark: Generated from `#/components/schemas/ToolUseContent/case3`.
+            case CustomToolUse(Components.Schemas.CustomToolUse)
+            /// - Remark: Generated from `#/components/schemas/ToolUseContent/case4`.
+            case TextEditorToolUse(Components.Schemas.TextEditorToolUse)
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
                 do {
@@ -745,7 +749,19 @@ public enum Components {
                     errors.append(error)
                 }
                 do {
-                    self = .GenericToolUse(try .init(from: decoder))
+                    self = .BashToolUse(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .CustomToolUse(try .init(from: decoder))
+                    return
+                } catch {
+                    errors.append(error)
+                }
+                do {
+                    self = .TextEditorToolUse(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
@@ -760,26 +776,30 @@ public enum Components {
                 switch self {
                 case let .ComputerToolUse(value):
                     try value.encode(to: encoder)
-                case let .GenericToolUse(value):
+                case let .BashToolUse(value):
+                    try value.encode(to: encoder)
+                case let .CustomToolUse(value):
+                    try value.encode(to: encoder)
+                case let .TextEditorToolUse(value):
                     try value.encode(to: encoder)
                 }
             }
         }
-        /// - Remark: Generated from `#/components/schemas/GenericToolUse`.
-        public struct GenericToolUse: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/GenericToolUse/type`.
+        /// - Remark: Generated from `#/components/schemas/CustomToolUse`.
+        public struct CustomToolUse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CustomToolUse/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case tool_use = "tool_use"
             }
-            /// - Remark: Generated from `#/components/schemas/GenericToolUse/type`.
-            public var _type: Components.Schemas.GenericToolUse._typePayload
-            /// - Remark: Generated from `#/components/schemas/GenericToolUse/id`.
+            /// - Remark: Generated from `#/components/schemas/CustomToolUse/type`.
+            public var _type: Components.Schemas.CustomToolUse._typePayload
+            /// - Remark: Generated from `#/components/schemas/CustomToolUse/id`.
             public var id: Swift.String
-            /// - Remark: Generated from `#/components/schemas/GenericToolUse/name`.
+            /// - Remark: Generated from `#/components/schemas/CustomToolUse/name`.
             public var name: Swift.String
-            /// - Remark: Generated from `#/components/schemas/GenericToolUse/input`.
+            /// - Remark: Generated from `#/components/schemas/CustomToolUse/input`.
             public var input: OpenAPIRuntime.OpenAPIObjectContainer
-            /// Creates a new `GenericToolUse`.
+            /// Creates a new `CustomToolUse`.
             ///
             /// - Parameters:
             ///   - _type:
@@ -787,7 +807,7 @@ public enum Components {
             ///   - name:
             ///   - input:
             public init(
-                _type: Components.Schemas.GenericToolUse._typePayload,
+                _type: Components.Schemas.CustomToolUse._typePayload,
                 id: Swift.String,
                 name: Swift.String,
                 input: OpenAPIRuntime.OpenAPIObjectContainer
@@ -847,18 +867,83 @@ public enum Components {
                 case input
             }
         }
+        /// - Remark: Generated from `#/components/schemas/BashToolUse`.
+        public struct BashToolUse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BashToolUse/type`.
+            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case tool_use = "tool_use"
+            }
+            /// - Remark: Generated from `#/components/schemas/BashToolUse/type`.
+            public var _type: Components.Schemas.BashToolUse._typePayload
+            /// - Remark: Generated from `#/components/schemas/BashToolUse/id`.
+            public var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/BashToolUse/name`.
+            @frozen public enum namePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case bash = "bash"
+            }
+            /// - Remark: Generated from `#/components/schemas/BashToolUse/name`.
+            public var name: Components.Schemas.BashToolUse.namePayload
+            /// - Remark: Generated from `#/components/schemas/BashToolUse/input`.
+            public var input: Components.Schemas.BashToolUseInput
+            /// Creates a new `BashToolUse`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - id:
+            ///   - name:
+            ///   - input:
+            public init(
+                _type: Components.Schemas.BashToolUse._typePayload,
+                id: Swift.String,
+                name: Components.Schemas.BashToolUse.namePayload,
+                input: Components.Schemas.BashToolUseInput
+            ) {
+                self._type = _type
+                self.id = id
+                self.name = name
+                self.input = input
+            }
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case id
+                case name
+                case input
+            }
+        }
         /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput`.
         @frozen public enum ComputerToolUseInput: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputCursorPosition`.
+            case cursor_position(Components.Schemas.ComputerToolUseInputCursorPosition)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputDoubleClick`.
+            case double_click(Components.Schemas.ComputerToolUseInputDoubleClick)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputHoldKey`.
+            case hold_key(Components.Schemas.ComputerToolUseInputHoldKey)
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputKey`.
             case key(Components.Schemas.ComputerToolUseInputKey)
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputLeftClick`.
             case left_click(Components.Schemas.ComputerToolUseInputLeftClick)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputLeftClickDrag`.
+            case left_click_drag(Components.Schemas.ComputerToolUseInputLeftClickDrag)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputLeftMouseDown`.
+            case left_mouse_down(Components.Schemas.ComputerToolUseInputLeftMouseDown)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputLeftMouseUp`.
+            case left_mouse_up(Components.Schemas.ComputerToolUseInputLeftMouseUp)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputMiddleClick`.
+            case middle_click(Components.Schemas.ComputerToolUseInputMiddleClick)
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputMouseMove`.
             case mouse_move(Components.Schemas.ComputerToolUseInputMouseMove)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputRightClick`.
+            case right_click(Components.Schemas.ComputerToolUseInputRightClick)
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputScreenshot`.
             case screenshot(Components.Schemas.ComputerToolUseInputScreenshot)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputScroll`.
+            case scroll(Components.Schemas.ComputerToolUseInputScroll)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputTripleClick`.
+            case triple_click(Components.Schemas.ComputerToolUseInputTripleClick)
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputType`.
             case _type(Components.Schemas.ComputerToolUseInputType)
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInput/ComputerToolUseInputWait`.
+            case wait(Components.Schemas.ComputerToolUseInputWait)
             public enum CodingKeys: String, CodingKey {
                 case action
             }
@@ -869,16 +954,38 @@ public enum Components {
                     forKey: .action
                 )
                 switch discriminator {
+                case "cursor_position":
+                    self = .cursor_position(try .init(from: decoder))
+                case "double_click":
+                    self = .double_click(try .init(from: decoder))
+                case "hold_key":
+                    self = .hold_key(try .init(from: decoder))
                 case "key":
                     self = .key(try .init(from: decoder))
                 case "left_click":
                     self = .left_click(try .init(from: decoder))
+                case "left_click_drag":
+                    self = .left_click_drag(try .init(from: decoder))
+                case "left_mouse_down":
+                    self = .left_mouse_down(try .init(from: decoder))
+                case "left_mouse_up":
+                    self = .left_mouse_up(try .init(from: decoder))
+                case "middle_click":
+                    self = .middle_click(try .init(from: decoder))
                 case "mouse_move":
                     self = .mouse_move(try .init(from: decoder))
+                case "right_click":
+                    self = .right_click(try .init(from: decoder))
                 case "screenshot":
                     self = .screenshot(try .init(from: decoder))
+                case "scroll":
+                    self = .scroll(try .init(from: decoder))
+                case "triple_click":
+                    self = .triple_click(try .init(from: decoder))
                 case "type":
                     self = ._type(try .init(from: decoder))
+                case "wait":
+                    self = .wait(try .init(from: decoder))
                 default:
                     throw Swift.DecodingError.unknownOneOfDiscriminator(
                         discriminatorKey: CodingKeys.action,
@@ -889,15 +996,37 @@ public enum Components {
             }
             public func encode(to encoder: any Encoder) throws {
                 switch self {
+                case let .cursor_position(value):
+                    try value.encode(to: encoder)
+                case let .double_click(value):
+                    try value.encode(to: encoder)
+                case let .hold_key(value):
+                    try value.encode(to: encoder)
                 case let .key(value):
                     try value.encode(to: encoder)
                 case let .left_click(value):
                     try value.encode(to: encoder)
+                case let .left_click_drag(value):
+                    try value.encode(to: encoder)
+                case let .left_mouse_down(value):
+                    try value.encode(to: encoder)
+                case let .left_mouse_up(value):
+                    try value.encode(to: encoder)
+                case let .middle_click(value):
+                    try value.encode(to: encoder)
                 case let .mouse_move(value):
+                    try value.encode(to: encoder)
+                case let .right_click(value):
                     try value.encode(to: encoder)
                 case let .screenshot(value):
                     try value.encode(to: encoder)
+                case let .scroll(value):
+                    try value.encode(to: encoder)
+                case let .triple_click(value):
+                    try value.encode(to: encoder)
                 case let ._type(value):
+                    try value.encode(to: encoder)
+                case let .wait(value):
                     try value.encode(to: encoder)
                 }
             }
@@ -910,18 +1039,16 @@ public enum Components {
             }
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMouseMove/action`.
             public var action: Components.Schemas.ComputerToolUseInputMouseMove.actionPayload
-            /// Coordinates for mouse movement (e.g. [x, y]).
-            ///
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMouseMove/coordinate`.
-            public var coordinate: [Swift.Int]
+            public var coordinate: Components.Schemas.Coordinate
             /// Creates a new `ComputerToolUseInputMouseMove`.
             ///
             /// - Parameters:
             ///   - action:
-            ///   - coordinate: Coordinates for mouse movement (e.g. [x, y]).
+            ///   - coordinate:
             public init(
                 action: Components.Schemas.ComputerToolUseInputMouseMove.actionPayload,
-                coordinate: [Swift.Int]
+                coordinate: Components.Schemas.Coordinate
             ) {
                 self.action = action
                 self.coordinate = coordinate
@@ -939,15 +1066,23 @@ public enum Components {
             }
             /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClick/action`.
             public var action: Components.Schemas.ComputerToolUseInputLeftClick.actionPayload
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClick/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate?
             /// Creates a new `ComputerToolUseInputLeftClick`.
             ///
             /// - Parameters:
             ///   - action:
-            public init(action: Components.Schemas.ComputerToolUseInputLeftClick.actionPayload) {
+            ///   - coordinate:
+            public init(
+                action: Components.Schemas.ComputerToolUseInputLeftClick.actionPayload,
+                coordinate: Components.Schemas.Coordinate? = nil
+            ) {
                 self.action = action
+                self.coordinate = coordinate
             }
             public enum CodingKeys: String, CodingKey {
                 case action
+                case coordinate
             }
         }
         /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputType`.
@@ -1027,38 +1162,428 @@ public enum Components {
                 case action
             }
         }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputHoldKey`.
+        public struct ComputerToolUseInputHoldKey: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputHoldKey/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case hold_key = "hold_key"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputHoldKey/action`.
+            public var action: Components.Schemas.ComputerToolUseInputHoldKey.actionPayload
+            /// The key or key combination to hold down (e.g., 'a', 'ctrl+s', 'alt+Tab').
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputHoldKey/text`.
+            public var text: Swift.String
+            /// The duration in seconds to hold the key down.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputHoldKey/duration`.
+            public var duration: Swift.Int
+            /// Creates a new `ComputerToolUseInputHoldKey`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - text: The key or key combination to hold down (e.g., 'a', 'ctrl+s', 'alt+Tab').
+            ///   - duration: The duration in seconds to hold the key down.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputHoldKey.actionPayload,
+                text: Swift.String,
+                duration: Swift.Int
+            ) {
+                self.action = action
+                self.text = text
+                self.duration = duration
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case text
+                case duration
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputCursorPosition`.
+        public struct ComputerToolUseInputCursorPosition: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputCursorPosition/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case cursor_position = "cursor_position"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputCursorPosition/action`.
+            public var action: Components.Schemas.ComputerToolUseInputCursorPosition.actionPayload
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputCursorPosition/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate
+            /// Creates a new `ComputerToolUseInputCursorPosition`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - coordinate:
+            public init(
+                action: Components.Schemas.ComputerToolUseInputCursorPosition.actionPayload,
+                coordinate: Components.Schemas.Coordinate
+            ) {
+                self.action = action
+                self.coordinate = coordinate
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case coordinate
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseDown`.
+        public struct ComputerToolUseInputLeftMouseDown: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseDown/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case left_mouse_down = "left_mouse_down"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseDown/action`.
+            public var action: Components.Schemas.ComputerToolUseInputLeftMouseDown.actionPayload
+            /// Optional key combination to hold down while pressing the mouse button.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseDown/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputLeftMouseDown`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - text: Optional key combination to hold down while pressing the mouse button.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputLeftMouseDown.actionPayload,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseUp`.
+        public struct ComputerToolUseInputLeftMouseUp: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseUp/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case left_mouse_up = "left_mouse_up"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftMouseUp/action`.
+            public var action: Components.Schemas.ComputerToolUseInputLeftMouseUp.actionPayload
+            /// Creates a new `ComputerToolUseInputLeftMouseUp`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            public init(action: Components.Schemas.ComputerToolUseInputLeftMouseUp.actionPayload) {
+                self.action = action
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClickDrag`.
+        public struct ComputerToolUseInputLeftClickDrag: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClickDrag/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case left_click_drag = "left_click_drag"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClickDrag/action`.
+            public var action: Components.Schemas.ComputerToolUseInputLeftClickDrag.actionPayload
+            /// Starting coordinates for the drag operation (e.g. [x, y]).
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClickDrag/start_coordinate`.
+            public var start_coordinate: [Swift.Int]
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClickDrag/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate
+            /// Optional key combination to hold down while dragging.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputLeftClickDrag/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputLeftClickDrag`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - start_coordinate: Starting coordinates for the drag operation (e.g. [x, y]).
+            ///   - coordinate:
+            ///   - text: Optional key combination to hold down while dragging.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputLeftClickDrag.actionPayload,
+                start_coordinate: [Swift.Int],
+                coordinate: Components.Schemas.Coordinate,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.start_coordinate = start_coordinate
+                self.coordinate = coordinate
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case start_coordinate
+                case coordinate
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputRightClick`.
+        public struct ComputerToolUseInputRightClick: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputRightClick/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case right_click = "right_click"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputRightClick/action`.
+            public var action: Components.Schemas.ComputerToolUseInputRightClick.actionPayload
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputRightClick/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate
+            /// Optional key combination to hold down while clicking.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputRightClick/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputRightClick`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - coordinate:
+            ///   - text: Optional key combination to hold down while clicking.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputRightClick.actionPayload,
+                coordinate: Components.Schemas.Coordinate,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.coordinate = coordinate
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case coordinate
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMiddleClick`.
+        public struct ComputerToolUseInputMiddleClick: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMiddleClick/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case middle_click = "middle_click"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMiddleClick/action`.
+            public var action: Components.Schemas.ComputerToolUseInputMiddleClick.actionPayload
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMiddleClick/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate
+            /// Optional key combination to hold down while clicking.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputMiddleClick/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputMiddleClick`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - coordinate:
+            ///   - text: Optional key combination to hold down while clicking.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputMiddleClick.actionPayload,
+                coordinate: Components.Schemas.Coordinate,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.coordinate = coordinate
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case coordinate
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputDoubleClick`.
+        public struct ComputerToolUseInputDoubleClick: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputDoubleClick/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case double_click = "double_click"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputDoubleClick/action`.
+            public var action: Components.Schemas.ComputerToolUseInputDoubleClick.actionPayload
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputDoubleClick/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate
+            /// Optional key combination to hold down while clicking.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputDoubleClick/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputDoubleClick`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - coordinate:
+            ///   - text: Optional key combination to hold down while clicking.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputDoubleClick.actionPayload,
+                coordinate: Components.Schemas.Coordinate,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.coordinate = coordinate
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case coordinate
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputTripleClick`.
+        public struct ComputerToolUseInputTripleClick: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputTripleClick/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case triple_click = "triple_click"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputTripleClick/action`.
+            public var action: Components.Schemas.ComputerToolUseInputTripleClick.actionPayload
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputTripleClick/coordinate`.
+            public var coordinate: Components.Schemas.Coordinate
+            /// Optional key combination to hold down while clicking.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputTripleClick/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputTripleClick`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - coordinate:
+            ///   - text: Optional key combination to hold down while clicking.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputTripleClick.actionPayload,
+                coordinate: Components.Schemas.Coordinate,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.coordinate = coordinate
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case coordinate
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll`.
+        public struct ComputerToolUseInputScroll: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case scroll = "scroll"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/action`.
+            public var action: Components.Schemas.ComputerToolUseInputScroll.actionPayload
+            /// Coordinates where to perform the scroll (e.g. [x, y]).
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/coordinate`.
+            public var coordinate: [Swift.Int]
+            /// Direction to scroll the screen.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/scroll_direction`.
+            @frozen public enum scroll_directionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case up = "up"
+                case down = "down"
+                case left = "left"
+                case right = "right"
+            }
+            /// Direction to scroll the screen.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/scroll_direction`.
+            public var scroll_direction: Components.Schemas.ComputerToolUseInputScroll.scroll_directionPayload
+            /// Number of 'clicks' to scroll.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/scroll_amount`.
+            public var scroll_amount: Swift.Int
+            /// Optional key combination to hold down while scrolling.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputScroll/text`.
+            public var text: Swift.String?
+            /// Creates a new `ComputerToolUseInputScroll`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - coordinate: Coordinates where to perform the scroll (e.g. [x, y]).
+            ///   - scroll_direction: Direction to scroll the screen.
+            ///   - scroll_amount: Number of 'clicks' to scroll.
+            ///   - text: Optional key combination to hold down while scrolling.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputScroll.actionPayload,
+                coordinate: [Swift.Int],
+                scroll_direction: Components.Schemas.ComputerToolUseInputScroll.scroll_directionPayload,
+                scroll_amount: Swift.Int,
+                text: Swift.String? = nil
+            ) {
+                self.action = action
+                self.coordinate = coordinate
+                self.scroll_direction = scroll_direction
+                self.scroll_amount = scroll_amount
+                self.text = text
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case coordinate
+                case scroll_direction
+                case scroll_amount
+                case text
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputWait`.
+        public struct ComputerToolUseInputWait: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputWait/action`.
+            @frozen public enum actionPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case wait = "wait"
+            }
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputWait/action`.
+            public var action: Components.Schemas.ComputerToolUseInputWait.actionPayload
+            /// The duration in seconds to wait.
+            ///
+            /// - Remark: Generated from `#/components/schemas/ComputerToolUseInputWait/duration`.
+            public var duration: Swift.Int
+            /// Creates a new `ComputerToolUseInputWait`.
+            ///
+            /// - Parameters:
+            ///   - action:
+            ///   - duration: The duration in seconds to wait.
+            public init(
+                action: Components.Schemas.ComputerToolUseInputWait.actionPayload,
+                duration: Swift.Int
+            ) {
+                self.action = action
+                self.duration = duration
+            }
+            public enum CodingKeys: String, CodingKey {
+                case action
+                case duration
+            }
+        }
+        /// Coordinates for the action (e.g. [x, y]).
+        ///
+        /// - Remark: Generated from `#/components/schemas/Coordinate`.
+        public typealias Coordinate = [Swift.Int]
         /// - Remark: Generated from `#/components/schemas/Tool`.
         @frozen public enum Tool: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/Tool/case1`.
-            case GenericTool(Components.Schemas.GenericTool)
+            case CustomTool(Components.Schemas.CustomTool)
             /// - Remark: Generated from `#/components/schemas/Tool/case2`.
-            case ComputerUseTool_20241022(Components.Schemas.ComputerUseTool_20241022)
+            case ComputerUseTool_20250124(Components.Schemas.ComputerUseTool_20250124)
             /// - Remark: Generated from `#/components/schemas/Tool/case3`.
-            case BashTool_20241022(Components.Schemas.BashTool_20241022)
+            case BashTool_20250124(Components.Schemas.BashTool_20250124)
             /// - Remark: Generated from `#/components/schemas/Tool/case4`.
-            case TextEditorTool_20241022(Components.Schemas.TextEditorTool_20241022)
+            case TextEditorTool_20250124(Components.Schemas.TextEditorTool_20250124)
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
                 do {
-                    self = .GenericTool(try .init(from: decoder))
+                    self = .CustomTool(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .ComputerUseTool_20241022(try .init(from: decoder))
+                    self = .ComputerUseTool_20250124(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .BashTool_20241022(try .init(from: decoder))
+                    self = .BashTool_20250124(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .TextEditorTool_20241022(try .init(from: decoder))
+                    self = .TextEditorTool_20250124(try .init(from: decoder))
                     return
                 } catch {
                     errors.append(error)
@@ -1071,38 +1596,38 @@ public enum Components {
             }
             public func encode(to encoder: any Encoder) throws {
                 switch self {
-                case let .GenericTool(value):
+                case let .CustomTool(value):
                     try value.encode(to: encoder)
-                case let .ComputerUseTool_20241022(value):
+                case let .ComputerUseTool_20250124(value):
                     try value.encode(to: encoder)
-                case let .BashTool_20241022(value):
+                case let .BashTool_20250124(value):
                     try value.encode(to: encoder)
-                case let .TextEditorTool_20241022(value):
+                case let .TextEditorTool_20250124(value):
                     try value.encode(to: encoder)
                 }
             }
         }
-        /// - Remark: Generated from `#/components/schemas/GenericTool`.
-        public struct GenericTool: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/GenericTool/type`.
+        /// - Remark: Generated from `#/components/schemas/CustomTool`.
+        public struct CustomTool: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CustomTool/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case custom = "custom"
             }
-            /// - Remark: Generated from `#/components/schemas/GenericTool/type`.
-            public var _type: Components.Schemas.GenericTool._typePayload?
-            /// - Remark: Generated from `#/components/schemas/GenericTool/description`.
+            /// - Remark: Generated from `#/components/schemas/CustomTool/type`.
+            public var _type: Components.Schemas.CustomTool._typePayload?
+            /// - Remark: Generated from `#/components/schemas/CustomTool/description`.
             public var description: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/GenericTool/name`.
+            /// - Remark: Generated from `#/components/schemas/CustomTool/name`.
             public var name: Swift.String
-            /// - Remark: Generated from `#/components/schemas/GenericTool/input_schema`.
+            /// - Remark: Generated from `#/components/schemas/CustomTool/input_schema`.
             public struct input_schemaPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/GenericTool/input_schema/type`.
+                /// - Remark: Generated from `#/components/schemas/CustomTool/input_schema/type`.
                 @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case object = "object"
                 }
-                /// - Remark: Generated from `#/components/schemas/GenericTool/input_schema/type`.
-                public var _type: Components.Schemas.GenericTool.input_schemaPayload._typePayload
-                /// - Remark: Generated from `#/components/schemas/GenericTool/input_schema/properties`.
+                /// - Remark: Generated from `#/components/schemas/CustomTool/input_schema/type`.
+                public var _type: Components.Schemas.CustomTool.input_schemaPayload._typePayload
+                /// - Remark: Generated from `#/components/schemas/CustomTool/input_schema/properties`.
                 public var properties: OpenAPIRuntime.OpenAPIObjectContainer?
                 /// Creates a new `input_schemaPayload`.
                 ///
@@ -1110,7 +1635,7 @@ public enum Components {
                 ///   - _type:
                 ///   - properties:
                 public init(
-                    _type: Components.Schemas.GenericTool.input_schemaPayload._typePayload,
+                    _type: Components.Schemas.CustomTool.input_schemaPayload._typePayload,
                     properties: OpenAPIRuntime.OpenAPIObjectContainer? = nil
                 ) {
                     self._type = _type
@@ -1121,30 +1646,30 @@ public enum Components {
                     case properties
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/GenericTool/input_schema`.
-            public var input_schema: Components.Schemas.GenericTool.input_schemaPayload
-            /// - Remark: Generated from `#/components/schemas/GenericTool/cache_control`.
+            /// - Remark: Generated from `#/components/schemas/CustomTool/input_schema`.
+            public var input_schema: Components.Schemas.CustomTool.input_schemaPayload
+            /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control`.
             public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/GenericTool/cache_control/type`.
+                /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control/type`.
                 @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case ephemeral = "ephemeral"
                 }
-                /// - Remark: Generated from `#/components/schemas/GenericTool/cache_control/type`.
-                public var _type: Components.Schemas.GenericTool.cache_controlPayload._typePayload?
+                /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control/type`.
+                public var _type: Components.Schemas.CustomTool.cache_controlPayload._typePayload?
                 /// Creates a new `cache_controlPayload`.
                 ///
                 /// - Parameters:
                 ///   - _type:
-                public init(_type: Components.Schemas.GenericTool.cache_controlPayload._typePayload? = nil) {
+                public init(_type: Components.Schemas.CustomTool.cache_controlPayload._typePayload? = nil) {
                     self._type = _type
                 }
                 public enum CodingKeys: String, CodingKey {
                     case _type = "type"
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/GenericTool/cache_control`.
-            public var cache_control: Components.Schemas.GenericTool.cache_controlPayload?
-            /// Creates a new `GenericTool`.
+            /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control`.
+            public var cache_control: Components.Schemas.CustomTool.cache_controlPayload?
+            /// Creates a new `CustomTool`.
             ///
             /// - Parameters:
             ///   - _type:
@@ -1153,11 +1678,11 @@ public enum Components {
             ///   - input_schema:
             ///   - cache_control:
             public init(
-                _type: Components.Schemas.GenericTool._typePayload? = nil,
+                _type: Components.Schemas.CustomTool._typePayload? = nil,
                 description: Swift.String? = nil,
                 name: Swift.String,
-                input_schema: Components.Schemas.GenericTool.input_schemaPayload,
-                cache_control: Components.Schemas.GenericTool.cache_controlPayload? = nil
+                input_schema: Components.Schemas.CustomTool.input_schemaPayload,
+                cache_control: Components.Schemas.CustomTool.cache_controlPayload? = nil
             ) {
                 self._type = _type
                 self.description = description
@@ -1173,48 +1698,48 @@ public enum Components {
                 case cache_control
             }
         }
-        /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022`.
-        public struct ComputerUseTool_20241022: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/display_height_px`.
+        /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124`.
+        public struct ComputerUseTool_20250124: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/display_height_px`.
             public var display_height_px: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/display_width_px`.
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/display_width_px`.
             public var display_width_px: Swift.Int?
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/name`.
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/name`.
             @frozen public enum namePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case computer = "computer"
             }
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/name`.
-            public var name: Components.Schemas.ComputerUseTool_20241022.namePayload?
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/type`.
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/name`.
+            public var name: Components.Schemas.ComputerUseTool_20250124.namePayload?
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case computer_20241022 = "computer_20241022"
+                case computer_20250124 = "computer_20250124"
             }
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/type`.
-            public var _type: Components.Schemas.ComputerUseTool_20241022._typePayload
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/cache_control`.
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/type`.
+            public var _type: Components.Schemas.ComputerUseTool_20250124._typePayload
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control`.
             public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/cache_control/type`.
+                /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control/type`.
                 @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case ephemeral = "ephemeral"
                 }
-                /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/cache_control/type`.
-                public var _type: Components.Schemas.ComputerUseTool_20241022.cache_controlPayload._typePayload?
+                /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control/type`.
+                public var _type: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload._typePayload?
                 /// Creates a new `cache_controlPayload`.
                 ///
                 /// - Parameters:
                 ///   - _type:
-                public init(_type: Components.Schemas.ComputerUseTool_20241022.cache_controlPayload._typePayload? = nil) {
+                public init(_type: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload._typePayload? = nil) {
                     self._type = _type
                 }
                 public enum CodingKeys: String, CodingKey {
                     case _type = "type"
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/cache_control`.
-            public var cache_control: Components.Schemas.ComputerUseTool_20241022.cache_controlPayload?
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20241022/display_number`.
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control`.
+            public var cache_control: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload?
+            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/display_number`.
             public var display_number: Swift.Int?
-            /// Creates a new `ComputerUseTool_20241022`.
+            /// Creates a new `ComputerUseTool_20250124`.
             ///
             /// - Parameters:
             ///   - display_height_px:
@@ -1226,9 +1751,9 @@ public enum Components {
             public init(
                 display_height_px: Swift.Int? = nil,
                 display_width_px: Swift.Int? = nil,
-                name: Components.Schemas.ComputerUseTool_20241022.namePayload? = nil,
-                _type: Components.Schemas.ComputerUseTool_20241022._typePayload,
-                cache_control: Components.Schemas.ComputerUseTool_20241022.cache_controlPayload? = nil,
+                name: Components.Schemas.ComputerUseTool_20250124.namePayload? = nil,
+                _type: Components.Schemas.ComputerUseTool_20250124._typePayload,
+                cache_control: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload? = nil,
                 display_number: Swift.Int? = nil
             ) {
                 self.display_height_px = display_height_px
@@ -1247,51 +1772,51 @@ public enum Components {
                 case display_number
             }
         }
-        /// - Remark: Generated from `#/components/schemas/BashTool_20241022`.
-        public struct BashTool_20241022: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/BashTool_20241022/name`.
+        /// - Remark: Generated from `#/components/schemas/BashTool_20250124`.
+        public struct BashTool_20250124: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/name`.
             @frozen public enum namePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case bash = "bash"
             }
-            /// - Remark: Generated from `#/components/schemas/BashTool_20241022/name`.
-            public var name: Components.Schemas.BashTool_20241022.namePayload?
-            /// - Remark: Generated from `#/components/schemas/BashTool_20241022/type`.
+            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/name`.
+            public var name: Components.Schemas.BashTool_20250124.namePayload?
+            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case bash_20241022 = "bash_20241022"
+                case bash_20250124 = "bash_20250124"
             }
-            /// - Remark: Generated from `#/components/schemas/BashTool_20241022/type`.
-            public var _type: Components.Schemas.BashTool_20241022._typePayload
-            /// - Remark: Generated from `#/components/schemas/BashTool_20241022/cache_control`.
+            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/type`.
+            public var _type: Components.Schemas.BashTool_20250124._typePayload
+            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control`.
             public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BashTool_20241022/cache_control/type`.
+                /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control/type`.
                 @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case ephemeral = "ephemeral"
                 }
-                /// - Remark: Generated from `#/components/schemas/BashTool_20241022/cache_control/type`.
-                public var _type: Components.Schemas.BashTool_20241022.cache_controlPayload._typePayload?
+                /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control/type`.
+                public var _type: Components.Schemas.BashTool_20250124.cache_controlPayload._typePayload?
                 /// Creates a new `cache_controlPayload`.
                 ///
                 /// - Parameters:
                 ///   - _type:
-                public init(_type: Components.Schemas.BashTool_20241022.cache_controlPayload._typePayload? = nil) {
+                public init(_type: Components.Schemas.BashTool_20250124.cache_controlPayload._typePayload? = nil) {
                     self._type = _type
                 }
                 public enum CodingKeys: String, CodingKey {
                     case _type = "type"
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/BashTool_20241022/cache_control`.
-            public var cache_control: Components.Schemas.BashTool_20241022.cache_controlPayload?
-            /// Creates a new `BashTool_20241022`.
+            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control`.
+            public var cache_control: Components.Schemas.BashTool_20250124.cache_controlPayload?
+            /// Creates a new `BashTool_20250124`.
             ///
             /// - Parameters:
             ///   - name:
             ///   - _type:
             ///   - cache_control:
             public init(
-                name: Components.Schemas.BashTool_20241022.namePayload? = nil,
-                _type: Components.Schemas.BashTool_20241022._typePayload,
-                cache_control: Components.Schemas.BashTool_20241022.cache_controlPayload? = nil
+                name: Components.Schemas.BashTool_20250124.namePayload? = nil,
+                _type: Components.Schemas.BashTool_20250124._typePayload,
+                cache_control: Components.Schemas.BashTool_20250124.cache_controlPayload? = nil
             ) {
                 self.name = name
                 self._type = _type
@@ -1303,51 +1828,78 @@ public enum Components {
                 case cache_control
             }
         }
-        /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022`.
-        public struct TextEditorTool_20241022: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/name`.
+        /// - Remark: Generated from `#/components/schemas/BashToolUseInput`.
+        public struct BashToolUseInput: Codable, Hashable, Sendable {
+            /// The bash command to run. Required unless the tool is being restarted.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BashToolUseInput/command`.
+            public var command: Swift.String?
+            /// Specifying true will restart this tool. Otherwise, leave this unspecified.
+            ///
+            /// - Remark: Generated from `#/components/schemas/BashToolUseInput/restart`.
+            public var restart: Swift.Bool?
+            /// Creates a new `BashToolUseInput`.
+            ///
+            /// - Parameters:
+            ///   - command: The bash command to run. Required unless the tool is being restarted.
+            ///   - restart: Specifying true will restart this tool. Otherwise, leave this unspecified.
+            public init(
+                command: Swift.String? = nil,
+                restart: Swift.Bool? = nil
+            ) {
+                self.command = command
+                self.restart = restart
+            }
+            public enum CodingKeys: String, CodingKey {
+                case command
+                case restart
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124`.
+        public struct TextEditorTool_20250124: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/name`.
             @frozen public enum namePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case text_editor = "text_editor"
+                case str_replace_editor = "str_replace_editor"
             }
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/name`.
-            public var name: Components.Schemas.TextEditorTool_20241022.namePayload?
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/type`.
+            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/name`.
+            public var name: Components.Schemas.TextEditorTool_20250124.namePayload?
+            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case text_editor_20241022 = "text_editor_20241022"
+                case text_editor_20250124 = "text_editor_20250124"
             }
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/type`.
-            public var _type: Components.Schemas.TextEditorTool_20241022._typePayload
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/cache_control`.
+            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/type`.
+            public var _type: Components.Schemas.TextEditorTool_20250124._typePayload
+            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control`.
             public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/cache_control/type`.
+                /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control/type`.
                 @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case ephemeral = "ephemeral"
                 }
-                /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/cache_control/type`.
-                public var _type: Components.Schemas.TextEditorTool_20241022.cache_controlPayload._typePayload?
+                /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control/type`.
+                public var _type: Components.Schemas.TextEditorTool_20250124.cache_controlPayload._typePayload?
                 /// Creates a new `cache_controlPayload`.
                 ///
                 /// - Parameters:
                 ///   - _type:
-                public init(_type: Components.Schemas.TextEditorTool_20241022.cache_controlPayload._typePayload? = nil) {
+                public init(_type: Components.Schemas.TextEditorTool_20250124.cache_controlPayload._typePayload? = nil) {
                     self._type = _type
                 }
                 public enum CodingKeys: String, CodingKey {
                     case _type = "type"
                 }
             }
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20241022/cache_control`.
-            public var cache_control: Components.Schemas.TextEditorTool_20241022.cache_controlPayload?
-            /// Creates a new `TextEditorTool_20241022`.
+            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control`.
+            public var cache_control: Components.Schemas.TextEditorTool_20250124.cache_controlPayload?
+            /// Creates a new `TextEditorTool_20250124`.
             ///
             /// - Parameters:
             ///   - name:
             ///   - _type:
             ///   - cache_control:
             public init(
-                name: Components.Schemas.TextEditorTool_20241022.namePayload? = nil,
-                _type: Components.Schemas.TextEditorTool_20241022._typePayload,
-                cache_control: Components.Schemas.TextEditorTool_20241022.cache_controlPayload? = nil
+                name: Components.Schemas.TextEditorTool_20250124.namePayload? = nil,
+                _type: Components.Schemas.TextEditorTool_20250124._typePayload,
+                cache_control: Components.Schemas.TextEditorTool_20250124.cache_controlPayload? = nil
             ) {
                 self.name = name
                 self._type = _type
@@ -1361,7 +1913,12 @@ public enum Components {
         }
         /// - Remark: Generated from `#/components/schemas/LLMModel`.
         @frozen public enum LLMModel: String, Codable, Hashable, Sendable, CaseIterable {
+            case claude_hyphen_3_hyphen_5_hyphen_haiku_hyphen_20241022 = "claude-3-5-haiku-20241022"
+            case claude_hyphen_3_hyphen_5_hyphen_haiku_hyphen_latest = "claude-3-5-haiku-latest"
             case claude_hyphen_3_hyphen_5_hyphen_sonnet_hyphen_20241022 = "claude-3-5-sonnet-20241022"
+            case claude_hyphen_3_hyphen_5_hyphen_sonnet_hyphen_latest = "claude-3-5-sonnet-latest"
+            case claude_hyphen_3_hyphen_7_hyphen_sonnet_hyphen_20250219 = "claude-3-7-sonnet-20250219"
+            case claude_hyphen_3_hyphen_7_hyphen_sonnet_hyphen_latest = "claude-3-7-sonnet-latest"
         }
         /// - Remark: Generated from `#/components/schemas/MessagesResponse`.
         public struct MessagesResponse: Codable, Hashable, Sendable {
@@ -1569,6 +2126,126 @@ public enum Components {
             public enum CodingKeys: String, CodingKey {
                 case _type = "type"
                 case error
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput`.
+        public struct TextEditorToolUseInput: Codable, Hashable, Sendable {
+            /// The commands to run. Allowed options are: `view`, `create`, `str_replace`, `insert`, `undo_edit`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/command`.
+            @frozen public enum commandPayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case view = "view"
+                case create = "create"
+                case str_replace = "str_replace"
+                case insert = "insert"
+                case undo_edit = "undo_edit"
+            }
+            /// The commands to run. Allowed options are: `view`, `create`, `str_replace`, `insert`, `undo_edit`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/command`.
+            public var command: Components.Schemas.TextEditorToolUseInput.commandPayload
+            /// Absolute path to file or directory, e.g. `/repo/file.py` or `/repo`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/path`.
+            public var path: Swift.String
+            /// Required parameter of `create` command, with the content of the file to be created.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/file_text`.
+            public var file_text: Swift.String?
+            /// Required parameter of `str_replace` command containing the string in `path` to replace.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/old_str`.
+            public var old_str: Swift.String?
+            /// Optional parameter of `str_replace` command containing the new string (if not given, no string will be added). Required parameter of `insert` command containing the string to insert.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/new_str`.
+            public var new_str: Swift.String?
+            /// Required parameter of `insert` command. The `new_str` will be inserted AFTER the line `insert_line` of `path`.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/insert_line`.
+            public var insert_line: Swift.Int?
+            /// Optional parameter of `view` command when `path` points to a file. If none is given, the full file is shown. If provided, the file will be shown in the indicated line number range, e.g. [11, 12] will show lines 11 and 12. Indexing at 1 to start. Setting `[start_line, -1]` shows all lines from `start_line` to the end of the file.
+            ///
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUseInput/view_range`.
+            public var view_range: [Swift.Int]?
+            /// Creates a new `TextEditorToolUseInput`.
+            ///
+            /// - Parameters:
+            ///   - command: The commands to run. Allowed options are: `view`, `create`, `str_replace`, `insert`, `undo_edit`.
+            ///   - path: Absolute path to file or directory, e.g. `/repo/file.py` or `/repo`.
+            ///   - file_text: Required parameter of `create` command, with the content of the file to be created.
+            ///   - old_str: Required parameter of `str_replace` command containing the string in `path` to replace.
+            ///   - new_str: Optional parameter of `str_replace` command containing the new string (if not given, no string will be added). Required parameter of `insert` command containing the string to insert.
+            ///   - insert_line: Required parameter of `insert` command. The `new_str` will be inserted AFTER the line `insert_line` of `path`.
+            ///   - view_range: Optional parameter of `view` command when `path` points to a file. If none is given, the full file is shown. If provided, the file will be shown in the indicated line number range, e.g. [11, 12] will show lines 11 and 12. Indexing at 1 to start. Setting `[start_line, -1]` shows all lines from `start_line` to the end of the file.
+            public init(
+                command: Components.Schemas.TextEditorToolUseInput.commandPayload,
+                path: Swift.String,
+                file_text: Swift.String? = nil,
+                old_str: Swift.String? = nil,
+                new_str: Swift.String? = nil,
+                insert_line: Swift.Int? = nil,
+                view_range: [Swift.Int]? = nil
+            ) {
+                self.command = command
+                self.path = path
+                self.file_text = file_text
+                self.old_str = old_str
+                self.new_str = new_str
+                self.insert_line = insert_line
+                self.view_range = view_range
+            }
+            public enum CodingKeys: String, CodingKey {
+                case command
+                case path
+                case file_text
+                case old_str
+                case new_str
+                case insert_line
+                case view_range
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/TextEditorToolUse`.
+        public struct TextEditorToolUse: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUse/type`.
+            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case tool_use = "tool_use"
+            }
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUse/type`.
+            public var _type: Components.Schemas.TextEditorToolUse._typePayload
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUse/id`.
+            public var id: Swift.String
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUse/name`.
+            @frozen public enum namePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case str_replace_editor = "str_replace_editor"
+            }
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUse/name`.
+            public var name: Components.Schemas.TextEditorToolUse.namePayload
+            /// - Remark: Generated from `#/components/schemas/TextEditorToolUse/input`.
+            public var input: Components.Schemas.TextEditorToolUseInput
+            /// Creates a new `TextEditorToolUse`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - id:
+            ///   - name:
+            ///   - input:
+            public init(
+                _type: Components.Schemas.TextEditorToolUse._typePayload,
+                id: Swift.String,
+                name: Components.Schemas.TextEditorToolUse.namePayload,
+                input: Components.Schemas.TextEditorToolUseInput
+            ) {
+                self._type = _type
+                self.id = id
+                self.name = name
+                self.input = input
+            }
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case id
+                case name
+                case input
             }
         }
     }

@@ -481,6 +481,7 @@ components:
         - $ref: '#/components/schemas/ComputerToolUse'
         - $ref: '#/components/schemas/BashToolUse'
         - $ref: '#/components/schemas/CustomToolUse'
+        - $ref: '#/components/schemas/TextEditorToolUse'
 
     CustomToolUse:
       type: object
@@ -820,12 +821,12 @@ components:
 
     Tool:
       oneOf:
-        - $ref: '#/components/schemas/GenericTool'
+        - $ref: '#/components/schemas/CustomTool'
         - $ref: '#/components/schemas/ComputerUseTool_20250124'
         - $ref: '#/components/schemas/BashTool_20250124'
         - $ref: '#/components/schemas/TextEditorTool_20250124'
 
-    GenericTool:
+    CustomTool:
       type: object
       required:
         - name
@@ -921,7 +922,7 @@ components:
       properties:
         name:
           type: string
-          enum: [text_editor]
+          enum: [str_replace_editor]
         type:
           type: string
           enum: [text_editor_20250124]
@@ -936,7 +937,12 @@ components:
     LLMModel:
       type: string
       enum:
-        - claude-3-5-sonnet-20250124
+        - claude-3-5-haiku-20241022
+        - claude-3-5-haiku-latest
+        - claude-3-5-sonnet-20241022
+        - claude-3-5-sonnet-latest
+        - claude-3-7-sonnet-20250219
+        - claude-3-7-sonnet-latest
 
     MessagesResponse:
       type: object
@@ -1042,6 +1048,56 @@ components:
                 - overloaded_error
             message:
               type: string
+
+    TextEditorToolUseInput:
+      type: object
+      required:
+        - command
+        - path
+      properties:
+        command:
+          type: string
+          enum: [view, create, str_replace, insert, undo_edit]
+          description: "The commands to run. Allowed options are: `view`, `create`, `str_replace`, `insert`, `undo_edit`."
+        path:
+          type: string
+          description: "Absolute path to file or directory, e.g. `/repo/file.py` or `/repo`."
+        file_text:
+          type: string
+          description: "Required parameter of `create` command, with the content of the file to be created."
+        old_str:
+          type: string
+          description: "Required parameter of `str_replace` command containing the string in `path` to replace."
+        new_str:
+          type: string
+          description: "Optional parameter of `str_replace` command containing the new string (if not given, no string will be added). Required parameter of `insert` command containing the string to insert."
+        insert_line:
+          type: integer
+          description: "Required parameter of `insert` command. The `new_str` will be inserted AFTER the line `insert_line` of `path`."
+        view_range:
+          type: array
+          items:
+            type: integer
+          description: "Optional parameter of `view` command when `path` points to a file. If none is given, the full file is shown. If provided, the file will be shown in the indicated line number range, e.g. [11, 12] will show lines 11 and 12. Indexing at 1 to start. Setting `[start_line, -1]` shows all lines from `start_line` to the end of the file."
+
+    TextEditorToolUse:
+      type: object
+      required:
+        - type
+        - id
+        - name
+        - input
+      properties:
+        type:
+          type: string
+          enum: [tool_use]
+        id:
+          type: string
+        name:
+          type: string
+          enum: [str_replace_editor]
+        input:
+          $ref: '#/components/schemas/TextEditorToolUseInput'
 
   responses:
     Error400:

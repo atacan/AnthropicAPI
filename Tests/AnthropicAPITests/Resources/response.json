@@ -1,0 +1,31 @@
+{
+  "stop_reason" : "tool_use",
+  "usage" : {
+    "output_tokens" : 156,
+    "cache_read_input_tokens" : 0,
+    "cache_creation_input_tokens" : 2450,
+    "input_tokens" : 753
+  },
+  "type" : "message",
+  "id" : "msg_01U9hE2Eycd5ShPpj7hXNjje",
+  "model" : "claude-3-7-sonnet-20250219",
+  "role" : "assistant",
+  "content" : [
+    {
+      "type" : "text",
+      "text" : "I'll help you save a picture of a cat to your desktop. Let me break this down into steps:\n\n1. First, I'll search for \"cat images\" on Google\n2. Then I'll click on an image of a cat\n3. Right-click on the image and select \"Save Image As\" \n4. Save it to the desktop\n\nLet's start:"
+    },
+    {
+      "id" : "toolu_01YGRTcTsokCMXDTKV7dXwaV",
+      "input" : {
+        "action" : "left_click",
+        "coordinate" : [
+          851,
+          958
+        ]
+      },
+      "name" : "computer",
+      "type" : "tool_use"
+    }
+  ]
+}

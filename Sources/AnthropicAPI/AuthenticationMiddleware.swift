@@ -46,7 +46,6 @@ public struct AuthenticationMiddleware: ClientMiddleware {
             }
         }
 
-        request.headerFields[.authorization] = "\(apiKey)"
         return try await next(request, body, baseURL)
     }
 }
@@ -57,4 +56,5 @@ public enum AnthropicVersion: String, Sendable, CaseIterable {
 
 public enum AnthropicBetaVersion: String, Sendable ,CaseIterable {
     case computerUse2024_10_22 = "computer-use-2024-10-22"
+    case computerUse2025_01_24 = "computer-use-2025-01-24"
 }
