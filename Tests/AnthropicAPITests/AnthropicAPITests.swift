@@ -76,7 +76,8 @@ struct ComputerToolUseInput {
                         .init(
                             role: .user,
                             content: .case1(
-                                "Save a picture of a cat to my desktop by saerching the internet for a cat image and then right-clicking on it and selecting 'Save Picture As'."
+                                // "Save a picture of a cat to my desktop by saerching the internet for a cat image and then right-clicking on it and selecting 'Save Picture As'."
+                                "Turn off dark mode."
                             )
                         ),
                         .init(
