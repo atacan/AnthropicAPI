@@ -861,6 +861,8 @@ components:
           $ref: '#/components/schemas/CacheControl'
     BashToolUseInput:
       type: object
+      required:
+        - command
       properties:
         command:
           description: "The bash command to run. Required unless the tool is being restarted."

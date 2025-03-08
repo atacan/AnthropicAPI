@@ -1662,7 +1662,7 @@ public enum Components {
             /// The bash command to run. Required unless the tool is being restarted.
             ///
             /// - Remark: Generated from `#/components/schemas/BashToolUseInput/command`.
-            public var command: Swift.String?
+            public var command: Swift.String
             /// Specifying true will restart this tool. Otherwise, leave this unspecified.
             ///
             /// - Remark: Generated from `#/components/schemas/BashToolUseInput/restart`.
@@ -1673,7 +1673,7 @@ public enum Components {
             ///   - command: The bash command to run. Required unless the tool is being restarted.
             ///   - restart: Specifying true will restart this tool. Otherwise, leave this unspecified.
             public init(
-                command: Swift.String? = nil,
+                command: Swift.String,
                 restart: Swift.Bool? = nil
             ) {
                 self.command = command
