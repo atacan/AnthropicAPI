@@ -459,52 +459,6 @@ public enum Components {
                 case text
             }
         }
-        /// - Remark: Generated from `#/components/schemas/ToolResultImageContent`.
-        public struct ToolResultImageContent: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/cache_control`.
-            public var cache_control: Components.Schemas.CacheControl?
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/type`.
-            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case base64 = "base64"
-            }
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/type`.
-            public var _type: Components.Schemas.ToolResultImageContent._typePayload
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/media_type`.
-            @frozen public enum media_typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case image_sol_jpeg = "image/jpeg"
-                case image_sol_png = "image/png"
-                case image_sol_gif = "image/gif"
-                case image_sol_webp = "image/webp"
-            }
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/media_type`.
-            public var media_type: Components.Schemas.ToolResultImageContent.media_typePayload
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/data`.
-            public var data: Swift.String
-            /// Creates a new `ToolResultImageContent`.
-            ///
-            /// - Parameters:
-            ///   - cache_control:
-            ///   - _type:
-            ///   - media_type:
-            ///   - data:
-            public init(
-                cache_control: Components.Schemas.CacheControl? = nil,
-                _type: Components.Schemas.ToolResultImageContent._typePayload,
-                media_type: Components.Schemas.ToolResultImageContent.media_typePayload,
-                data: Swift.String
-            ) {
-                self.cache_control = cache_control
-                self._type = _type
-                self.media_type = media_type
-                self.data = data
-            }
-            public enum CodingKeys: String, CodingKey {
-                case cache_control
-                case _type = "type"
-                case media_type
-                case data
-            }
-        }
         /// - Remark: Generated from `#/components/schemas/ToolResultContent`.
         public struct ToolResultContent: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ToolResultContent/type`.
@@ -526,7 +480,7 @@ public enum Components {
                     /// - Remark: Generated from `#/components/schemas/ToolResultContent/content/Case2Payload/case1`.
                     case ToolResultTextContent(Components.Schemas.ToolResultTextContent)
                     /// - Remark: Generated from `#/components/schemas/ToolResultContent/content/Case2Payload/case2`.
-                    case ToolResultImageContent(Components.Schemas.ToolResultImageContent)
+                    case ImageContent(Components.Schemas.ImageContent)
                     public init(from decoder: any Decoder) throws {
                         var errors: [any Error] = []
                         do {
@@ -536,7 +490,7 @@ public enum Components {
                             errors.append(error)
                         }
                         do {
-                            self = .ToolResultImageContent(try .init(from: decoder))
+                            self = .ImageContent(try .init(from: decoder))
                             return
                         } catch {
                             errors.append(error)
@@ -551,7 +505,7 @@ public enum Components {
                         switch self {
                         case let .ToolResultTextContent(value):
                             try value.encode(to: encoder)
-                        case let .ToolResultImageContent(value):
+                        case let .ImageContent(value):
                             try value.encode(to: encoder)
                         }
                     }
