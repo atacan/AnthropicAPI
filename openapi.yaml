@@ -405,24 +405,6 @@ components:
           type: string
           minLength: 1
 
-    ToolResultImageContent:
-      type: object
-      required:
-        - type
-        - media_type
-        - data
-      properties:
-        cache_control:
-          $ref: '#/components/schemas/CacheControl'
-        type:
-          type: string
-          enum: [base64]
-        media_type:
-          type: string
-          enum: [image/jpeg, image/png, image/gif, image/webp]
-        data:
-          type: string
-
     ToolResultContent:
       type: object
       required:
@@ -443,7 +425,7 @@ components:
               items:
                 oneOf:
                   - $ref: '#/components/schemas/ToolResultTextContent'
-                  - $ref: '#/components/schemas/ToolResultImageContent'
+                  - $ref: '#/components/schemas/ImageContent'
 
     ToolUseContent:
       oneOf:
