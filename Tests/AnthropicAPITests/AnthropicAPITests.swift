@@ -90,4 +90,7 @@ struct ComputerToolUseInput {
         
         customDump(response)
     }
+    
+    @Test func testComputerUseWithResult() async throws {}
+        
 }
