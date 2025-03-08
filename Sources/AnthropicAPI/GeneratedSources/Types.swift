@@ -71,26 +71,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2`.
             public struct Case2Payload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control`.
-                public struct cache_controlPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control/type`.
-                    @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                        case ephemeral = "ephemeral"
-                    }
-                    /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control/type`.
-                    public var _type: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload._typePayload?
-                    /// Creates a new `cache_controlPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - _type:
-                    public init(_type: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload._typePayload? = nil) {
-                        self._type = _type
-                    }
-                    public enum CodingKeys: String, CodingKey {
-                        case _type = "type"
-                    }
-                }
-                /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/cache_control`.
-                public var cache_control: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload?
+                public var cache_control: Components.Schemas.CacheControl?
                 /// - Remark: Generated from `#/components/schemas/SystemPrompt/case2/type`.
                 @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                     case text = "text"
@@ -106,7 +87,7 @@ public enum Components {
                 ///   - _type:
                 ///   - text:
                 public init(
-                    cache_control: Components.Schemas.SystemPrompt.Case2Payload.cache_controlPayload? = nil,
+                    cache_control: Components.Schemas.CacheControl? = nil,
                     _type: Components.Schemas.SystemPrompt.Case2Payload._typePayload,
                     text: Swift.String
                 ) {
@@ -280,26 +261,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/TextContent/text`.
             public var text: Swift.String
             /// - Remark: Generated from `#/components/schemas/TextContent/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/TextContent/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/TextContent/cache_control/type`.
-                public var _type: Components.Schemas.TextContent.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.TextContent.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/TextContent/cache_control`.
-            public var cache_control: Components.Schemas.TextContent.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// Creates a new `TextContent`.
             ///
             /// - Parameters:
@@ -309,7 +271,7 @@ public enum Components {
             public init(
                 _type: Components.Schemas.TextContent._typePayload,
                 text: Swift.String,
-                cache_control: Components.Schemas.TextContent.cache_controlPayload? = nil
+                cache_control: Components.Schemas.CacheControl? = nil
             ) {
                 self._type = _type
                 self.text = text
@@ -324,26 +286,7 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/ImageContent`.
         public struct ImageContent: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ImageContent/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ImageContent/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/ImageContent/cache_control/type`.
-                public var _type: Components.Schemas.ImageContent.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.ImageContent.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ImageContent/cache_control`.
-            public var cache_control: Components.Schemas.ImageContent.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// - Remark: Generated from `#/components/schemas/ImageContent/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case image = "image"
@@ -399,7 +342,7 @@ public enum Components {
             ///   - _type:
             ///   - source:
             public init(
-                cache_control: Components.Schemas.ImageContent.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControl? = nil,
                 _type: Components.Schemas.ImageContent._typePayload,
                 source: Components.Schemas.ImageContent.sourcePayload
             ) {
@@ -416,26 +359,7 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/DocumentContent`.
         public struct DocumentContent: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/DocumentContent/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/DocumentContent/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/DocumentContent/cache_control/type`.
-                public var _type: Components.Schemas.DocumentContent.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.DocumentContent.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/DocumentContent/cache_control`.
-            public var cache_control: Components.Schemas.DocumentContent.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// - Remark: Generated from `#/components/schemas/DocumentContent/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case document = "document"
@@ -488,7 +412,7 @@ public enum Components {
             ///   - _type:
             ///   - source:
             public init(
-                cache_control: Components.Schemas.DocumentContent.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControl? = nil,
                 _type: Components.Schemas.DocumentContent._typePayload,
                 source: Components.Schemas.DocumentContent.sourcePayload
             ) {
@@ -505,26 +429,7 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/ToolResultTextContent`.
         public struct ToolResultTextContent: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ToolResultTextContent/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ToolResultTextContent/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/ToolResultTextContent/cache_control/type`.
-                public var _type: Components.Schemas.ToolResultTextContent.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.ToolResultTextContent.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ToolResultTextContent/cache_control`.
-            public var cache_control: Components.Schemas.ToolResultTextContent.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// - Remark: Generated from `#/components/schemas/ToolResultTextContent/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case text = "text"
@@ -540,7 +445,7 @@ public enum Components {
             ///   - _type:
             ///   - text:
             public init(
-                cache_control: Components.Schemas.ToolResultTextContent.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControl? = nil,
                 _type: Components.Schemas.ToolResultTextContent._typePayload,
                 text: Swift.String
             ) {
@@ -557,26 +462,7 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/ToolResultImageContent`.
         public struct ToolResultImageContent: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/cache_control/type`.
-                public var _type: Components.Schemas.ToolResultImageContent.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.ToolResultImageContent.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/cache_control`.
-            public var cache_control: Components.Schemas.ToolResultImageContent.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// - Remark: Generated from `#/components/schemas/ToolResultImageContent/type`.
             @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case base64 = "base64"
@@ -602,7 +488,7 @@ public enum Components {
             ///   - media_type:
             ///   - data:
             public init(
-                cache_control: Components.Schemas.ToolResultImageContent.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControl? = nil,
                 _type: Components.Schemas.ToolResultImageContent._typePayload,
                 media_type: Components.Schemas.ToolResultImageContent.media_typePayload,
                 data: Swift.String
@@ -1649,26 +1535,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/CustomTool/input_schema`.
             public var input_schema: Components.Schemas.CustomTool.input_schemaPayload
             /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control/type`.
-                public var _type: Components.Schemas.CustomTool.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.CustomTool.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/CustomTool/cache_control`.
-            public var cache_control: Components.Schemas.CustomTool.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// Creates a new `CustomTool`.
             ///
             /// - Parameters:
@@ -1682,7 +1549,7 @@ public enum Components {
                 description: Swift.String? = nil,
                 name: Swift.String,
                 input_schema: Components.Schemas.CustomTool.input_schemaPayload,
-                cache_control: Components.Schemas.CustomTool.cache_controlPayload? = nil
+                cache_control: Components.Schemas.CacheControl? = nil
             ) {
                 self._type = _type
                 self.description = description
@@ -1717,26 +1584,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/type`.
             public var _type: Components.Schemas.ComputerUseTool_20250124._typePayload
             /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control/type`.
-                public var _type: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/cache_control`.
-            public var cache_control: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// - Remark: Generated from `#/components/schemas/ComputerUseTool_20250124/display_number`.
             public var display_number: Swift.Int?
             /// Creates a new `ComputerUseTool_20250124`.
@@ -1753,7 +1601,7 @@ public enum Components {
                 display_width_px: Swift.Int? = nil,
                 name: Components.Schemas.ComputerUseTool_20250124.namePayload? = nil,
                 _type: Components.Schemas.ComputerUseTool_20250124._typePayload,
-                cache_control: Components.Schemas.ComputerUseTool_20250124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControl? = nil,
                 display_number: Swift.Int? = nil
             ) {
                 self.display_height_px = display_height_px
@@ -1787,26 +1635,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/BashTool_20250124/type`.
             public var _type: Components.Schemas.BashTool_20250124._typePayload
             /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control/type`.
-                public var _type: Components.Schemas.BashTool_20250124.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.BashTool_20250124.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control`.
-            public var cache_control: Components.Schemas.BashTool_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// Creates a new `BashTool_20250124`.
             ///
             /// - Parameters:
@@ -1816,7 +1645,7 @@ public enum Components {
             public init(
                 name: Components.Schemas.BashTool_20250124.namePayload? = nil,
                 _type: Components.Schemas.BashTool_20250124._typePayload,
-                cache_control: Components.Schemas.BashTool_20250124.cache_controlPayload? = nil
+                cache_control: Components.Schemas.CacheControl? = nil
             ) {
                 self.name = name
                 self._type = _type
@@ -1870,26 +1699,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/type`.
             public var _type: Components.Schemas.TextEditorTool_20250124._typePayload
             /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control`.
-            public struct cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control/type`.
-                @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
-                    case ephemeral = "ephemeral"
-                }
-                /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control/type`.
-                public var _type: Components.Schemas.TextEditorTool_20250124.cache_controlPayload._typePayload?
-                /// Creates a new `cache_controlPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Components.Schemas.TextEditorTool_20250124.cache_controlPayload._typePayload? = nil) {
-                    self._type = _type
-                }
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-            /// - Remark: Generated from `#/components/schemas/TextEditorTool_20250124/cache_control`.
-            public var cache_control: Components.Schemas.TextEditorTool_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControl?
             /// Creates a new `TextEditorTool_20250124`.
             ///
             /// - Parameters:
@@ -1899,7 +1709,7 @@ public enum Components {
             public init(
                 name: Components.Schemas.TextEditorTool_20250124.namePayload? = nil,
                 _type: Components.Schemas.TextEditorTool_20250124._typePayload,
-                cache_control: Components.Schemas.TextEditorTool_20250124.cache_controlPayload? = nil
+                cache_control: Components.Schemas.CacheControl? = nil
             ) {
                 self.name = name
                 self._type = _type
@@ -2246,6 +2056,25 @@ public enum Components {
                 case id
                 case name
                 case input
+            }
+        }
+        /// - Remark: Generated from `#/components/schemas/CacheControl`.
+        public struct CacheControl: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/CacheControl/type`.
+            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case ephemeral = "ephemeral"
+            }
+            /// - Remark: Generated from `#/components/schemas/CacheControl/type`.
+            public var _type: Components.Schemas.CacheControl._typePayload?
+            /// Creates a new `CacheControl`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            public init(_type: Components.Schemas.CacheControl._typePayload? = nil) {
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
             }
         }
     }
