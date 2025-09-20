@@ -760,7 +760,7 @@ components:
           enum: [wait]
         duration:
           type: integer
-          description: "The duration in seconds to wait."
+          description: "The duration in seconds to wait"
 
     Coordinate:
       type: array
