@@ -1,0 +1,27 @@
+.DS_Store
+/.build
+/.swiftpm
+/.devContainer
+/Packages
+/*.xcodeproj
+xcuserdata/
+# /.vscode/*
+!/.vscode/hummingbird.code-snippets
+.env.*
+.env
+**/*.env
+
+*.m4a
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+.claude-trace/
+
+# Scripts dependencies
+scripts/node_modules/
+scripts/package-lock.json
+scripts/test-output.yaml
