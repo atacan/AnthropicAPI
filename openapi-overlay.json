@@ -41,6 +41,54 @@
       "update": {
         "required": ["source", "title", "type"]
       }
+    },
+    {
+      "target": "$.components.schemas.Message.required",
+      "description": "Remove stop_sequence from Message required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.Message",
+      "description": "Re-add required array without stop_sequence",
+      "update": {
+        "required": ["id", "type", "role", "content", "model", "stop_reason", "usage"]
+      }
+    },
+    {
+      "target": "$.components.schemas.BetaMessage.required",
+      "description": "Remove stop_sequence from BetaMessage required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.BetaMessage",
+      "description": "Re-add required array without stop_sequence",
+      "update": {
+        "required": ["id", "type", "role", "content", "model", "stop_reason", "usage", "context_management", "container"]
+      }
+    },
+    {
+      "target": "$.components.schemas.MessageDelta.required",
+      "description": "Remove stop_sequence from MessageDelta required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.MessageDelta",
+      "description": "Re-add required array without stop_sequence",
+      "update": {
+        "required": ["stop_reason"]
+      }
+    },
+    {
+      "target": "$.components.schemas.BetaMessageDelta.required",
+      "description": "Remove stop_sequence from BetaMessageDelta required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.BetaMessageDelta",
+      "description": "Re-add required array without stop_sequence",
+      "update": {
+        "required": ["container", "stop_reason"]
+      }
     }
   ]
 }
