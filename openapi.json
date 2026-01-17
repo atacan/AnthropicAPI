@@ -134,17 +134,21 @@ paths:
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately before this object.
             title: Before Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately before this object.
         - name: after_id
           in: query
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately after this object.
             title: After Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately after this object.
         - name: limit
           in: query
           required: false
@@ -229,7 +233,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/models/{model_id}':
+  /v1/models/{model_id}:
     get:
       summary: Get a Model
       description: |-
@@ -373,17 +377,21 @@ paths:
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately before this object.
             title: Before Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately before this object.
         - name: after_id
           in: query
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately after this object.
             title: After Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately after this object.
         - name: limit
           in: query
           required: false
@@ -445,7 +453,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/messages/batches/{message_batch_id}':
+  /v1/messages/batches/{message_batch_id}:
     get:
       summary: Retrieve a Message Batch
       description: |-
@@ -568,7 +576,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/messages/batches/{message_batch_id}/cancel':
+  /v1/messages/batches/{message_batch_id}/cancel:
     post:
       summary: Cancel a Message Batch
       description: |-
@@ -617,7 +625,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/messages/batches/{message_batch_id}/results':
+  /v1/messages/batches/{message_batch_id}/results:
     get:
       summary: Retrieve Message Batch results
       description: |-
@@ -807,17 +815,21 @@ paths:
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately before this object.
             title: Before Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately before this object.
         - name: after_id
           in: query
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately after this object.
             title: After Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately after this object.
         - name: limit
           in: query
           required: false
@@ -902,7 +914,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/files/{file_id}':
+  /v1/files/{file_id}:
     get:
       summary: Get File Metadata
       operationId: get_file_metadata_v1_files__file_id__get
@@ -1061,7 +1073,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/files/{file_id}/content':
+  /v1/files/{file_id}/content:
     get:
       summary: Download File
       operationId: download_file_v1_files__file_id__content_get
@@ -1188,7 +1200,6 @@ paths:
           multipart/form-data:
             schema:
               $ref: '#/components/schemas/Body_create_skill_v1_skills_post'
-        required: true
       responses:
         '200':
           description: Successful Response
@@ -1323,7 +1334,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/skills/{skill_id}':
+  /v1/skills/{skill_id}:
     get:
       summary: Get Skill
       operationId: get_skill_v1_skills__skill_id__get
@@ -1494,7 +1505,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/skills/{skill_id}/versions':
+  /v1/skills/{skill_id}/versions:
     post:
       summary: Create Skill Version
       operationId: create_skill_version_v1_skills__skill_id__versions_post
@@ -1555,7 +1566,6 @@ paths:
           multipart/form-data:
             schema:
               $ref: '#/components/schemas/Body_create_skill_version_v1_skills__skill_id__versions_post'
-        required: true
       responses:
         '200':
           description: Successful Response
@@ -1679,7 +1689,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  '/v1/skills/{skill_id}/versions/{version}':
+  /v1/skills/{skill_id}/versions/{version}:
     get:
       summary: Get Skill Version
       operationId: get_skill_version_v1_skills__skill_id__versions__version__get
@@ -1962,17 +1972,21 @@ paths:
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately before this object.
             title: Before Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately before this object.
         - name: after_id
           in: query
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately after this object.
             title: After Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately after this object.
         - name: limit
           in: query
           required: false
@@ -2057,7 +2071,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/models/{model_id}?beta=true':
+  /v1/models/{model_id}?beta=true:
     get:
       summary: Get a Model
       description: |-
@@ -2224,17 +2238,21 @@ paths:
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately before this object.
             title: Before Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately before this object.
         - name: after_id
           in: query
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately after this object.
             title: After Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately after this object.
         - name: limit
           in: query
           required: false
@@ -2319,7 +2337,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/messages/batches/{message_batch_id}?beta=true':
+  /v1/messages/batches/{message_batch_id}?beta=true:
     get:
       summary: Retrieve a Message Batch
       description: |-
@@ -2488,7 +2506,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/messages/batches/{message_batch_id}/cancel?beta=true':
+  /v1/messages/batches/{message_batch_id}/cancel?beta=true:
     post:
       summary: Cancel a Message Batch
       description: |-
@@ -2560,7 +2578,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/messages/batches/{message_batch_id}/results?beta=true':
+  /v1/messages/batches/{message_batch_id}/results?beta=true:
     get:
       summary: Retrieve Message Batch results
       description: |-
@@ -2796,17 +2814,21 @@ paths:
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately before this object.
             title: Before Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately before this object.
         - name: after_id
           in: query
           required: false
           schema:
             type: string
-            description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+            description: ID of the object to use as a cursor for pagination. When provided,
+              returns the page of results immediately after this object.
             title: After Id
-          description: 'ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately after this object.'
+          description: ID of the object to use as a cursor for pagination. When provided,
+            returns the page of results immediately after this object.
         - name: limit
           in: query
           required: false
@@ -2891,7 +2913,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/files/{file_id}?beta=true':
+  /v1/files/{file_id}?beta=true:
     get:
       summary: Get File Metadata
       operationId: beta_get_file_metadata_v1_files__file_id__get
@@ -3050,7 +3072,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/files/{file_id}/content?beta=true':
+  /v1/files/{file_id}/content?beta=true:
     get:
       summary: Download File
       operationId: beta_download_file_v1_files__file_id__content_get
@@ -3177,7 +3199,6 @@ paths:
           multipart/form-data:
             schema:
               $ref: '#/components/schemas/BetaBody_create_skill_v1_skills_post'
-        required: true
       responses:
         '200':
           description: Successful Response
@@ -3314,7 +3335,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/skills/{skill_id}?beta=true':
+  /v1/skills/{skill_id}?beta=true:
     get:
       summary: Get Skill
       operationId: beta_get_skill_v1_skills__skill_id__get
@@ -3485,7 +3506,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/skills/{skill_id}/versions?beta=true':
+  /v1/skills/{skill_id}/versions?beta=true:
     post:
       summary: Create Skill Version
       operationId: beta_create_skill_version_v1_skills__skill_id__versions_post
@@ -3546,7 +3567,6 @@ paths:
           multipart/form-data:
             schema:
               $ref: '#/components/schemas/BetaBody_create_skill_version_v1_skills__skill_id__versions_post'
-        required: true
       responses:
         '200':
           description: Successful Response
@@ -3672,7 +3692,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaErrorResponse'
-  '/v1/skills/{skill_id}/versions/{version}?beta=true':
+  /v1/skills/{skill_id}/versions/{version}?beta=true:
     get:
       summary: Get Skill Version
       operationId: beta_get_skill_version_v1_skills__skill_id__versions__version__get
@@ -4112,7 +4132,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -4165,7 +4186,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -4355,7 +4377,8 @@ components:
             - type: string
               enum:
                 - all
-          description: Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed.
+          description: Number of most recent assistant turns to keep thinking blocks for.
+            Older turns will have their thinking blocks removed.
           title: Keep
         type:
           title: Type
@@ -4371,14 +4394,17 @@ components:
       properties:
         clear_at_least:
           $ref: '#/components/schemas/BetaInputTokensClearAtLeast'
-          description: Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many tokens can be removed.
+          description: Minimum number of tokens that must be cleared when triggered.
+            Context will only be modified if at least this many tokens can be
+            removed.
         clear_tool_inputs:
           oneOf:
             - type: boolean
             - items:
                 type: string
               type: array
-          description: Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
+          description: Whether to clear all tool inputs (bool) or specific tool inputs to
+            clear (list)
           title: Clear Tool Inputs
         exclude_tools:
           items:
@@ -4444,7 +4470,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         name:
@@ -4490,7 +4517,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         name:
@@ -4536,7 +4564,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         display_height_px:
@@ -4547,7 +4576,7 @@ components:
         display_number:
           minimum: 0
           type: integer
-          description: 'The X11 display number (e.g. 0, 1) for the display.'
+          description: The X11 display number (e.g. 0, 1) for the display.
           title: Display Number
         display_width_px:
           description: The width of the display in pixels.
@@ -4606,7 +4635,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         display_height_px:
@@ -4617,7 +4647,7 @@ components:
         display_number:
           minimum: 0
           type: integer
-          description: 'The X11 display number (e.g. 0, 1) for the display.'
+          description: The X11 display number (e.g. 0, 1) for the display.
           title: Display Number
         display_width_px:
           description: The width of the display in pixels.
@@ -4676,7 +4706,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         display_height_px:
@@ -4687,7 +4718,7 @@ components:
         display_number:
           minimum: 0
           type: integer
-          description: 'The X11 display number (e.g. 0, 1) for the display.'
+          description: The X11 display number (e.g. 0, 1) for the display.
           title: Display Number
         display_width_px:
           description: The width of the display in pixels.
@@ -4695,7 +4726,8 @@ components:
           title: Display Width Px
           type: integer
         enable_zoom:
-          description: Whether to enable an action to take a zoomed-in screenshot of the screen.
+          description: Whether to enable an action to take a zoomed-in screenshot of the
+            screen.
           title: Enable Zoom
           type: boolean
         input_examples:
@@ -4730,7 +4762,8 @@ components:
       title: ComputerUseTool_20251124
       type: object
     BetaContainer:
-      description: Information about the container used in the request (for the code execution tool)
+      description: Information about the container used in the request (for the code
+        execution tool)
       properties:
         expires_at:
           description: The time at which the container will expire.
@@ -4745,13 +4778,11 @@ components:
           items:
             $ref: '#/components/schemas/BetaSkill'
           type: array
-          default: null
           description: Skills loaded in the container
           title: Skills
       required:
         - expires_at
         - id
-        - skills
       title: Container
       type: object
     BetaContainerParams:
@@ -4933,7 +4964,7 @@ components:
       additionalProperties: false
       examples:
         - messages:
-            - content: 'Hello, world'
+            - content: Hello, world
               role: user
           model: claude-sonnet-4-5-20250929
       properties:
@@ -5008,10 +5039,12 @@ components:
           $ref: '#/components/schemas/Model'
         output_config:
           $ref: '#/components/schemas/BetaOutputConfig'
-          description: Configuration options for the model's output. Controls aspects like how much effort the model puts into its response.
+          description: Configuration options for the model's output. Controls aspects like
+            how much effort the model puts into its response.
         output_format:
           $ref: '#/components/schemas/BetaJsonOutputFormat'
           description: |
+            
             A schema to specify Claude's output format in responses.
         system:
           oneOf:
@@ -5100,10 +5133,10 @@ components:
               input_schema:
                 properties:
                   location:
-                    description: 'The city and state, e.g. San Francisco, CA'
+                    description: The city and state, e.g. San Francisco, CA
                     type: string
                   unit:
-                    description: 'Unit for the output - one of (celsius, fahrenheit)'
+                    description: Unit for the output - one of (celsius, fahrenheit)
                     type: string
                 required:
                   - location
@@ -5144,12 +5177,12 @@ components:
         input_tokens:
           type: integer
           title: Input Tokens
-          description: 'The total number of tokens across the provided list of messages, system prompt, and tools.'
+          description: The total number of tokens across the provided list of messages,
+            system prompt, and tools.
           examples:
             - 2095
       type: object
       required:
-        - context_management
         - input_tokens
       title: CountMessageTokensResponse
       examples:
@@ -5158,7 +5191,8 @@ components:
       additionalProperties: false
       properties:
         requests:
-          description: List of requests for prompt completion. Each is an individual request to create a Message.
+          description: List of requests for prompt completion. Each is an individual
+            request to create a Message.
           items:
             $ref: '#/components/schemas/BetaMessageBatchIndividualRequestParams'
           maxItems: 10000
@@ -5174,7 +5208,7 @@ components:
       example:
         max_tokens: 1024
         messages:
-          - content: 'Hello, world'
+          - content: Hello, world
             role: user
         model: claude-sonnet-4-5-20250929
       properties:
@@ -5270,10 +5304,12 @@ components:
           description: An object describing metadata about the request.
         output_config:
           $ref: '#/components/schemas/BetaOutputConfig'
-          description: Configuration options for the model's output. Controls aspects like how much effort the model puts into its response.
+          description: Configuration options for the model's output. Controls aspects like
+            how much effort the model puts into its response.
         output_format:
           $ref: '#/components/schemas/BetaJsonOutputFormat'
           description: |
+            
             A schema to specify Claude's output format in responses.
         service_tier:
           description: |-
@@ -5406,10 +5442,10 @@ components:
               input_schema:
                 properties:
                   location:
-                    description: 'The city and state, e.g. San Francisco, CA'
+                    description: The city and state, e.g. San Francisco, CA
                     type: string
                   unit:
-                    description: 'Unit for the output - one of (celsius, fahrenheit)'
+                    description: Unit for the output - one of (celsius, fahrenheit)
                     type: string
                 required:
                   - location
@@ -5531,9 +5567,7 @@ components:
       type: object
       required:
         - created_at
-        - display_title
         - id
-        - latest_version
         - source
         - type
         - updated_at
@@ -5736,7 +5770,6 @@ components:
           title: Error
         request_id:
           type: string
-          default: null
           title: Request Id
         type:
           default: error
@@ -5746,7 +5779,6 @@ components:
             - error
       required:
         - error
-        - request_id
         - type
       title: ErrorResponse
       type: object
@@ -5988,9 +6020,7 @@ components:
       type: object
       required:
         - created_at
-        - display_title
         - id
-        - latest_version
         - source
         - type
         - updated_at
@@ -6219,7 +6249,8 @@ components:
         first_id:
           type: string
           title: First Id
-          description: First ID in the `data` list. Can be used as the `before_id` for the previous page.
+          description: First ID in the `data` list. Can be used as the `before_id` for the
+            previous page.
         has_more:
           type: boolean
           title: Has More
@@ -6227,14 +6258,13 @@ components:
         last_id:
           type: string
           title: Last Id
-          description: Last ID in the `data` list. Can be used as the `after_id` for the next page.
+          description: Last ID in the `data` list. Can be used as the `after_id` for the
+            next page.
       type: object
       required:
         - data
-        - first_id
         - has_more
-        - last_id
-      title: 'ListResponse[MessageBatch]'
+      title: ListResponse[MessageBatch]
     BetaListResponse_ModelInfo_:
       properties:
         data:
@@ -6245,7 +6275,8 @@ components:
         first_id:
           type: string
           title: First Id
-          description: First ID in the `data` list. Can be used as the `before_id` for the previous page.
+          description: First ID in the `data` list. Can be used as the `before_id` for the
+            previous page.
         has_more:
           type: boolean
           title: Has More
@@ -6253,14 +6284,13 @@ components:
         last_id:
           type: string
           title: Last Id
-          description: Last ID in the `data` list. Can be used as the `after_id` for the next page.
+          description: Last ID in the `data` list. Can be used as the `after_id` for the
+            next page.
       type: object
       required:
         - data
-        - first_id
         - has_more
-        - last_id
-      title: 'ListResponse[ModelInfo]'
+      title: ListResponse[ModelInfo]
     BetaListSkillVersionsResponse:
       properties:
         data:
@@ -6278,7 +6308,8 @@ components:
         next_page:
           type: string
           title: Next Page
-          description: Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+          description: Token to provide in as `page` in the subsequent request to retrieve
+            the next page of data.
           examples:
             - page_MjAyNS0wNS0xNFQwMDowMDowMFo=
             - null
@@ -6288,7 +6319,6 @@ components:
       required:
         - data
         - has_more
-        - next_page
       title: ListSkillVersionsResponse
     BetaListSkillsResponse:
       properties:
@@ -6323,7 +6353,6 @@ components:
       required:
         - data
         - has_more
-        - next_page
       title: ListSkillsResponse
     BetaMCPToolConfig:
       additionalProperties: false
@@ -6370,7 +6399,7 @@ components:
           additionalProperties:
             $ref: '#/components/schemas/BetaMCPToolConfig'
           type: object
-          description: 'Configuration overrides for specific tools, keyed by tool name'
+          description: Configuration overrides for specific tools, keyed by tool name
           title: Configs
         default_config:
           $ref: '#/components/schemas/BetaMCPToolDefaultConfig'
@@ -6412,7 +6441,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -6543,7 +6573,6 @@ components:
           title: Stop Reason
         stop_sequence:
           type: string
-          default: null
           description: |-
             Which custom stop sequence was generated, if any.
 
@@ -6584,11 +6613,7 @@ components:
         - role
         - content
         - model
-        - stop_reason
-        - stop_sequence
         - usage
-        - context_management
-        - container
       title: Message
       type: object
       x-stainless-python-custom-imports:
@@ -6599,21 +6624,25 @@ components:
           type: string
           format: date-time
           title: Archived At
-          description: RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became unavailable.
+          description: RFC 3339 datetime string representing the time at which the Message
+            Batch was archived and its results became unavailable.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         cancel_initiated_at:
           type: string
           format: date-time
           title: Cancel Initiated At
-          description: RFC 3339 datetime string representing the time at which cancellation was initiated for the Message Batch. Specified only if cancellation was initiated.
+          description: RFC 3339 datetime string representing the time at which
+            cancellation was initiated for the Message Batch. Specified only if
+            cancellation was initiated.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         created_at:
           type: string
           format: date-time
           title: Created At
-          description: RFC 3339 datetime string representing the time at which the Message Batch was created.
+          description: RFC 3339 datetime string representing the time at which the Message
+            Batch was created.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         ended_at:
@@ -6630,7 +6659,9 @@ components:
           type: string
           format: date-time
           title: Expires At
-          description: 'RFC 3339 datetime string representing the time at which the Message Batch will expire and end processing, which is 24 hours after creation.'
+          description: RFC 3339 datetime string representing the time at which the Message
+            Batch will expire and end processing, which is 24 hours after
+            creation.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         id:
@@ -6664,7 +6695,7 @@ components:
 
             Results in the file are not guaranteed to be in the same order as requests. Use the `custom_id` field to match results to requests.
           examples:
-            - 'https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results'
+            - https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results
         type:
           type: string
           title: Type
@@ -6677,15 +6708,11 @@ components:
             - message_batch
       type: object
       required:
-        - archived_at
-        - cancel_initiated_at
         - created_at
-        - ended_at
         - expires_at
         - id
         - processing_status
         - request_counts
-        - results_url
         - type
       title: MessageBatch
     BetaMessageBatchIndividualRequestParams:
@@ -6700,7 +6727,7 @@ components:
             - my-custom-id-1
           maxLength: 64
           minLength: 1
-          pattern: '^[a-zA-Z0-9_-]{1,64}$'
+          pattern: ^[a-zA-Z0-9_-]{1,64}$
           title: Custom Id
           type: string
         params:
@@ -6715,7 +6742,8 @@ components:
       title: MessageBatchIndividualRequestParams
       type: object
     BetaMessageBatchIndividualResponse:
-      description: This is a single line in the response `.jsonl` file and does not represent the response as a whole.
+      description: This is a single line in the response `.jsonl` file and does not
+        represent the response as a whole.
       properties:
         custom_id:
           description: |-
@@ -6764,12 +6792,7 @@ components:
           title: Stop Reason
         stop_sequence:
           type: string
-          default: null
           title: Stop Sequence
-      required:
-        - container
-        - stop_reason
-        - stop_sequence
       title: MessageDelta
       type: object
     BetaMessageDeltaEvent:
@@ -6777,7 +6800,8 @@ components:
         context_management:
           $ref: '#/components/schemas/BetaResponseContextManagement'
           default: null
-          description: Information about context management strategies applied during the request
+          description: Information about context management strategies applied during the
+            request
         delta:
           $ref: '#/components/schemas/BetaMessageDelta'
         type:
@@ -6801,7 +6825,6 @@ components:
           examples:
             - output_tokens: 503
       required:
-        - context_management
         - delta
         - type
         - usage
@@ -6812,7 +6835,6 @@ components:
         cache_creation_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The cumulative number of input tokens used to create the cache entry.
           examples:
             - 2051
@@ -6820,7 +6842,6 @@ components:
         cache_read_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The cumulative number of input tokens read from the cache.
           examples:
             - 2051
@@ -6828,7 +6849,6 @@ components:
         input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The cumulative number of input tokens which were used.
           examples:
             - 2095
@@ -6844,11 +6864,7 @@ components:
           default: null
           description: The number of server tool requests.
       required:
-        - cache_creation_input_tokens
-        - cache_read_input_tokens
-        - input_tokens
         - output_tokens
-        - server_tool_use
       title: MessageDeltaUsage
       type: object
     BetaMessageStartEvent:
@@ -6917,7 +6933,9 @@ components:
           type: string
           format: date-time
           title: Created At
-          description: RFC 3339 datetime string representing the time at which the model was released. May be set to an epoch value if the release date is unknown.
+          description: RFC 3339 datetime string representing the time at which the model
+            was released. May be set to an epoch value if the release date is
+            unknown.
           examples:
             - '2025-02-19T00:00:00Z'
         display_name:
@@ -7114,7 +7132,7 @@ components:
             - $ref: '#/components/schemas/BetaRequestBashCodeExecutionResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -7173,7 +7191,6 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_char_index
         - start_char_index
         - type
@@ -7254,7 +7271,7 @@ components:
             - $ref: '#/components/schemas/BetaRequestCodeExecutionResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -7341,7 +7358,6 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_block_index
         - start_block_index
         - type
@@ -7550,7 +7566,7 @@ components:
           title: Is Error
           type: boolean
         tool_use_id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Tool Use Id
           type: string
         type:
@@ -7576,7 +7592,7 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Id
           type: string
         input:
@@ -7633,7 +7649,6 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_page_number
         - start_page_number
         - type
@@ -7726,7 +7741,6 @@ components:
         - search_result_index
         - source
         - start_block_index
-        - title
         - type
       title: RequestSearchResultLocationCitation
       type: object
@@ -7753,7 +7767,7 @@ components:
             - $ref: '#/components/schemas/BetaServerToolCaller'
           title: Caller
         id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Id
           type: string
         input:
@@ -7892,7 +7906,7 @@ components:
             - $ref: '#/components/schemas/BetaRequestTextEditorCodeExecutionStrReplaceResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -7993,7 +8007,7 @@ components:
         tool_name:
           maxLength: 64
           minLength: 1
-          pattern: '^[a-zA-Z0-9_-]{1,64}$'
+          pattern: ^[a-zA-Z0-9_-]{1,64}$
           title: Tool Name
           type: string
         type:
@@ -8051,7 +8065,7 @@ components:
           title: Is Error
           type: boolean
         tool_use_id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Tool Use Id
           type: string
         type:
@@ -8082,7 +8096,7 @@ components:
             - $ref: '#/components/schemas/BetaRequestToolSearchToolSearchResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -8152,7 +8166,7 @@ components:
             - $ref: '#/components/schemas/BetaServerToolCaller'
           title: Caller
         id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Id
           type: string
         input:
@@ -8218,7 +8232,7 @@ components:
             - $ref: '#/components/schemas/BetaRequestWebFetchResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -8301,7 +8315,6 @@ components:
       required:
         - cited_text
         - encrypted_index
-        - title
         - type
         - url
       title: RequestWebSearchResultLocationCitation
@@ -8330,7 +8343,7 @@ components:
                   variant_constructor: BetaNewWebSearchToolRequestError
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -8413,7 +8426,7 @@ components:
             - $ref: '#/components/schemas/BetaResponseBashCodeExecutionResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -8460,7 +8473,6 @@ components:
           type: integer
         file_id:
           type: string
-          default: null
           title: File Id
         start_char_index:
           minimum: 0
@@ -8475,9 +8487,7 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_char_index
-        - file_id
         - start_char_index
         - type
       title: ResponseCharLocationCitation
@@ -8596,7 +8606,7 @@ components:
             - $ref: '#/components/schemas/BetaResponseCodeExecutionResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -8660,7 +8670,6 @@ components:
           type: integer
         file_id:
           type: string
-          default: null
           title: File Id
         start_block_index:
           minimum: 0
@@ -8675,9 +8684,7 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_block_index
-        - file_id
         - start_block_index
         - type
       title: ResponseContentBlockLocationCitation
@@ -8719,7 +8726,6 @@ components:
           title: Source
         title:
           type: string
-          default: null
           description: The title of the document
           title: Title
         type:
@@ -8729,9 +8735,7 @@ components:
           enum:
             - document
       required:
-        - citations
         - source
-        - title
         - type
       title: ResponseDocumentBlock
       type: object
@@ -8751,7 +8755,7 @@ components:
           title: Is Error
           type: boolean
         tool_use_id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Tool Use Id
           type: string
         type:
@@ -8770,7 +8774,7 @@ components:
     BetaResponseMCPToolUseBlock:
       properties:
         id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Id
           type: string
         input:
@@ -8816,7 +8820,6 @@ components:
           type: integer
         file_id:
           type: string
-          default: null
           title: File Id
         start_page_number:
           minimum: 1
@@ -8831,9 +8834,7 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_page_number
-        - file_id
         - start_page_number
         - type
       title: ResponsePageLocationCitation
@@ -8888,7 +8889,6 @@ components:
         - search_result_index
         - source
         - start_block_index
-        - title
         - type
       title: ResponseSearchResultLocationCitation
       type: object
@@ -8907,7 +8907,7 @@ components:
             - $ref: '#/components/schemas/BetaServerToolCaller'
           title: Caller
         id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Id
           type: string
         input:
@@ -8958,7 +8958,6 @@ components:
               - $ref: '#/components/schemas/BetaResponseWebSearchResultLocationCitation'
               - $ref: '#/components/schemas/BetaResponseSearchResultLocationCitation'
           type: array
-          default: null
           description: |-
             Citations supporting the text block.
 
@@ -8976,7 +8975,6 @@ components:
           enum:
             - text
       required:
-        - citations
         - text
         - type
       title: ResponseTextBlock
@@ -9003,23 +9001,18 @@ components:
           items:
             type: string
           type: array
-          default: null
           title: Lines
         new_lines:
           type: integer
-          default: null
           title: New Lines
         new_start:
           type: integer
-          default: null
           title: New Start
         old_lines:
           type: integer
-          default: null
           title: Old Lines
         old_start:
           type: integer
-          default: null
           title: Old Start
         type:
           default: text_editor_code_execution_str_replace_result
@@ -9028,11 +9021,6 @@ components:
           enum:
             - text_editor_code_execution_str_replace_result
       required:
-        - lines
-        - new_lines
-        - new_start
-        - old_lines
-        - old_start
         - type
       title: ResponseTextEditorCodeExecutionStrReplaceResultBlock
       type: object
@@ -9046,7 +9034,7 @@ components:
             - $ref: '#/components/schemas/BetaResponseTextEditorCodeExecutionStrReplaceResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -9067,7 +9055,6 @@ components:
           $ref: '#/components/schemas/BetaTextEditorCodeExecutionToolResultErrorCode'
         error_message:
           type: string
-          default: null
           title: Error Message
         type:
           default: text_editor_code_execution_tool_result_error
@@ -9077,7 +9064,6 @@ components:
             - text_editor_code_execution_tool_result_error
       required:
         - error_code
-        - error_message
         - type
       title: ResponseTextEditorCodeExecutionToolResultError
       type: object
@@ -9095,15 +9081,12 @@ components:
           type: string
         num_lines:
           type: integer
-          default: null
           title: Num Lines
         start_line:
           type: integer
-          default: null
           title: Start Line
         total_lines:
           type: integer
-          default: null
           title: Total Lines
         type:
           default: text_editor_code_execution_view_result
@@ -9114,9 +9097,6 @@ components:
       required:
         - content
         - file_type
-        - num_lines
-        - start_line
-        - total_lines
         - type
       title: ResponseTextEditorCodeExecutionViewResultBlock
       type: object
@@ -9145,7 +9125,7 @@ components:
         tool_name:
           maxLength: 64
           minLength: 1
-          pattern: '^[a-zA-Z0-9_-]{1,64}$'
+          pattern: ^[a-zA-Z0-9_-]{1,64}$
           title: Tool Name
           type: string
         type:
@@ -9167,7 +9147,7 @@ components:
             - $ref: '#/components/schemas/BetaResponseToolSearchToolSearchResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -9188,7 +9168,6 @@ components:
           $ref: '#/components/schemas/BetaToolSearchToolResultErrorCode'
         error_message:
           type: string
-          default: null
           title: Error Message
         type:
           default: tool_search_tool_result_error
@@ -9198,7 +9177,6 @@ components:
             - tool_search_tool_result_error
       required:
         - error_code
-        - error_message
         - type
       title: ResponseToolSearchToolResultError
       type: object
@@ -9235,7 +9213,7 @@ components:
             - $ref: '#/components/schemas/BetaServerToolCaller'
           title: Caller
         id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Id
           type: string
         input:
@@ -9265,7 +9243,6 @@ components:
           $ref: '#/components/schemas/BetaResponseDocumentBlock'
         retrieved_at:
           type: string
-          default: null
           description: ISO 8601 timestamp when the content was retrieved
           title: Retrieved At
         type:
@@ -9280,7 +9257,6 @@ components:
           type: string
       required:
         - content
-        - retrieved_at
         - type
         - url
       title: ResponseWebFetchResultBlock
@@ -9293,7 +9269,7 @@ components:
             - $ref: '#/components/schemas/BetaResponseWebFetchResultBlock'
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -9330,7 +9306,6 @@ components:
           type: string
         page_age:
           type: string
-          default: null
           title: Page Age
         title:
           title: Title
@@ -9346,7 +9321,6 @@ components:
           type: string
       required:
         - encrypted_content
-        - page_age
         - title
         - type
         - url
@@ -9376,7 +9350,6 @@ components:
       required:
         - cited_text
         - encrypted_index
-        - title
         - type
         - url
       title: ResponseWebSearchResultLocationCitation
@@ -9391,7 +9364,7 @@ components:
               type: array
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -9426,7 +9399,7 @@ components:
       description: Tool invocation generated by a server-side tool.
       properties:
         tool_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Id
           type: string
         type:
@@ -9488,7 +9461,8 @@ components:
           title: Skill Id
           type: string
         type:
-          description: Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
+          description: Type of skill - either 'anthropic' (built-in) or 'custom'
+            (user-defined)
           enum:
             - anthropic
             - custom
@@ -9517,7 +9491,8 @@ components:
           title: Skill Id
           type: string
         type:
-          description: Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
+          description: Type of skill - either 'anthropic' (built-in) or 'custom'
+            (user-defined)
           enum:
             - anthropic
             - custom
@@ -9673,7 +9648,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -9726,7 +9702,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -9779,7 +9756,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -9832,7 +9810,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -9845,7 +9824,8 @@ components:
         max_characters:
           minimum: 1
           type: integer
-          description: 'Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.'
+          description: Maximum number of characters to display when viewing a file. If not
+            specified, defaults to displaying the full file.
           title: Max Characters
         name:
           description: |-
@@ -9962,7 +9942,7 @@ components:
             This is how the tool will be called by the model and in `tool_use` blocks.
           maxLength: 128
           minLength: 1
-          pattern: '^[a-zA-Z0-9_-]{1,128}$'
+          pattern: ^[a-zA-Z0-9_-]{1,128}$
           title: Name
           type: string
         input_schema:
@@ -9974,10 +9954,10 @@ components:
           examples:
             - properties:
                 location:
-                  description: 'The city and state, e.g. San Francisco, CA'
+                  description: The city and state, e.g. San Francisco, CA
                   type: string
                 unit:
-                  description: 'Unit for the output - one of (celsius, fahrenheit)'
+                  description: Unit for the output - one of (celsius, fahrenheit)
                   type: string
               required:
                 - location
@@ -10003,7 +9983,8 @@ components:
           title: Allowed Callers
           type: array
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         input_examples:
@@ -10118,7 +10099,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         name:
@@ -10165,7 +10147,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         name:
@@ -10274,7 +10257,6 @@ components:
         cache_creation_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The number of input tokens used to create the cache entry.
           examples:
             - 2051
@@ -10282,7 +10264,6 @@ components:
         cache_read_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The number of input tokens read from the cache.
           examples:
             - 2051
@@ -10311,17 +10292,11 @@ components:
             - priority
             - batch
           type: string
-          default: null
-          description: 'If the request used the priority, standard, or batch tier.'
+          description: If the request used the priority, standard, or batch tier.
           title: Service Tier
       required:
-        - cache_creation
-        - cache_creation_input_tokens
-        - cache_read_input_tokens
         - input_tokens
         - output_tokens
-        - server_tool_use
-        - service_tier
       title: Usage
       type: object
     BetaUserLocation:
@@ -10341,7 +10316,8 @@ components:
           maxLength: 2
           minLength: 2
           type: string
-          description: 'The two letter [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.'
+          description: The two letter [ISO country
+            code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.
           examples:
             - US
             - JP
@@ -10361,7 +10337,7 @@ components:
           maxLength: 255
           minLength: 1
           type: string
-          description: 'The [IANA timezone](https://nodatime.org/TimeZones) of the user.'
+          description: The [IANA timezone](https://nodatime.org/TimeZones) of the user.
           examples:
             - America/New_York
             - Asia/Tokyo
@@ -10422,15 +10398,19 @@ components:
           title: Cache Control
         citations:
           $ref: '#/components/schemas/BetaRequestCitationsConfig'
-          description: Citations configuration for fetched documents. Citations are disabled by default.
+          description: Citations configuration for fetched documents. Citations are
+            disabled by default.
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         max_content_tokens:
           exclusiveMinimum: 0
           type: integer
-          description: Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+          description: Maximum number of tokens used by including web page text content in
+            the context. The limit is approximate and does not apply to binary
+            content such as PDFs.
           title: Max Content Tokens
         max_uses:
           exclusiveMinimum: 0
@@ -10483,13 +10463,15 @@ components:
           items:
             type: string
           type: array
-          description: 'If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.'
+          description: If provided, only these domains will be included in results. Cannot
+            be used alongside `blocked_domains`.
           title: Allowed Domains
         blocked_domains:
           items:
             type: string
           type: array
-          description: 'If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.'
+          description: If provided, these domains will never appear in results. Cannot be
+            used alongside `allowed_domains`.
           title: Blocked Domains
         cache_control:
           discriminator:
@@ -10501,7 +10483,8 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         defer_loading:
-          description: 'If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.'
+          description: If true, tool will not be included in initial system prompt. Only
+            loaded when returned via tool_reference from tool search.
           title: Defer Loading
           type: boolean
         max_uses:
@@ -10528,7 +10511,8 @@ components:
             - web_search_20250305
         user_location:
           $ref: '#/components/schemas/BetaUserLocation'
-          description: Parameters for the user's location. Used to provide more relevant search results.
+          description: Parameters for the user's location. Used to provide more relevant
+            search results.
       required:
         - name
         - type
@@ -10597,9 +10581,7 @@ components:
       type: object
       required:
         - created_at
-        - display_title
         - id
-        - latest_version
         - source
         - type
         - updated_at
@@ -10751,6 +10733,8 @@ components:
       examples:
         - model: claude-2.1
           prompt: |-
+            
+
             Human: Hello, world!
 
             Assistant:
@@ -10771,6 +10755,8 @@ components:
             See [prompt validation](https://docs.claude.com/en/api/prompt-validation) and our guide to [prompt design](https://docs.claude.com/en/docs/intro-to-prompting) for more details.
           examples:
             - |-
+              
+
               Human: Hello, world!
 
               Assistant:
@@ -10893,7 +10879,6 @@ components:
         - completion
         - id
         - model
-        - stop_reason
         - type
       title: CompletionResponse
       example:
@@ -11031,7 +11016,7 @@ components:
       additionalProperties: false
       examples:
         - messages:
-            - content: 'Hello, world'
+            - content: Hello, world
               role: user
           model: claude-sonnet-4-5-20250929
       properties:
@@ -11178,10 +11163,10 @@ components:
               input_schema:
                 properties:
                   location:
-                    description: 'The city and state, e.g. San Francisco, CA'
+                    description: The city and state, e.g. San Francisco, CA
                     type: string
                   unit:
-                    description: 'Unit for the output - one of (celsius, fahrenheit)'
+                    description: Unit for the output - one of (celsius, fahrenheit)
                     type: string
                 required:
                   - location
@@ -11207,7 +11192,8 @@ components:
         input_tokens:
           type: integer
           title: Input Tokens
-          description: 'The total number of tokens across the provided list of messages, system prompt, and tools.'
+          description: The total number of tokens across the provided list of messages,
+            system prompt, and tools.
           examples:
             - 2095
       type: object
@@ -11220,7 +11206,8 @@ components:
       additionalProperties: false
       properties:
         requests:
-          description: List of requests for prompt completion. Each is an individual request to create a Message.
+          description: List of requests for prompt completion. Each is an individual
+            request to create a Message.
           items:
             $ref: '#/components/schemas/MessageBatchIndividualRequestParams'
           maxItems: 10000
@@ -11236,7 +11223,7 @@ components:
       example:
         max_tokens: 1024
         messages:
-          - content: 'Hello, world'
+          - content: Hello, world
             role: user
         model: claude-sonnet-4-5-20250929
       properties:
@@ -11442,10 +11429,10 @@ components:
               input_schema:
                 properties:
                   location:
-                    description: 'The city and state, e.g. San Francisco, CA'
+                    description: The city and state, e.g. San Francisco, CA
                     type: string
                   unit:
-                    description: 'Unit for the output - one of (celsius, fahrenheit)'
+                    description: Unit for the output - one of (celsius, fahrenheit)
                     type: string
                 required:
                   - location
@@ -11555,9 +11542,7 @@ components:
       type: object
       required:
         - created_at
-        - display_title
         - id
-        - latest_version
         - source
         - type
         - updated_at
@@ -11739,7 +11724,6 @@ components:
           title: Error
         request_id:
           type: string
-          default: null
           title: Request Id
         type:
           default: error
@@ -11749,7 +11733,6 @@ components:
             - error
       required:
         - error
-        - request_id
         - type
       title: ErrorResponse
       type: object
@@ -11959,9 +11942,7 @@ components:
       type: object
       required:
         - created_at
-        - display_title
         - id
-        - latest_version
         - source
         - type
         - updated_at
@@ -12137,7 +12118,8 @@ components:
         first_id:
           type: string
           title: First Id
-          description: First ID in the `data` list. Can be used as the `before_id` for the previous page.
+          description: First ID in the `data` list. Can be used as the `before_id` for the
+            previous page.
         has_more:
           type: boolean
           title: Has More
@@ -12145,14 +12127,13 @@ components:
         last_id:
           type: string
           title: Last Id
-          description: Last ID in the `data` list. Can be used as the `after_id` for the next page.
+          description: Last ID in the `data` list. Can be used as the `after_id` for the
+            next page.
       type: object
       required:
         - data
-        - first_id
         - has_more
-        - last_id
-      title: 'ListResponse[MessageBatch]'
+      title: ListResponse[MessageBatch]
     ListResponse_ModelInfo_:
       properties:
         data:
@@ -12163,7 +12144,8 @@ components:
         first_id:
           type: string
           title: First Id
-          description: First ID in the `data` list. Can be used as the `before_id` for the previous page.
+          description: First ID in the `data` list. Can be used as the `before_id` for the
+            previous page.
         has_more:
           type: boolean
           title: Has More
@@ -12171,14 +12153,13 @@ components:
         last_id:
           type: string
           title: Last Id
-          description: Last ID in the `data` list. Can be used as the `after_id` for the next page.
+          description: Last ID in the `data` list. Can be used as the `after_id` for the
+            next page.
       type: object
       required:
         - data
-        - first_id
         - has_more
-        - last_id
-      title: 'ListResponse[ModelInfo]'
+      title: ListResponse[ModelInfo]
     ListSkillVersionsResponse:
       properties:
         data:
@@ -12194,7 +12175,8 @@ components:
         next_page:
           type: string
           title: Next Page
-          description: Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+          description: Token to provide in as `page` in the subsequent request to retrieve
+            the next page of data.
           examples:
             - page_MjAyNS0wNS0xNFQwMDowMDowMFo=
             - null
@@ -12202,7 +12184,6 @@ components:
       required:
         - data
         - has_more
-        - next_page
       title: ListSkillVersionsResponse
     ListSkillsResponse:
       properties:
@@ -12233,7 +12214,6 @@ components:
       required:
         - data
         - has_more
-        - next_page
       title: ListSkillsResponse
     Message:
       examples:
@@ -12334,7 +12314,6 @@ components:
           title: Stop Reason
         stop_sequence:
           type: string
-          default: null
           description: |-
             Which custom stop sequence was generated, if any.
 
@@ -12361,8 +12340,6 @@ components:
         - role
         - content
         - model
-        - stop_reason
-        - stop_sequence
         - usage
       title: Message
       type: object
@@ -12374,21 +12351,25 @@ components:
           type: string
           format: date-time
           title: Archived At
-          description: RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became unavailable.
+          description: RFC 3339 datetime string representing the time at which the Message
+            Batch was archived and its results became unavailable.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         cancel_initiated_at:
           type: string
           format: date-time
           title: Cancel Initiated At
-          description: RFC 3339 datetime string representing the time at which cancellation was initiated for the Message Batch. Specified only if cancellation was initiated.
+          description: RFC 3339 datetime string representing the time at which
+            cancellation was initiated for the Message Batch. Specified only if
+            cancellation was initiated.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         created_at:
           type: string
           format: date-time
           title: Created At
-          description: RFC 3339 datetime string representing the time at which the Message Batch was created.
+          description: RFC 3339 datetime string representing the time at which the Message
+            Batch was created.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         ended_at:
@@ -12405,7 +12386,9 @@ components:
           type: string
           format: date-time
           title: Expires At
-          description: 'RFC 3339 datetime string representing the time at which the Message Batch will expire and end processing, which is 24 hours after creation.'
+          description: RFC 3339 datetime string representing the time at which the Message
+            Batch will expire and end processing, which is 24 hours after
+            creation.
           examples:
             - '2024-08-20T18:37:24.100435Z'
         id:
@@ -12439,7 +12422,7 @@ components:
 
             Results in the file are not guaranteed to be in the same order as requests. Use the `custom_id` field to match results to requests.
           examples:
-            - 'https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results'
+            - https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results
         type:
           type: string
           title: Type
@@ -12452,15 +12435,11 @@ components:
             - message_batch
       type: object
       required:
-        - archived_at
-        - cancel_initiated_at
         - created_at
-        - ended_at
         - expires_at
         - id
         - processing_status
         - request_counts
-        - results_url
         - type
       title: MessageBatch
     MessageBatchIndividualRequestParams:
@@ -12475,7 +12454,7 @@ components:
             - my-custom-id-1
           maxLength: 64
           minLength: 1
-          pattern: '^[a-zA-Z0-9_-]{1,64}$'
+          pattern: ^[a-zA-Z0-9_-]{1,64}$
           title: Custom Id
           type: string
         params:
@@ -12490,7 +12469,8 @@ components:
       title: MessageBatchIndividualRequestParams
       type: object
     MessageBatchIndividualResponse:
-      description: This is a single line in the response `.jsonl` file and does not represent the response as a whole.
+      description: This is a single line in the response `.jsonl` file and does not
+        represent the response as a whole.
       properties:
         custom_id:
           description: |-
@@ -12532,11 +12512,7 @@ components:
           title: Stop Reason
         stop_sequence:
           type: string
-          default: null
           title: Stop Sequence
-      required:
-        - stop_reason
-        - stop_sequence
       title: MessageDelta
       type: object
     MessageDeltaEvent:
@@ -12577,7 +12553,6 @@ components:
         cache_creation_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The cumulative number of input tokens used to create the cache entry.
           examples:
             - 2051
@@ -12585,7 +12560,6 @@ components:
         cache_read_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The cumulative number of input tokens read from the cache.
           examples:
             - 2051
@@ -12593,7 +12567,6 @@ components:
         input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The cumulative number of input tokens which were used.
           examples:
             - 2095
@@ -12609,11 +12582,7 @@ components:
           default: null
           description: The number of server tool requests.
       required:
-        - cache_creation_input_tokens
-        - cache_read_input_tokens
-        - input_tokens
         - output_tokens
-        - server_tool_use
       title: MessageDeltaUsage
       type: object
     MessageStartEvent:
@@ -12691,7 +12660,9 @@ components:
           type: string
           format: date-time
           title: Created At
-          description: RFC 3339 datetime string representing the time at which the model was released. May be set to an epoch value if the release date is unknown.
+          description: RFC 3339 datetime string representing the time at which the model
+            was released. May be set to an epoch value if the release date is
+            unknown.
           examples:
             - '2025-02-19T00:00:00Z'
         display_name:
@@ -12843,7 +12814,6 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_char_index
         - start_char_index
         - type
@@ -12887,7 +12857,6 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_block_index
         - start_block_index
         - type
@@ -13059,7 +13028,6 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_page_number
         - start_page_number
         - type
@@ -13152,7 +13120,6 @@ components:
         - search_result_index
         - source
         - start_block_index
-        - title
         - type
       title: RequestSearchResultLocationCitation
       type: object
@@ -13169,7 +13136,7 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Id
           type: string
         input:
@@ -13300,7 +13267,7 @@ components:
           title: Is Error
           type: boolean
         tool_use_id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Tool Use Id
           type: string
         type:
@@ -13326,7 +13293,7 @@ components:
           description: Create a cache control breakpoint at this content block.
           title: Cache Control
         id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Id
           type: string
         input:
@@ -13404,7 +13371,6 @@ components:
       required:
         - cited_text
         - encrypted_index
-        - title
         - type
         - url
       title: RequestWebSearchResultLocationCitation
@@ -13433,7 +13399,7 @@ components:
                   variant_constructor: NewWebSearchToolRequestError
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -13479,7 +13445,6 @@ components:
           type: integer
         file_id:
           type: string
-          default: null
           title: File Id
         start_char_index:
           minimum: 0
@@ -13494,9 +13459,7 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_char_index
-        - file_id
         - start_char_index
         - type
       title: ResponseCharLocationCitation
@@ -13518,7 +13481,6 @@ components:
           type: integer
         file_id:
           type: string
-          default: null
           title: File Id
         start_block_index:
           minimum: 0
@@ -13533,9 +13495,7 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_block_index
-        - file_id
         - start_block_index
         - type
       title: ResponseContentBlockLocationCitation
@@ -13557,7 +13517,6 @@ components:
           type: integer
         file_id:
           type: string
-          default: null
           title: File Id
         start_page_number:
           minimum: 1
@@ -13572,9 +13531,7 @@ components:
       required:
         - cited_text
         - document_index
-        - document_title
         - end_page_number
-        - file_id
         - start_page_number
         - type
       title: ResponsePageLocationCitation
@@ -13629,14 +13586,13 @@ components:
         - search_result_index
         - source
         - start_block_index
-        - title
         - type
       title: ResponseSearchResultLocationCitation
       type: object
     ResponseServerToolUseBlock:
       properties:
         id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Id
           type: string
         input:
@@ -13680,7 +13636,6 @@ components:
               - $ref: '#/components/schemas/ResponseWebSearchResultLocationCitation'
               - $ref: '#/components/schemas/ResponseSearchResultLocationCitation'
           type: array
-          default: null
           description: |-
             Citations supporting the text block.
 
@@ -13698,7 +13653,6 @@ components:
           enum:
             - text
       required:
-        - citations
         - text
         - type
       title: ResponseTextBlock
@@ -13726,7 +13680,7 @@ components:
     ResponseToolUseBlock:
       properties:
         id:
-          pattern: '^[a-zA-Z0-9_-]+$'
+          pattern: ^[a-zA-Z0-9_-]+$
           title: Id
           type: string
         input:
@@ -13757,7 +13711,6 @@ components:
           type: string
         page_age:
           type: string
-          default: null
           title: Page Age
         title:
           title: Title
@@ -13773,7 +13726,6 @@ components:
           type: string
       required:
         - encrypted_content
-        - page_age
         - title
         - type
         - url
@@ -13803,7 +13755,6 @@ components:
       required:
         - cited_text
         - encrypted_index
-        - title
         - type
         - url
       title: ResponseWebSearchResultLocationCitation
@@ -13818,7 +13769,7 @@ components:
               type: array
           title: Content
         tool_use_id:
-          pattern: '^srvtoolu_[a-zA-Z0-9_]+$'
+          pattern: ^srvtoolu_[a-zA-Z0-9_]+$
           title: Tool Use Id
           type: string
         type:
@@ -13941,9 +13892,7 @@ components:
       type: object
       required:
         - created_at
-        - display_title
         - id
-        - latest_version
         - source
         - type
         - updated_at
@@ -14134,7 +14083,8 @@ components:
         max_characters:
           minimum: 1
           type: integer
-          description: 'Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.'
+          description: Maximum number of characters to display when viewing a file. If not
+            specified, defaults to displaying the full file.
           title: Max Characters
         name:
           description: |-
@@ -14231,7 +14181,7 @@ components:
             This is how the tool will be called by the model and in `tool_use` blocks.
           maxLength: 128
           minLength: 1
-          pattern: '^[a-zA-Z0-9_-]{1,128}$'
+          pattern: ^[a-zA-Z0-9_-]{1,128}$
           title: Name
           type: string
         input_schema:
@@ -14243,10 +14193,10 @@ components:
           examples:
             - properties:
                 location:
-                  description: 'The city and state, e.g. San Francisco, CA'
+                  description: The city and state, e.g. San Francisco, CA
                   type: string
                 unit:
-                  description: 'Unit for the output - one of (celsius, fahrenheit)'
+                  description: Unit for the output - one of (celsius, fahrenheit)
                   type: string
               required:
                 - location
@@ -14387,7 +14337,6 @@ components:
         cache_creation_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The number of input tokens used to create the cache entry.
           examples:
             - 2051
@@ -14395,7 +14344,6 @@ components:
         cache_read_input_tokens:
           minimum: 0
           type: integer
-          default: null
           description: The number of input tokens read from the cache.
           examples:
             - 2051
@@ -14424,17 +14372,11 @@ components:
             - priority
             - batch
           type: string
-          default: null
-          description: 'If the request used the priority, standard, or batch tier.'
+          description: If the request used the priority, standard, or batch tier.
           title: Service Tier
       required:
-        - cache_creation
-        - cache_creation_input_tokens
-        - cache_read_input_tokens
         - input_tokens
         - output_tokens
-        - server_tool_use
-        - service_tier
       title: Usage
       type: object
     UserLocation:
@@ -14454,7 +14396,8 @@ components:
           maxLength: 2
           minLength: 2
           type: string
-          description: 'The two letter [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.'
+          description: The two letter [ISO country
+            code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.
           examples:
             - US
             - JP
@@ -14474,7 +14417,7 @@ components:
           maxLength: 255
           minLength: 1
           type: string
-          description: 'The [IANA timezone](https://nodatime.org/TimeZones) of the user.'
+          description: The [IANA timezone](https://nodatime.org/TimeZones) of the user.
           examples:
             - America/New_York
             - Asia/Tokyo
@@ -14505,13 +14448,15 @@ components:
           items:
             type: string
           type: array
-          description: 'If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.'
+          description: If provided, only these domains will be included in results. Cannot
+            be used alongside `blocked_domains`.
           title: Allowed Domains
         blocked_domains:
           items:
             type: string
           type: array
-          description: 'If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.'
+          description: If provided, these domains will never appear in results. Cannot be
+            used alongside `allowed_domains`.
           title: Blocked Domains
         cache_control:
           discriminator:
@@ -14543,7 +14488,8 @@ components:
             - web_search_20250305
         user_location:
           $ref: '#/components/schemas/UserLocation'
-          description: Parameters for the user's location. Used to provide more relevant search results.
+          description: Parameters for the user's location. Used to provide more relevant
+            search results.
       required:
         - name
         - type
@@ -14554,7 +14500,7 @@ components:
       example:
         max_tokens: 1024
         messages:
-          - content: 'Hello, world'
+          - content: Hello, world
             role: user
         model: claude-sonnet-4-5-20250929
       properties:
@@ -14750,10 +14696,10 @@ components:
               input_schema:
                 properties:
                   location:
-                    description: 'The city and state, e.g. San Francisco, CA'
+                    description: The city and state, e.g. San Francisco, CA
                     type: string
                   unit:
-                    description: 'Unit for the output - one of (celsius, fahrenheit)'
+                    description: Unit for the output - one of (celsius, fahrenheit)
                     type: string
                 required:
                   - location
@@ -14858,7 +14804,9 @@ components:
         - $ref: '#/components/schemas/BetaThinkingConfigDisabled'
       title: Thinking
     ToolChoice:
-      description: 'How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself, or not use tools at all.'
+      description: How the model should use the provided tools. The model can use a
+        specific tool, any available tool, decide by itself, or not use tools at
+        all.
       discriminator:
         mapping:
           any: '#/components/schemas/ToolChoiceAny'
@@ -14873,7 +14821,9 @@ components:
         - $ref: '#/components/schemas/ToolChoiceNone'
       title: Tool Choice
     BetaToolChoice:
-      description: 'How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself, or not use tools at all.'
+      description: How the model should use the provided tools. The model can use a
+        specific tool, any available tool, decide by itself, or not use tools at
+        all.
       discriminator:
         mapping:
           any: '#/components/schemas/BetaToolChoiceAny'
@@ -14922,15 +14872,18 @@ components:
         - $ref: '#/components/schemas/RequestTextBlock'
           description: Regular text content.
         - $ref: '#/components/schemas/RequestImageBlock'
-          description: Image content specified directly as base64 data or as a reference via a URL.
+          description: Image content specified directly as base64 data or as a reference
+            via a URL.
         - $ref: '#/components/schemas/RequestDocumentBlock'
-          description: 'Document content, either specified directly as base64 data, as text, or as a reference via a URL.'
+          description: Document content, either specified directly as base64 data, as
+            text, or as a reference via a URL.
         - $ref: '#/components/schemas/RequestSearchResultBlock'
-          description: 'A search result block containing source, title, and content from search operations.'
+          description: A search result block containing source, title, and content from
+            search operations.
         - $ref: '#/components/schemas/RequestThinkingBlock'
           description: A block specifying internal thinking by the model.
         - $ref: '#/components/schemas/RequestRedactedThinkingBlock'
-          description: 'A block specifying internal, redacted thinking by the model.'
+          description: A block specifying internal, redacted thinking by the model.
         - $ref: '#/components/schemas/RequestToolUseBlock'
           description: A block indicating a tool use by the model.
         - $ref: '#/components/schemas/RequestToolResultBlock'
@@ -14942,7 +14895,7 @@ components:
       x-stainless-python-extend-union-imports:
         - from .content_block import ContentBlock
       x-stainless-go-variant-constructor:
-        naming: 'new_{variant}_block'
+        naming: new_{variant}_block
     BetaContentBlock:
       discriminator:
         mapping:
@@ -15002,15 +14955,18 @@ components:
         - $ref: '#/components/schemas/BetaRequestTextBlock'
           description: Regular text content.
         - $ref: '#/components/schemas/BetaRequestImageBlock'
-          description: Image content specified directly as base64 data or as a reference via a URL.
+          description: Image content specified directly as base64 data or as a reference
+            via a URL.
         - $ref: '#/components/schemas/BetaRequestDocumentBlock'
-          description: 'Document content, either specified directly as base64 data, as text, or as a reference via a URL.'
+          description: Document content, either specified directly as base64 data, as
+            text, or as a reference via a URL.
         - $ref: '#/components/schemas/BetaRequestSearchResultBlock'
-          description: 'A search result block containing source, title, and content from search operations.'
+          description: A search result block containing source, title, and content from
+            search operations.
         - $ref: '#/components/schemas/BetaRequestThinkingBlock'
           description: A block specifying internal thinking by the model.
         - $ref: '#/components/schemas/BetaRequestRedactedThinkingBlock'
-          description: 'A block specifying internal, redacted thinking by the model.'
+          description: A block specifying internal, redacted thinking by the model.
         - $ref: '#/components/schemas/BetaRequestToolUseBlock'
           description: A block indicating a tool use by the model.
         - $ref: '#/components/schemas/BetaRequestToolResultBlock'
@@ -15026,7 +14982,7 @@ components:
         - $ref: '#/components/schemas/BetaRequestMCPToolResultBlock'
         - $ref: '#/components/schemas/BetaRequestContainerUploadBlock'
       x-stainless-go-variant-constructor:
-        naming: 'new_beta_{variant}_block'
+        naming: new_beta_{variant}_block
     StopReason:
       enum:
         - end_turn
@@ -15048,15 +15004,19 @@ components:
       type: string
     Model:
       title: Model
-      description: 'The model that will complete your prompt.\n\nSee [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.'
+      description: The model that will complete your prompt.\n\nSee
+        [models](https://docs.anthropic.com/en/docs/models-overview) for
+        additional details and options.
       oneOf:
         - type: string
-        - description: Premium model combining maximum intelligence with practical performance
+        - description: Premium model combining maximum intelligence with practical
+            performance
           x-stainless-nominal: false
           type: string
           enum:
             - claude-opus-4-5-20251101
-        - description: Premium model combining maximum intelligence with practical performance
+        - description: Premium model combining maximum intelligence with practical
+            performance
           x-stainless-nominal: false
           type: string
           enum:
@@ -15064,14 +15024,20 @@ components:
         - description: High-performance model with early extended thinking
           x-stainless-nominal: false
           deprecated: true
-          x-stainless-deprecation-message: 'Will reach end-of-life on February 19th, 2026. Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.'
+          x-stainless-deprecation-message: Will reach end-of-life on February 19th, 2026.
+            Please migrate to a newer model. Visit
+            https://docs.anthropic.com/en/docs/resources/model-deprecations for
+            more information.
           type: string
           enum:
             - claude-3-7-sonnet-latest
         - description: High-performance model with early extended thinking
           x-stainless-nominal: false
           deprecated: true
-          x-stainless-deprecation-message: 'Will reach end-of-life on February 19th, 2026. Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.'
+          x-stainless-deprecation-message: Will reach end-of-life on February 19th, 2026.
+            Please migrate to a newer model. Visit
+            https://docs.anthropic.com/en/docs/resources/model-deprecations for
+            more information.
           type: string
           enum:
             - claude-3-7-sonnet-20250219
@@ -15085,12 +15051,12 @@ components:
           type: string
           enum:
             - claude-3-5-haiku-20241022
-        - description: 'Hybrid model, capable of near-instant responses and extended thinking'
+        - description: Hybrid model, capable of near-instant responses and extended thinking
           x-stainless-nominal: false
           type: string
           enum:
             - claude-haiku-4-5
-        - description: 'Hybrid model, capable of near-instant responses and extended thinking'
+        - description: Hybrid model, capable of near-instant responses and extended thinking
           x-stainless-nominal: false
           type: string
           enum:
@@ -15139,14 +15105,20 @@ components:
             - claude-opus-4-1-20250805
         - description: Excels at writing and complex tasks
           deprecated: true
-          x-stainless-deprecation-message: 'Will reach end-of-life on January 5th, 2026. Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.'
+          x-stainless-deprecation-message: Will reach end-of-life on January 5th, 2026.
+            Please migrate to a newer model. Visit
+            https://docs.anthropic.com/en/docs/resources/model-deprecations for
+            more information.
           x-stainless-nominal: false
           type: string
           enum:
             - claude-3-opus-latest
         - description: Excels at writing and complex tasks
           deprecated: true
-          x-stainless-deprecation-message: 'Will reach end-of-life on January 5th, 2026. Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.'
+          x-stainless-deprecation-message: Will reach end-of-life on January 5th, 2026.
+            Please migrate to a newer model. Visit
+            https://docs.anthropic.com/en/docs/resources/model-deprecations for
+            more information.
           x-stainless-nominal: false
           type: string
           enum:
@@ -15315,4 +15287,4 @@ components:
           delete: '#/components/schemas/BetaMemoryTool_20250818_DeleteCommand'
           rename: '#/components/schemas/BetaMemoryTool_20250818_RenameCommand'
 servers:
-  - url: 'https://api.anthropic.com'
+  - url: https://api.anthropic.com
