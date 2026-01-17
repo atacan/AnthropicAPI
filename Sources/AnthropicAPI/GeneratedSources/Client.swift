@@ -85,12 +85,80 @@ public struct Client: APIProtocol {
             deserializer: { response, responseBody in
                 switch response.status.code {
                 case 200:
+                    let headers: Operations.messages_post.Output.Ok.Headers = .init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        request_hyphen_id: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "request-id",
+                            as: Swift.String.self
+                        )
+                    )
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.messages_post.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
-                            "application/json"
+                            "application/json",
+                            "text/event-stream"
                         ]
                     )
                     switch chosenContentType {
@@ -102,11 +170,89 @@ public struct Client: APIProtocol {
                                 .json(value)
                             }
                         )
+                    case "text/event-stream":
+                        body = try converter.getResponseBodyAsBinary(
+                            OpenAPIRuntime.HTTPBody.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .text_event_hyphen_stream(value)
+                            }
+                        )
                     default:
                         preconditionFailure("bestContentType chose an invalid content type.")
                     }
-                    return .ok(.init(body: body))
+                    return .ok(.init(
+                        headers: headers,
+                        body: body
+                    ))
                 case 400 ... 499:
+                    let headers: Operations.messages_post.Output.ClientError.Headers = .init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        request_hyphen_id: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "request-id",
+                            as: Swift.String.self
+                        )
+                    )
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.messages_post.Output.ClientError.Body
                     let chosenContentType = try converter.bestContentType(
@@ -129,7 +275,10 @@ public struct Client: APIProtocol {
                     }
                     return .clientError(
                         statusCode: response.status.code,
-                        .init(body: body)
+                        .init(
+                            headers: headers,
+                            body: body
+                        )
                     )
                 default:
                     return .undocumented(
@@ -2668,12 +2817,80 @@ public struct Client: APIProtocol {
             deserializer: { response, responseBody in
                 switch response.status.code {
                 case 200:
+                    let headers: Operations.beta_messages_post.Output.Ok.Headers = .init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        request_hyphen_id: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "request-id",
+                            as: Swift.String.self
+                        )
+                    )
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.beta_messages_post.Output.Ok.Body
                     let chosenContentType = try converter.bestContentType(
                         received: contentType,
                         options: [
-                            "application/json"
+                            "application/json",
+                            "text/event-stream"
                         ]
                     )
                     switch chosenContentType {
@@ -2685,11 +2902,89 @@ public struct Client: APIProtocol {
                                 .json(value)
                             }
                         )
+                    case "text/event-stream":
+                        body = try converter.getResponseBodyAsBinary(
+                            OpenAPIRuntime.HTTPBody.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .text_event_hyphen_stream(value)
+                            }
+                        )
                     default:
                         preconditionFailure("bestContentType chose an invalid content type.")
                     }
-                    return .ok(.init(body: body))
+                    return .ok(.init(
+                        headers: headers,
+                        body: body
+                    ))
                 case 400 ... 499:
+                    let headers: Operations.beta_messages_post.Output.ClientError.Headers = .init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-requests-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-input-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-limit",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-remaining",
+                            as: Swift.Int.self
+                        ),
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "anthropic-ratelimit-output-tokens-reset",
+                            as: Foundation.Date.self
+                        ),
+                        request_hyphen_id: try converter.getOptionalHeaderFieldAsURI(
+                            in: response.headerFields,
+                            name: "request-id",
+                            as: Swift.String.self
+                        )
+                    )
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.beta_messages_post.Output.ClientError.Body
                     let chosenContentType = try converter.bestContentType(
@@ -2712,7 +3007,10 @@ public struct Client: APIProtocol {
                     }
                     return .clientError(
                         statusCode: response.status.code,
-                        .init(body: body)
+                        .init(
+                            headers: headers,
+                            body: body
+                        )
                     )
                 default:
                     return .undocumented(
