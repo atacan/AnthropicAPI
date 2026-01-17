@@ -643,14 +643,8 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `POST /v1/skills`.
     /// - Remark: Generated from `#/paths//v1/skills/post(create_skill_v1_skills_post)`.
-    public func create_skill_v1_skills_post(
-        headers: Operations.create_skill_v1_skills_post.Input.Headers = .init(),
-        body: Operations.create_skill_v1_skills_post.Input.Body
-    ) async throws -> Operations.create_skill_v1_skills_post.Output {
-        try await create_skill_v1_skills_post(Operations.create_skill_v1_skills_post.Input(
-            headers: headers,
-            body: body
-        ))
+    public func create_skill_v1_skills_post(headers: Operations.create_skill_v1_skills_post.Input.Headers = .init()) async throws -> Operations.create_skill_v1_skills_post.Output {
+        try await create_skill_v1_skills_post(Operations.create_skill_v1_skills_post.Input(headers: headers))
     }
     /// Get Skill
     ///
@@ -699,13 +693,11 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//v1/skills/{skill_id}/versions/post(create_skill_version_v1_skills__skill_id__versions_post)`.
     public func create_skill_version_v1_skills__skill_id__versions_post(
         path: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Path,
-        headers: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init(),
-        body: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Body
+        headers: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init()
     ) async throws -> Operations.create_skill_version_v1_skills__skill_id__versions_post.Output {
         try await create_skill_version_v1_skills__skill_id__versions_post(Operations.create_skill_version_v1_skills__skill_id__versions_post.Input(
             path: path,
-            headers: headers,
-            body: body
+            headers: headers
         ))
     }
     /// Get Skill Version
@@ -998,14 +990,8 @@ extension APIProtocol {
     ///
     /// - Remark: HTTP `POST /v1/skills?beta=true`.
     /// - Remark: Generated from `#/paths//v1/skills?beta=true/post(beta_create_skill_v1_skills_post)`.
-    public func beta_create_skill_v1_skills_post(
-        headers: Operations.beta_create_skill_v1_skills_post.Input.Headers = .init(),
-        body: Operations.beta_create_skill_v1_skills_post.Input.Body
-    ) async throws -> Operations.beta_create_skill_v1_skills_post.Output {
-        try await beta_create_skill_v1_skills_post(Operations.beta_create_skill_v1_skills_post.Input(
-            headers: headers,
-            body: body
-        ))
+    public func beta_create_skill_v1_skills_post(headers: Operations.beta_create_skill_v1_skills_post.Input.Headers = .init()) async throws -> Operations.beta_create_skill_v1_skills_post.Output {
+        try await beta_create_skill_v1_skills_post(Operations.beta_create_skill_v1_skills_post.Input(headers: headers))
     }
     /// Get Skill
     ///
@@ -1054,13 +1040,11 @@ extension APIProtocol {
     /// - Remark: Generated from `#/paths//v1/skills/{skill_id}/versions?beta=true/post(beta_create_skill_version_v1_skills__skill_id__versions_post)`.
     public func beta_create_skill_version_v1_skills__skill_id__versions_post(
         path: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Path,
-        headers: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init(),
-        body: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Body
+        headers: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init()
     ) async throws -> Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Output {
         try await beta_create_skill_version_v1_skills__skill_id__versions_post(Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input(
             path: path,
-            headers: headers,
-            body: body
+            headers: headers
         ))
     }
     /// Get Skill Version
@@ -1290,40 +1274,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BashTool_20250124/cache_control`.
-            public var cache_control: Components.Schemas.BashTool_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// Name of the tool.
             ///
             /// This is how the tool will be called by the model and in `tool_use` blocks.
@@ -1351,7 +1302,7 @@ public enum Components {
             ///   - name: Name of the tool.
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BashTool_20250124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 name: Components.Schemas.BashTool_20250124.namePayload,
                 _type: Components.Schemas.BashTool_20250124._typePayload
             ) {
@@ -1367,7 +1318,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BashTool_20250124.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.name = try container.decode(
@@ -1607,40 +1558,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaBashTool_20241022/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaBashTool_20241022/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaBashTool_20241022/cache_control`.
-            public var cache_control: Components.Schemas.BetaBashTool_20241022.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaBashTool_20241022/defer_loading`.
@@ -1701,7 +1619,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaBashTool_20241022.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaBashTool_20241022.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaBashTool_20241022.input_examplesPayload? = nil,
                 name: Components.Schemas.BetaBashTool_20241022.namePayload,
@@ -1732,7 +1650,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaBashTool_20241022.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -1780,40 +1698,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaBashTool_20250124/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaBashTool_20250124/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaBashTool_20250124/cache_control`.
-            public var cache_control: Components.Schemas.BetaBashTool_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaBashTool_20250124/defer_loading`.
@@ -1874,7 +1759,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaBashTool_20250124.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaBashTool_20250124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaBashTool_20250124.input_examplesPayload? = nil,
                 name: Components.Schemas.BetaBashTool_20250124.namePayload,
@@ -1905,7 +1790,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaBashTool_20250124.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -2206,12 +2091,12 @@ public enum Components {
             /// Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep`.
-            @frozen public enum keepPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/case1`.
-                @frozen public enum Case1Payload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/case1/BetaAllThinkingTurns`.
+            public struct keepPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/value1`.
+                @frozen public enum Value1Payload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/value1/BetaAllThinkingTurns`.
                     case all(Components.Schemas.BetaAllThinkingTurns)
-                    /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/case1/BetaThinkingTurns`.
+                    /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/value1/BetaThinkingTurns`.
                     case thinking_turns(Components.Schemas.BetaThinkingTurns)
                     public enum CodingKeys: String, CodingKey {
                         case _type = "type"
@@ -2244,41 +2129,53 @@ public enum Components {
                         }
                     }
                 }
-                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/case1`.
-                case case1(Components.Schemas.BetaClearThinking20251015.keepPayload.Case1Payload)
-                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/case2`.
-                @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/value1`.
+                public var value1: Components.Schemas.BetaClearThinking20251015.keepPayload.Value1Payload?
+                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/value2`.
+                @frozen public enum Value2Payload: String, Codable, Hashable, Sendable, CaseIterable {
                     case all = "all"
                 }
-                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/case2`.
-                case case2(Components.Schemas.BetaClearThinking20251015.keepPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/BetaClearThinking20251015/keep/value2`.
+                public var value2: Components.Schemas.BetaClearThinking20251015.keepPayload.Value2Payload?
+                /// Creates a new `keepPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaClearThinking20251015.keepPayload.Value1Payload? = nil,
+                    value2: Components.Schemas.BetaClearThinking20251015.keepPayload.Value2Payload? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try value.encode(to: encoder)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value2
+                    ])
+                    try self.value1?.encode(to: encoder)
                 }
             }
             /// Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed.
@@ -2332,38 +2229,50 @@ public enum Components {
             /// Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
             ///
             /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/clear_tool_inputs`.
-            @frozen public enum clear_tool_inputsPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/clear_tool_inputs/case1`.
-                case case1(Swift.Bool)
-                /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/clear_tool_inputs/case2`.
-                case case2([Swift.String])
+            public struct clear_tool_inputsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/clear_tool_inputs/value1`.
+                public var value1: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/clear_tool_inputs/value2`.
+                public var value2: [Swift.String]?
+                /// Creates a new `clear_tool_inputsPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.Bool? = nil,
+                    value2: [Swift.String]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
@@ -2377,40 +2286,7 @@ public enum Components {
             /// Number of tool uses to retain in the conversation
             ///
             /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/keep`.
-            @frozen public enum keepPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/keep/BetaToolUsesKeep`.
-                case tool_uses(Components.Schemas.BetaToolUsesKeep)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "tool_uses":
-                        self = .tool_uses(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .tool_uses(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Number of tool uses to retain in the conversation
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/keep`.
-            public var keep: Components.Schemas.BetaClearToolUses20250919.keepPayload?
+            public var keep: Components.Schemas.BetaToolUsesKeep?
             /// Condition that triggers the context management strategy
             ///
             /// - Remark: Generated from `#/components/schemas/BetaClearToolUses20250919/trigger`.
@@ -2473,7 +2349,7 @@ public enum Components {
                 clear_at_least: Components.Schemas.BetaInputTokensClearAtLeast? = nil,
                 clear_tool_inputs: Components.Schemas.BetaClearToolUses20250919.clear_tool_inputsPayload? = nil,
                 exclude_tools: [Swift.String]? = nil,
-                keep: Components.Schemas.BetaClearToolUses20250919.keepPayload? = nil,
+                keep: Components.Schemas.BetaToolUsesKeep? = nil,
                 trigger: Components.Schemas.BetaClearToolUses20250919.triggerPayload? = nil,
                 _type: Components.Schemas.BetaClearToolUses20250919._typePayload
             ) {
@@ -2507,7 +2383,7 @@ public enum Components {
                     forKey: .exclude_tools
                 )
                 self.keep = try container.decodeIfPresent(
-                    Components.Schemas.BetaClearToolUses20250919.keepPayload.self,
+                    Components.Schemas.BetaToolUsesKeep.self,
                     forKey: .keep
                 )
                 self.trigger = try container.decodeIfPresent(
@@ -2549,40 +2425,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250522/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250522/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250522/cache_control`.
-            public var cache_control: Components.Schemas.BetaCodeExecutionTool_20250522.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250522/defer_loading`.
@@ -2620,7 +2463,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaCodeExecutionTool_20250522.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaCodeExecutionTool_20250522.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 name: Components.Schemas.BetaCodeExecutionTool_20250522.namePayload,
                 strict: Swift.Bool? = nil,
@@ -2648,7 +2491,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaCodeExecutionTool_20250522.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -2691,40 +2534,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250825/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250825/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250825/cache_control`.
-            public var cache_control: Components.Schemas.BetaCodeExecutionTool_20250825.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCodeExecutionTool_20250825/defer_loading`.
@@ -2762,7 +2572,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaCodeExecutionTool_20250825.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaCodeExecutionTool_20250825.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 name: Components.Schemas.BetaCodeExecutionTool_20250825.namePayload,
                 strict: Swift.Bool? = nil,
@@ -2790,7 +2600,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaCodeExecutionTool_20250825.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -2833,40 +2643,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20241022/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20241022/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20241022/cache_control`.
-            public var cache_control: Components.Schemas.BetaComputerUseTool_20241022.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20241022/defer_loading`.
@@ -2942,7 +2719,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaComputerUseTool_20241022.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaComputerUseTool_20241022.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 display_height_px: Swift.Int,
                 display_number: Swift.Int? = nil,
@@ -2982,7 +2759,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaComputerUseTool_20241022.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -3045,40 +2822,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20250124/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20250124/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20250124/cache_control`.
-            public var cache_control: Components.Schemas.BetaComputerUseTool_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20250124/defer_loading`.
@@ -3154,7 +2898,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaComputerUseTool_20250124.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaComputerUseTool_20250124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 display_height_px: Swift.Int,
                 display_number: Swift.Int? = nil,
@@ -3194,7 +2938,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaComputerUseTool_20250124.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -3257,40 +3001,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20251124/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20251124/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20251124/cache_control`.
-            public var cache_control: Components.Schemas.BetaComputerUseTool_20251124.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaComputerUseTool_20251124/defer_loading`.
@@ -3371,7 +3082,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaComputerUseTool_20251124.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaComputerUseTool_20251124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 display_height_px: Swift.Int,
                 display_number: Swift.Int? = nil,
@@ -3414,7 +3125,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaComputerUseTool_20251124.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -3640,14 +3351,14 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource`.
         public struct BetaContentBlockSource: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/Case2Payload`.
-                @frozen public enum Case2PayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/Case2Payload/BetaRequestImageBlock`.
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/Value2Payload`.
+                @frozen public enum Value2PayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/Value2Payload/BetaRequestImageBlock`.
                     case image(Components.Schemas.BetaRequestImageBlock)
-                    /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/Case2Payload/BetaRequestTextBlock`.
+                    /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/Value2Payload/BetaRequestTextBlock`.
                     case text(Components.Schemas.BetaRequestTextBlock)
                     public enum CodingKeys: String, CodingKey {
                         case _type = "type"
@@ -3680,37 +3391,49 @@ public enum Components {
                         }
                     }
                 }
-                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/case2`.
-                public typealias Case2Payload = [Components.Schemas.BetaContentBlockSource.contentPayload.Case2PayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/case2`.
-                case case2(Components.Schemas.BetaContentBlockSource.contentPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/value2`.
+                public typealias Value2Payload = [Components.Schemas.BetaContentBlockSource.contentPayload.Value2PayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content/value2`.
+                public var value2: Components.Schemas.BetaContentBlockSource.contentPayload.Value2Payload?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: Components.Schemas.BetaContentBlockSource.contentPayload.Value2Payload? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaContentBlockSource/content`.
@@ -4076,6 +3799,7 @@ public enum Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCountMessageTokensParams/output_config`.
             public var output_config: Components.Schemas.BetaOutputConfig?
+            ///
             /// A schema to specify Claude's output format in responses.
             ///
             ///
@@ -4086,38 +3810,50 @@ public enum Components {
             /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://docs.claude.com/en/docs/system-prompts).
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCountMessageTokensParams/system`.
-            @frozen public enum systemPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaCountMessageTokensParams/system/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaCountMessageTokensParams/system/case2`.
-                case case2([Components.Schemas.BetaRequestTextBlock])
+            public struct systemPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaCountMessageTokensParams/system/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaCountMessageTokensParams/system/value2`.
+                public var value2: [Components.Schemas.BetaRequestTextBlock]?
+                /// Creates a new `systemPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.BetaRequestTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// System prompt.
@@ -4669,38 +4405,50 @@ public enum Components {
             /// Container identifier for reuse across requests.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/container`.
-            @frozen public enum containerPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/container/case1`.
-                case BetaContainerParams(Components.Schemas.BetaContainerParams)
-                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/container/case2`.
-                case case2(Swift.String)
+            public struct containerPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/container/value1`.
+                public var value1: Components.Schemas.BetaContainerParams?
+                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/container/value2`.
+                public var value2: Swift.String?
+                /// Creates a new `containerPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaContainerParams? = nil,
+                    value2: Swift.String? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaContainerParams(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaContainerParams(value):
-                        try value.encode(to: encoder)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value2
+                    ])
+                    try self.value1?.encode(to: encoder)
                 }
             }
             /// Container identifier for reuse across requests.
@@ -4733,6 +4481,7 @@ public enum Components {
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/output_config`.
             public var output_config: Components.Schemas.BetaOutputConfig?
+            ///
             /// A schema to specify Claude's output format in responses.
             ///
             ///
@@ -4772,38 +4521,50 @@ public enum Components {
             /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://docs.claude.com/en/docs/system-prompts).
             ///
             /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/system`.
-            @frozen public enum systemPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/system/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/system/case2`.
-                case case2([Components.Schemas.BetaRequestTextBlock])
+            public struct systemPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/system/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaCreateMessageParams/system/value2`.
+                public var value2: [Components.Schemas.BetaRequestTextBlock]?
+                /// Creates a new `systemPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.BetaRequestTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// System prompt.
@@ -6276,38 +6037,50 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaInputMessage`.
         public struct BetaInputMessage: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaInputMessage/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaInputMessage/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaInputMessage/content/case2`.
-                case case2([Components.Schemas.BetaInputContentBlock])
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaInputMessage/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaInputMessage/content/value2`.
+                public var value2: [Components.Schemas.BetaInputContentBlock]?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.BetaInputContentBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaInputMessage/content`.
@@ -6866,40 +6639,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMCPToolset/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaMCPToolset/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaMCPToolset/cache_control`.
-            public var cache_control: Components.Schemas.BetaMCPToolset.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// Configuration overrides for specific tools, keyed by tool name
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMCPToolset/configs`.
@@ -6947,7 +6687,7 @@ public enum Components {
             ///   - mcp_server_name: Name of the MCP server to configure tools for
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaMCPToolset.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 configs: Components.Schemas.BetaMCPToolset.configsPayload? = nil,
                 default_config: Components.Schemas.BetaMCPToolDefaultConfig? = nil,
                 mcp_server_name: Swift.String,
@@ -6969,7 +6709,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaMCPToolset.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.configs = try container.decodeIfPresent(
@@ -7011,40 +6751,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMemoryTool_20250818/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaMemoryTool_20250818/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaMemoryTool_20250818/cache_control`.
-            public var cache_control: Components.Schemas.BetaMemoryTool_20250818.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMemoryTool_20250818/defer_loading`.
@@ -7105,7 +6812,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaMemoryTool_20250818.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaMemoryTool_20250818.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaMemoryTool_20250818.input_examplesPayload? = nil,
                 name: Components.Schemas.BetaMemoryTool_20250818.namePayload,
@@ -7136,7 +6843,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaMemoryTool_20250818.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -8218,73 +7925,50 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestBashCodeExecutionToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/content/case1`.
-                case BetaRequestBashCodeExecutionToolResultError(Components.Schemas.BetaRequestBashCodeExecutionToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/content/case2`.
-                case BetaRequestBashCodeExecutionResultBlock(Components.Schemas.BetaRequestBashCodeExecutionResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaRequestBashCodeExecutionToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestBashCodeExecutionResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaRequestBashCodeExecutionToolResultError? = nil,
+                    value2: Components.Schemas.BetaRequestBashCodeExecutionResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaRequestBashCodeExecutionToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestBashCodeExecutionResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaRequestBashCodeExecutionToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestBashCodeExecutionResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestBashCodeExecutionToolResultBlock/content`.
@@ -8305,7 +7989,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestBashCodeExecutionToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestBashCodeExecutionToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.BetaRequestBashCodeExecutionToolResultBlock._typePayload
@@ -8324,7 +8008,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestBashCodeExecutionToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -8622,73 +8306,50 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestCodeExecutionToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/content/case1`.
-                case BetaRequestCodeExecutionToolResultError(Components.Schemas.BetaRequestCodeExecutionToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/content/case2`.
-                case BetaRequestCodeExecutionResultBlock(Components.Schemas.BetaRequestCodeExecutionResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaRequestCodeExecutionToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestCodeExecutionResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaRequestCodeExecutionToolResultError? = nil,
+                    value2: Components.Schemas.BetaRequestCodeExecutionResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaRequestCodeExecutionToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestCodeExecutionResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaRequestCodeExecutionToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestCodeExecutionResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestCodeExecutionToolResultBlock/content`.
@@ -8709,7 +8370,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestCodeExecutionToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestCodeExecutionToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.BetaRequestCodeExecutionToolResultBlock._typePayload
@@ -8728,7 +8389,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestCodeExecutionToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -8801,40 +8462,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestContainerUploadBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestContainerUploadBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestContainerUploadBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestContainerUploadBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestContainerUploadBlock/file_id`.
             public var file_id: Swift.String
             /// - Remark: Generated from `#/components/schemas/BetaRequestContainerUploadBlock/type`.
@@ -8850,7 +8478,7 @@ public enum Components {
             ///   - file_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestContainerUploadBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 file_id: Swift.String,
                 _type: Components.Schemas.BetaRequestContainerUploadBlock._typePayload
             ) {
@@ -8866,7 +8494,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestContainerUploadBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.file_id = try container.decode(
@@ -9034,40 +8662,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestDocumentBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestDocumentBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestDocumentBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestDocumentBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestDocumentBlock/citations`.
             public var citations: Components.Schemas.BetaRequestCitationsConfig?
             /// - Remark: Generated from `#/components/schemas/BetaRequestDocumentBlock/context`.
@@ -9147,7 +8742,7 @@ public enum Components {
             ///   - title:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestDocumentBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 citations: Components.Schemas.BetaRequestCitationsConfig? = nil,
                 context: Swift.String? = nil,
                 source: Components.Schemas.BetaRequestDocumentBlock.sourcePayload,
@@ -9172,7 +8767,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestDocumentBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -9210,40 +8805,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestImageBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestImageBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestImageBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestImageBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestImageBlock/source`.
             @frozen public enum sourcePayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/BetaRequestImageBlock/source/BetaBase64ImageSource`.
@@ -9302,7 +8864,7 @@ public enum Components {
             ///   - source:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestImageBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 source: Components.Schemas.BetaRequestImageBlock.sourcePayload,
                 _type: Components.Schemas.BetaRequestImageBlock._typePayload
             ) {
@@ -9318,7 +8880,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestImageBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.source = try container.decode(
@@ -9454,73 +9016,52 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestMCPToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/content/case2`.
-                case case2([Components.Schemas.BetaRequestTextBlock])
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/content/value2`.
+                public var value2: [Components.Schemas.BetaRequestTextBlock]?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.BetaRequestTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolResultBlock/content`.
@@ -9544,7 +9085,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestMCPToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestMCPToolResultBlock.contentPayload? = nil,
                 is_error: Swift.Bool? = nil,
                 tool_use_id: Swift.String,
@@ -9566,7 +9107,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestMCPToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decodeIfPresent(
@@ -9599,40 +9140,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolUseBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolUseBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolUseBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestMCPToolUseBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolUseBlock/id`.
             public var id: Swift.String
             /// - Remark: Generated from `#/components/schemas/BetaRequestMCPToolUseBlock/input`.
@@ -9677,7 +9185,7 @@ public enum Components {
             ///   - server_name: The name of the MCP server
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestMCPToolUseBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 id: Swift.String,
                 input: Components.Schemas.BetaRequestMCPToolUseBlock.inputPayload,
                 name: Swift.String,
@@ -9702,7 +9210,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestMCPToolUseBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.id = try container.decode(
@@ -9868,40 +9376,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestSearchResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestSearchResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestSearchResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestSearchResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestSearchResultBlock/citations`.
             public var citations: Components.Schemas.BetaRequestCitationsConfig?
             /// - Remark: Generated from `#/components/schemas/BetaRequestSearchResultBlock/content`.
@@ -9926,7 +9401,7 @@ public enum Components {
             ///   - title:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestSearchResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 citations: Components.Schemas.BetaRequestCitationsConfig? = nil,
                 content: [Components.Schemas.BetaRequestTextBlock],
                 source: Swift.String,
@@ -9951,7 +9426,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestSearchResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -10086,40 +9561,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestServerToolUseBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestServerToolUseBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestServerToolUseBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestServerToolUseBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestServerToolUseBlock/caller`.
             @frozen public enum callerPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/BetaRequestServerToolUseBlock/caller/BetaServerToolCaller`.
@@ -10209,7 +9651,7 @@ public enum Components {
             ///   - name:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestServerToolUseBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 caller: Components.Schemas.BetaRequestServerToolUseBlock.callerPayload? = nil,
                 id: Swift.String,
                 input: Components.Schemas.BetaRequestServerToolUseBlock.inputPayload,
@@ -10234,7 +9676,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestServerToolUseBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.caller = try container.decodeIfPresent(
@@ -10272,40 +9714,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestTextBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestTextBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestTextBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestTextBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestTextBlock/citationsPayload`.
             @frozen public enum citationsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/BetaRequestTextBlock/citationsPayload/BetaRequestCharLocationCitation`.
@@ -10381,7 +9790,7 @@ public enum Components {
             ///   - text:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestTextBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 citations: Components.Schemas.BetaRequestTextBlock.citationsPayload? = nil,
                 text: Swift.String,
                 _type: Components.Schemas.BetaRequestTextBlock._typePayload
@@ -10400,7 +9809,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestTextBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -10556,93 +9965,74 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/case1`.
-                case BetaRequestTextEditorCodeExecutionToolResultError(Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/case2`.
-                case BetaRequestTextEditorCodeExecutionViewResultBlock(Components.Schemas.BetaRequestTextEditorCodeExecutionViewResultBlock)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/case3`.
-                case BetaRequestTextEditorCodeExecutionCreateResultBlock(Components.Schemas.BetaRequestTextEditorCodeExecutionCreateResultBlock)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/case4`.
-                case BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(Components.Schemas.BetaRequestTextEditorCodeExecutionStrReplaceResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestTextEditorCodeExecutionViewResultBlock?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/value3`.
+                public var value3: Components.Schemas.BetaRequestTextEditorCodeExecutionCreateResultBlock?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content/value4`.
+                public var value4: Components.Schemas.BetaRequestTextEditorCodeExecutionStrReplaceResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                ///   - value3:
+                ///   - value4:
+                public init(
+                    value1: Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultError? = nil,
+                    value2: Components.Schemas.BetaRequestTextEditorCodeExecutionViewResultBlock? = nil,
+                    value3: Components.Schemas.BetaRequestTextEditorCodeExecutionCreateResultBlock? = nil,
+                    value4: Components.Schemas.BetaRequestTextEditorCodeExecutionStrReplaceResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                    self.value3 = value3
+                    self.value4 = value4
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaRequestTextEditorCodeExecutionToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestTextEditorCodeExecutionViewResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestTextEditorCodeExecutionCreateResultBlock(try .init(from: decoder))
-                        return
+                        self.value3 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(try .init(from: decoder))
-                        return
+                        self.value4 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2,
+                            self.value3,
+                            self.value4
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaRequestTextEditorCodeExecutionToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestTextEditorCodeExecutionViewResultBlock(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestTextEditorCodeExecutionCreateResultBlock(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestTextEditorCodeExecutionStrReplaceResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                    try self.value3?.encode(to: encoder)
+                    try self.value4?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestTextEditorCodeExecutionToolResultBlock/content`.
@@ -10663,7 +10053,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultBlock._typePayload
@@ -10682,7 +10072,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestTextEditorCodeExecutionToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -10910,40 +10300,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolReferenceBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolReferenceBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestToolReferenceBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestToolReferenceBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolReferenceBlock/tool_name`.
             public var tool_name: Swift.String
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolReferenceBlock/type`.
@@ -10959,7 +10316,7 @@ public enum Components {
             ///   - tool_name:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestToolReferenceBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 tool_name: Swift.String,
                 _type: Components.Schemas.BetaRequestToolReferenceBlock._typePayload
             ) {
@@ -10975,7 +10332,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestToolReferenceBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.tool_name = try container.decode(
@@ -10998,55 +10355,22 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Case2Payload`.
-                @frozen public enum Case2PayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Case2Payload/BetaRequestDocumentBlock`.
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Value2Payload`.
+                @frozen public enum Value2PayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Value2Payload/BetaRequestDocumentBlock`.
                     case document(Components.Schemas.BetaRequestDocumentBlock)
-                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Case2Payload/BetaRequestImageBlock`.
+                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Value2Payload/BetaRequestImageBlock`.
                     case image(Components.Schemas.BetaRequestImageBlock)
-                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Case2Payload/BetaRequestSearchResultBlock`.
+                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Value2Payload/BetaRequestSearchResultBlock`.
                     case search_result(Components.Schemas.BetaRequestSearchResultBlock)
-                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Case2Payload/BetaRequestTextBlock`.
+                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Value2Payload/BetaRequestTextBlock`.
                     case text(Components.Schemas.BetaRequestTextBlock)
-                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Case2Payload/BetaRequestToolReferenceBlock`.
+                    /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/Value2Payload/BetaRequestToolReferenceBlock`.
                     case tool_reference(Components.Schemas.BetaRequestToolReferenceBlock)
                     public enum CodingKeys: String, CodingKey {
                         case _type = "type"
@@ -11091,37 +10415,49 @@ public enum Components {
                         }
                     }
                 }
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/case2`.
-                public typealias Case2Payload = [Components.Schemas.BetaRequestToolResultBlock.contentPayload.Case2PayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/case2`.
-                case case2(Components.Schemas.BetaRequestToolResultBlock.contentPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/value2`.
+                public typealias Value2Payload = [Components.Schemas.BetaRequestToolResultBlock.contentPayload.Value2PayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestToolResultBlock.contentPayload.Value2Payload?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: Components.Schemas.BetaRequestToolResultBlock.contentPayload.Value2Payload? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolResultBlock/content`.
@@ -11145,7 +10481,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestToolResultBlock.contentPayload? = nil,
                 is_error: Swift.Bool? = nil,
                 tool_use_id: Swift.String,
@@ -11167,7 +10503,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decodeIfPresent(
@@ -11200,73 +10536,50 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestToolSearchToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/content/case1`.
-                case BetaRequestToolSearchToolResultError(Components.Schemas.BetaRequestToolSearchToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/content/case2`.
-                case BetaRequestToolSearchToolSearchResultBlock(Components.Schemas.BetaRequestToolSearchToolSearchResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaRequestToolSearchToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestToolSearchToolSearchResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaRequestToolSearchToolResultError? = nil,
+                    value2: Components.Schemas.BetaRequestToolSearchToolSearchResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaRequestToolSearchToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestToolSearchToolSearchResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaRequestToolSearchToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestToolSearchToolSearchResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolSearchToolResultBlock/content`.
@@ -11287,7 +10600,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestToolSearchToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestToolSearchToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.BetaRequestToolSearchToolResultBlock._typePayload
@@ -11306,7 +10619,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestToolSearchToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -11418,40 +10731,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolUseBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestToolUseBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestToolUseBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestToolUseBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestToolUseBlock/caller`.
             @frozen public enum callerPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/BetaRequestToolUseBlock/caller/BetaServerToolCaller`.
@@ -11531,7 +10811,7 @@ public enum Components {
             ///   - name:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestToolUseBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 caller: Components.Schemas.BetaRequestToolUseBlock.callerPayload? = nil,
                 id: Swift.String,
                 input: Components.Schemas.BetaRequestToolUseBlock.inputPayload,
@@ -11556,7 +10836,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestToolUseBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.caller = try container.decodeIfPresent(
@@ -11662,73 +10942,50 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestWebFetchToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/content/case1`.
-                case BetaRequestWebFetchToolResultError(Components.Schemas.BetaRequestWebFetchToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/content/case2`.
-                case BetaRequestWebFetchResultBlock(Components.Schemas.BetaRequestWebFetchResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaRequestWebFetchToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestWebFetchResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaRequestWebFetchToolResultError? = nil,
+                    value2: Components.Schemas.BetaRequestWebFetchResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaRequestWebFetchToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestWebFetchResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaRequestWebFetchToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaRequestWebFetchResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestWebFetchToolResultBlock/content`.
@@ -11749,7 +11006,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestWebFetchToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestWebFetchToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.BetaRequestWebFetchToolResultBlock._typePayload
@@ -11768,7 +11025,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestWebFetchToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -11988,73 +11245,52 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.BetaRequestWebSearchToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/content/case1`.
-                case case1([Components.Schemas.BetaRequestWebSearchResultBlock])
-                /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/content/case2`.
-                case BetaRequestWebSearchToolResultError(Components.Schemas.BetaRequestWebSearchToolResultError)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/content/value1`.
+                public var value1: [Components.Schemas.BetaRequestWebSearchResultBlock]?
+                /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaRequestWebSearchToolResultError?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: [Components.Schemas.BetaRequestWebSearchResultBlock]? = nil,
+                    value2: Components.Schemas.BetaRequestWebSearchToolResultError? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaRequestWebSearchToolResultError(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .BetaRequestWebSearchToolResultError(value):
-                        try value.encode(to: encoder)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1
+                    ])
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaRequestWebSearchToolResultBlock/content`.
@@ -12075,7 +11311,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.BetaRequestWebSearchToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 content: Components.Schemas.BetaRequestWebSearchToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.BetaRequestWebSearchToolResultBlock._typePayload
@@ -12094,7 +11330,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaRequestWebSearchToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -12234,38 +11470,48 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock`.
         public struct BetaResponseBashCodeExecutionToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock/content/case1`.
-                case BetaResponseBashCodeExecutionToolResultError(Components.Schemas.BetaResponseBashCodeExecutionToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock/content/case2`.
-                case BetaResponseBashCodeExecutionResultBlock(Components.Schemas.BetaResponseBashCodeExecutionResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaResponseBashCodeExecutionToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaResponseBashCodeExecutionResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaResponseBashCodeExecutionToolResultError? = nil,
+                    value2: Components.Schemas.BetaResponseBashCodeExecutionResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaResponseBashCodeExecutionToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseBashCodeExecutionResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaResponseBashCodeExecutionToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseBashCodeExecutionResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseBashCodeExecutionToolResultBlock/content`.
@@ -12555,38 +11801,48 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock`.
         public struct BetaResponseCodeExecutionToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock/content/case1`.
-                case BetaResponseCodeExecutionToolResultError(Components.Schemas.BetaResponseCodeExecutionToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock/content/case2`.
-                case BetaResponseCodeExecutionResultBlock(Components.Schemas.BetaResponseCodeExecutionResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaResponseCodeExecutionToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaResponseCodeExecutionResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaResponseCodeExecutionToolResultError? = nil,
+                    value2: Components.Schemas.BetaResponseCodeExecutionResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaResponseCodeExecutionToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseCodeExecutionResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaResponseCodeExecutionToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseCodeExecutionResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseCodeExecutionToolResultBlock/content`.
@@ -12874,38 +12130,50 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock`.
         public struct BetaResponseMCPToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock/content/case2`.
-                case case2([Components.Schemas.BetaResponseTextBlock])
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock/content/value2`.
+                public var value2: [Components.Schemas.BetaResponseTextBlock]?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.BetaResponseTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseMCPToolResultBlock/content`.
@@ -13442,58 +12710,72 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock`.
         public struct BetaResponseTextEditorCodeExecutionToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/case1`.
-                case BetaResponseTextEditorCodeExecutionToolResultError(Components.Schemas.BetaResponseTextEditorCodeExecutionToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/case2`.
-                case BetaResponseTextEditorCodeExecutionViewResultBlock(Components.Schemas.BetaResponseTextEditorCodeExecutionViewResultBlock)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/case3`.
-                case BetaResponseTextEditorCodeExecutionCreateResultBlock(Components.Schemas.BetaResponseTextEditorCodeExecutionCreateResultBlock)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/case4`.
-                case BetaResponseTextEditorCodeExecutionStrReplaceResultBlock(Components.Schemas.BetaResponseTextEditorCodeExecutionStrReplaceResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaResponseTextEditorCodeExecutionToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaResponseTextEditorCodeExecutionViewResultBlock?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/value3`.
+                public var value3: Components.Schemas.BetaResponseTextEditorCodeExecutionCreateResultBlock?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content/value4`.
+                public var value4: Components.Schemas.BetaResponseTextEditorCodeExecutionStrReplaceResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                ///   - value3:
+                ///   - value4:
+                public init(
+                    value1: Components.Schemas.BetaResponseTextEditorCodeExecutionToolResultError? = nil,
+                    value2: Components.Schemas.BetaResponseTextEditorCodeExecutionViewResultBlock? = nil,
+                    value3: Components.Schemas.BetaResponseTextEditorCodeExecutionCreateResultBlock? = nil,
+                    value4: Components.Schemas.BetaResponseTextEditorCodeExecutionStrReplaceResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                    self.value3 = value3
+                    self.value4 = value4
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaResponseTextEditorCodeExecutionToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseTextEditorCodeExecutionViewResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseTextEditorCodeExecutionCreateResultBlock(try .init(from: decoder))
-                        return
+                        self.value3 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseTextEditorCodeExecutionStrReplaceResultBlock(try .init(from: decoder))
-                        return
+                        self.value4 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2,
+                            self.value3,
+                            self.value4
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaResponseTextEditorCodeExecutionToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseTextEditorCodeExecutionViewResultBlock(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseTextEditorCodeExecutionCreateResultBlock(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseTextEditorCodeExecutionStrReplaceResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
+                    try self.value3?.encode(to: encoder)
+                    try self.value4?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseTextEditorCodeExecutionToolResultBlock/content`.
@@ -13680,38 +12962,48 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock`.
         public struct BetaResponseToolSearchToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock/content/case1`.
-                case BetaResponseToolSearchToolResultError(Components.Schemas.BetaResponseToolSearchToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock/content/case2`.
-                case BetaResponseToolSearchToolSearchResultBlock(Components.Schemas.BetaResponseToolSearchToolSearchResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaResponseToolSearchToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaResponseToolSearchToolSearchResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaResponseToolSearchToolResultError? = nil,
+                    value2: Components.Schemas.BetaResponseToolSearchToolSearchResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaResponseToolSearchToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseToolSearchToolSearchResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaResponseToolSearchToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseToolSearchToolSearchResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseToolSearchToolResultBlock/content`.
@@ -13951,38 +13243,48 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock`.
         public struct BetaResponseWebFetchToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock/content/case1`.
-                case BetaResponseWebFetchToolResultError(Components.Schemas.BetaResponseWebFetchToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock/content/case2`.
-                case BetaResponseWebFetchResultBlock(Components.Schemas.BetaResponseWebFetchResultBlock)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaResponseWebFetchToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.BetaResponseWebFetchResultBlock?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaResponseWebFetchToolResultError? = nil,
+                    value2: Components.Schemas.BetaResponseWebFetchResultBlock? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaResponseWebFetchToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .BetaResponseWebFetchResultBlock(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaResponseWebFetchToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .BetaResponseWebFetchResultBlock(value):
-                        try value.encode(to: encoder)
-                    }
+                    try self.value1?.encode(to: encoder)
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseWebFetchToolResultBlock/content`.
@@ -14136,38 +13438,50 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock`.
         public struct BetaResponseWebSearchToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock/content/case1`.
-                case BetaResponseWebSearchToolResultError(Components.Schemas.BetaResponseWebSearchToolResultError)
-                /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock/content/case2`.
-                case case2([Components.Schemas.BetaResponseWebSearchResultBlock])
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.BetaResponseWebSearchToolResultError?
+                /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock/content/value2`.
+                public var value2: [Components.Schemas.BetaResponseWebSearchResultBlock]?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.BetaResponseWebSearchToolResultError? = nil,
+                    value2: [Components.Schemas.BetaResponseWebSearchResultBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .BetaResponseWebSearchToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .BetaResponseWebSearchToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value2
+                    ])
+                    try self.value1?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/BetaResponseWebSearchToolResultBlock/content`.
@@ -14597,40 +13911,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20241022/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20241022/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20241022/cache_control`.
-            public var cache_control: Components.Schemas.BetaTextEditor_20241022.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20241022/defer_loading`.
@@ -14691,7 +13972,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaTextEditor_20241022.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaTextEditor_20241022.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaTextEditor_20241022.input_examplesPayload? = nil,
                 name: Components.Schemas.BetaTextEditor_20241022.namePayload,
@@ -14722,7 +14003,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaTextEditor_20241022.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -14770,40 +14051,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250124/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250124/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250124/cache_control`.
-            public var cache_control: Components.Schemas.BetaTextEditor_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250124/defer_loading`.
@@ -14864,7 +14112,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaTextEditor_20250124.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaTextEditor_20250124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaTextEditor_20250124.input_examplesPayload? = nil,
                 name: Components.Schemas.BetaTextEditor_20250124.namePayload,
@@ -14895,7 +14143,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaTextEditor_20250124.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -14943,40 +14191,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250429/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250429/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250429/cache_control`.
-            public var cache_control: Components.Schemas.BetaTextEditor_20250429.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250429/defer_loading`.
@@ -15037,7 +14252,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaTextEditor_20250429.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaTextEditor_20250429.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaTextEditor_20250429.input_examplesPayload? = nil,
                 name: Components.Schemas.BetaTextEditor_20250429.namePayload,
@@ -15068,7 +14283,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaTextEditor_20250429.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -15116,40 +14331,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250728/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250728/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250728/cache_control`.
-            public var cache_control: Components.Schemas.BetaTextEditor_20250728.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTextEditor_20250728/defer_loading`.
@@ -15215,7 +14397,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaTextEditor_20250728.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaTextEditor_20250728.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 input_examples: Components.Schemas.BetaTextEditor_20250728.input_examplesPayload? = nil,
                 max_characters: Swift.Int? = nil,
@@ -15249,7 +14431,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaTextEditor_20250728.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -15463,40 +14645,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaTool/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaTool/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaTool/cache_control`.
-            public var cache_control: Components.Schemas.BetaTool.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/BetaTool/strict`.
             public var strict: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/BetaTool/allowed_callersPayload`.
@@ -15551,7 +14700,7 @@ public enum Components {
                 description: Swift.String? = nil,
                 name: Swift.String,
                 input_schema: Components.Schemas.BetaInputSchema,
-                cache_control: Components.Schemas.BetaTool.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 strict: Swift.Bool? = nil,
                 allowed_callers: Components.Schemas.BetaTool.allowed_callersPayload? = nil,
                 defer_loading: Swift.Bool? = nil,
@@ -15597,7 +14746,7 @@ public enum Components {
                     forKey: .input_schema
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaTool.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.strict = try container.decodeIfPresent(
@@ -15831,40 +14980,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolBM25_20251119/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolBM25_20251119/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolBM25_20251119/cache_control`.
-            public var cache_control: Components.Schemas.BetaToolSearchToolBM25_20251119.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolBM25_20251119/defer_loading`.
@@ -15903,7 +15019,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaToolSearchToolBM25_20251119.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaToolSearchToolBM25_20251119.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 name: Components.Schemas.BetaToolSearchToolBM25_20251119.namePayload,
                 strict: Swift.Bool? = nil,
@@ -15931,7 +15047,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaToolSearchToolBM25_20251119.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -15974,40 +15090,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolRegex_20251119/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolRegex_20251119/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolRegex_20251119/cache_control`.
-            public var cache_control: Components.Schemas.BetaToolSearchToolRegex_20251119.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaToolSearchToolRegex_20251119/defer_loading`.
@@ -16046,7 +15129,7 @@ public enum Components {
             ///   - _type:
             public init(
                 allowed_callers: Components.Schemas.BetaToolSearchToolRegex_20251119.allowed_callersPayload? = nil,
-                cache_control: Components.Schemas.BetaToolSearchToolRegex_20251119.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 name: Components.Schemas.BetaToolSearchToolRegex_20251119.namePayload,
                 strict: Swift.Bool? = nil,
@@ -16074,7 +15157,7 @@ public enum Components {
                     forKey: .allowed_callers
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaToolSearchToolRegex_20251119.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -16469,40 +15552,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaWebFetchTool_20250910/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaWebFetchTool_20250910/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaWebFetchTool_20250910/cache_control`.
-            public var cache_control: Components.Schemas.BetaWebFetchTool_20250910.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// Citations configuration for fetched documents. Citations are disabled by default.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaWebFetchTool_20250910/citations`.
@@ -16559,7 +15609,7 @@ public enum Components {
                 allowed_callers: Components.Schemas.BetaWebFetchTool_20250910.allowed_callersPayload? = nil,
                 allowed_domains: [Swift.String]? = nil,
                 blocked_domains: [Swift.String]? = nil,
-                cache_control: Components.Schemas.BetaWebFetchTool_20250910.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 citations: Components.Schemas.BetaRequestCitationsConfig? = nil,
                 defer_loading: Swift.Bool? = nil,
                 max_content_tokens: Swift.Int? = nil,
@@ -16608,7 +15658,7 @@ public enum Components {
                     forKey: .blocked_domains
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaWebFetchTool_20250910.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -16684,40 +15734,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaWebSearchTool_20250305/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/BetaWebSearchTool_20250305/cache_control/BetaCacheControlEphemeral`.
-                case ephemeral(Components.Schemas.BetaCacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/BetaWebSearchTool_20250305/cache_control`.
-            public var cache_control: Components.Schemas.BetaWebSearchTool_20250305.cache_controlPayload?
+            public var cache_control: Components.Schemas.BetaCacheControlEphemeral?
             /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaWebSearchTool_20250305/defer_loading`.
@@ -16769,7 +15786,7 @@ public enum Components {
                 allowed_callers: Components.Schemas.BetaWebSearchTool_20250305.allowed_callersPayload? = nil,
                 allowed_domains: [Swift.String]? = nil,
                 blocked_domains: [Swift.String]? = nil,
-                cache_control: Components.Schemas.BetaWebSearchTool_20250305.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.BetaCacheControlEphemeral? = nil,
                 defer_loading: Swift.Bool? = nil,
                 max_uses: Swift.Int? = nil,
                 name: Components.Schemas.BetaWebSearchTool_20250305.namePayload,
@@ -16815,7 +15832,7 @@ public enum Components {
                     forKey: .blocked_domains
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.BetaWebSearchTool_20250305.cache_controlPayload.self,
+                    Components.Schemas.BetaCacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.defer_loading = try container.decodeIfPresent(
@@ -17510,14 +16527,14 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/ContentBlockSource`.
         public struct ContentBlockSource: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/Case2Payload`.
-                @frozen public enum Case2PayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/Case2Payload/RequestImageBlock`.
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/Value2Payload`.
+                @frozen public enum Value2PayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/Value2Payload/RequestImageBlock`.
                     case image(Components.Schemas.RequestImageBlock)
-                    /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/Case2Payload/RequestTextBlock`.
+                    /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/Value2Payload/RequestTextBlock`.
                     case text(Components.Schemas.RequestTextBlock)
                     public enum CodingKeys: String, CodingKey {
                         case _type = "type"
@@ -17550,37 +16567,49 @@ public enum Components {
                         }
                     }
                 }
-                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/case2`.
-                public typealias Case2Payload = [Components.Schemas.ContentBlockSource.contentPayload.Case2PayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/case2`.
-                case case2(Components.Schemas.ContentBlockSource.contentPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/value2`.
+                public typealias Value2Payload = [Components.Schemas.ContentBlockSource.contentPayload.Value2PayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content/value2`.
+                public var value2: Components.Schemas.ContentBlockSource.contentPayload.Value2Payload?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: Components.Schemas.ContentBlockSource.contentPayload.Value2Payload? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/ContentBlockSource/content`.
@@ -17804,38 +16833,50 @@ public enum Components {
             /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://docs.claude.com/en/docs/system-prompts).
             ///
             /// - Remark: Generated from `#/components/schemas/CountMessageTokensParams/system`.
-            @frozen public enum systemPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CountMessageTokensParams/system/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/CountMessageTokensParams/system/case2`.
-                case case2([Components.Schemas.RequestTextBlock])
+            public struct systemPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CountMessageTokensParams/system/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CountMessageTokensParams/system/value2`.
+                public var value2: [Components.Schemas.RequestTextBlock]?
+                /// Creates a new `systemPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.RequestTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// System prompt.
@@ -18264,38 +17305,50 @@ public enum Components {
             /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://docs.claude.com/en/docs/system-prompts).
             ///
             /// - Remark: Generated from `#/components/schemas/CreateMessageParams/system`.
-            @frozen public enum systemPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateMessageParams/system/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/CreateMessageParams/system/case2`.
-                case case2([Components.Schemas.RequestTextBlock])
+            public struct systemPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateMessageParams/system/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMessageParams/system/value2`.
+                public var value2: [Components.Schemas.RequestTextBlock]?
+                /// Creates a new `systemPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.RequestTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// System prompt.
@@ -19480,38 +18533,50 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/InputMessage`.
         public struct InputMessage: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/InputMessage/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/InputMessage/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/InputMessage/content/case2`.
-                case case2([Components.Schemas.InputContentBlock])
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/InputMessage/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/InputMessage/content/value2`.
+                public var value2: [Components.Schemas.InputContentBlock]?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.InputContentBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/InputMessage/content`.
@@ -20950,40 +20015,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestDocumentBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestDocumentBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestDocumentBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestDocumentBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestDocumentBlock/citations`.
             public var citations: Components.Schemas.RequestCitationsConfig?
             /// - Remark: Generated from `#/components/schemas/RequestDocumentBlock/context`.
@@ -21057,7 +20089,7 @@ public enum Components {
             ///   - title:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestDocumentBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 citations: Components.Schemas.RequestCitationsConfig? = nil,
                 context: Swift.String? = nil,
                 source: Components.Schemas.RequestDocumentBlock.sourcePayload,
@@ -21082,7 +20114,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestDocumentBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -21120,40 +20152,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestImageBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestImageBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestImageBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestImageBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestImageBlock/source`.
             @frozen public enum sourcePayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/RequestImageBlock/source/Base64ImageSource`.
@@ -21206,7 +20205,7 @@ public enum Components {
             ///   - source:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestImageBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 source: Components.Schemas.RequestImageBlock.sourcePayload,
                 _type: Components.Schemas.RequestImageBlock._typePayload
             ) {
@@ -21222,7 +20221,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestImageBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.source = try container.decode(
@@ -21373,40 +20372,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestSearchResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestSearchResultBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestSearchResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestSearchResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestSearchResultBlock/citations`.
             public var citations: Components.Schemas.RequestCitationsConfig?
             /// - Remark: Generated from `#/components/schemas/RequestSearchResultBlock/content`.
@@ -21431,7 +20397,7 @@ public enum Components {
             ///   - title:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestSearchResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 citations: Components.Schemas.RequestCitationsConfig? = nil,
                 content: [Components.Schemas.RequestTextBlock],
                 source: Swift.String,
@@ -21456,7 +20422,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestSearchResultBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -21591,40 +20557,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestServerToolUseBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestServerToolUseBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestServerToolUseBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestServerToolUseBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestServerToolUseBlock/id`.
             public var id: Swift.String
             /// - Remark: Generated from `#/components/schemas/RequestServerToolUseBlock/input`.
@@ -21668,7 +20601,7 @@ public enum Components {
             ///   - name:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestServerToolUseBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 id: Swift.String,
                 input: Components.Schemas.RequestServerToolUseBlock.inputPayload,
                 name: Components.Schemas.RequestServerToolUseBlock.namePayload,
@@ -21690,7 +20623,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestServerToolUseBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.id = try container.decode(
@@ -21723,40 +20656,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestTextBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestTextBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestTextBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestTextBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestTextBlock/citationsPayload`.
             @frozen public enum citationsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/RequestTextBlock/citationsPayload/RequestCharLocationCitation`.
@@ -21832,7 +20732,7 @@ public enum Components {
             ///   - text:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestTextBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 citations: Components.Schemas.RequestTextBlock.citationsPayload? = nil,
                 text: Swift.String,
                 _type: Components.Schemas.RequestTextBlock._typePayload
@@ -21851,7 +20751,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestTextBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.citations = try container.decodeIfPresent(
@@ -21932,53 +20832,20 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Case2Payload`.
-                @frozen public enum Case2PayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Case2Payload/RequestDocumentBlock`.
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Value2Payload`.
+                @frozen public enum Value2PayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Value2Payload/RequestDocumentBlock`.
                     case document(Components.Schemas.RequestDocumentBlock)
-                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Case2Payload/RequestImageBlock`.
+                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Value2Payload/RequestImageBlock`.
                     case image(Components.Schemas.RequestImageBlock)
-                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Case2Payload/RequestSearchResultBlock`.
+                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Value2Payload/RequestSearchResultBlock`.
                     case search_result(Components.Schemas.RequestSearchResultBlock)
-                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Case2Payload/RequestTextBlock`.
+                    /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/Value2Payload/RequestTextBlock`.
                     case text(Components.Schemas.RequestTextBlock)
                     public enum CodingKeys: String, CodingKey {
                         case _type = "type"
@@ -22019,37 +20886,49 @@ public enum Components {
                         }
                     }
                 }
-                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/case2`.
-                public typealias Case2Payload = [Components.Schemas.RequestToolResultBlock.contentPayload.Case2PayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/case2`.
-                case case2(Components.Schemas.RequestToolResultBlock.contentPayload.Case2Payload)
+                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/value2`.
+                public typealias Value2Payload = [Components.Schemas.RequestToolResultBlock.contentPayload.Value2PayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.RequestToolResultBlock.contentPayload.Value2Payload?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: Components.Schemas.RequestToolResultBlock.contentPayload.Value2Payload? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// - Remark: Generated from `#/components/schemas/RequestToolResultBlock/content`.
@@ -22073,7 +20952,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 content: Components.Schemas.RequestToolResultBlock.contentPayload? = nil,
                 is_error: Swift.Bool? = nil,
                 tool_use_id: Swift.String,
@@ -22095,7 +20974,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decodeIfPresent(
@@ -22128,40 +21007,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestToolUseBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestToolUseBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestToolUseBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestToolUseBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestToolUseBlock/id`.
             public var id: Swift.String
             /// - Remark: Generated from `#/components/schemas/RequestToolUseBlock/input`.
@@ -22201,7 +21047,7 @@ public enum Components {
             ///   - name:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestToolUseBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 id: Swift.String,
                 input: Components.Schemas.RequestToolUseBlock.inputPayload,
                 name: Swift.String,
@@ -22223,7 +21069,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestToolUseBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.id = try container.decode(
@@ -22406,73 +21252,52 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/cache_control`.
-            public var cache_control: Components.Schemas.RequestWebSearchToolResultBlock.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/content/case1`.
-                case case1([Components.Schemas.RequestWebSearchResultBlock])
-                /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/content/case2`.
-                case RequestWebSearchToolResultError(Components.Schemas.RequestWebSearchToolResultError)
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/content/value1`.
+                public var value1: [Components.Schemas.RequestWebSearchResultBlock]?
+                /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/content/value2`.
+                public var value2: Components.Schemas.RequestWebSearchToolResultError?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: [Components.Schemas.RequestWebSearchResultBlock]? = nil,
+                    value2: Components.Schemas.RequestWebSearchToolResultError? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .RequestWebSearchToolResultError(try .init(from: decoder))
-                        return
+                        self.value2 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .RequestWebSearchToolResultError(value):
-                        try value.encode(to: encoder)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1
+                    ])
+                    try self.value2?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/RequestWebSearchToolResultBlock/content`.
@@ -22493,7 +21318,7 @@ public enum Components {
             ///   - tool_use_id:
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.RequestWebSearchToolResultBlock.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 content: Components.Schemas.RequestWebSearchToolResultBlock.contentPayload,
                 tool_use_id: Swift.String,
                 _type: Components.Schemas.RequestWebSearchToolResultBlock._typePayload
@@ -22512,7 +21337,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.RequestWebSearchToolResultBlock.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.content = try container.decode(
@@ -23174,38 +21999,50 @@ public enum Components {
         /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock`.
         public struct ResponseWebSearchToolResultBlock: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock/content`.
-            @frozen public enum contentPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock/content/case1`.
-                case ResponseWebSearchToolResultError(Components.Schemas.ResponseWebSearchToolResultError)
-                /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock/content/case2`.
-                case case2([Components.Schemas.ResponseWebSearchResultBlock])
+            public struct contentPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock/content/value1`.
+                public var value1: Components.Schemas.ResponseWebSearchToolResultError?
+                /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock/content/value2`.
+                public var value2: [Components.Schemas.ResponseWebSearchResultBlock]?
+                /// Creates a new `contentPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Components.Schemas.ResponseWebSearchToolResultError? = nil,
+                    value2: [Components.Schemas.ResponseWebSearchResultBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .ResponseWebSearchToolResultError(try .init(from: decoder))
-                        return
+                        self.value1 = try .init(from: decoder)
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ResponseWebSearchToolResultError(value):
-                        try value.encode(to: encoder)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value2
+                    ])
+                    try self.value1?.encode(to: encoder)
                 }
             }
             /// - Remark: Generated from `#/components/schemas/ResponseWebSearchToolResultBlock/content`.
@@ -23535,40 +22372,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/TextEditor_20250124/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/TextEditor_20250124/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/TextEditor_20250124/cache_control`.
-            public var cache_control: Components.Schemas.TextEditor_20250124.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// Name of the tool.
             ///
             /// This is how the tool will be called by the model and in `tool_use` blocks.
@@ -23596,7 +22400,7 @@ public enum Components {
             ///   - name: Name of the tool.
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.TextEditor_20250124.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 name: Components.Schemas.TextEditor_20250124.namePayload,
                 _type: Components.Schemas.TextEditor_20250124._typePayload
             ) {
@@ -23612,7 +22416,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.TextEditor_20250124.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.name = try container.decode(
@@ -23635,40 +22439,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/TextEditor_20250429/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/TextEditor_20250429/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/TextEditor_20250429/cache_control`.
-            public var cache_control: Components.Schemas.TextEditor_20250429.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// Name of the tool.
             ///
             /// This is how the tool will be called by the model and in `tool_use` blocks.
@@ -23696,7 +22467,7 @@ public enum Components {
             ///   - name: Name of the tool.
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.TextEditor_20250429.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 name: Components.Schemas.TextEditor_20250429.namePayload,
                 _type: Components.Schemas.TextEditor_20250429._typePayload
             ) {
@@ -23712,7 +22483,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.TextEditor_20250429.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.name = try container.decode(
@@ -23735,40 +22506,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/TextEditor_20250728/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/TextEditor_20250728/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/TextEditor_20250728/cache_control`.
-            public var cache_control: Components.Schemas.TextEditor_20250728.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.
             ///
             /// - Remark: Generated from `#/components/schemas/TextEditor_20250728/max_characters`.
@@ -23801,7 +22539,7 @@ public enum Components {
             ///   - name: Name of the tool.
             ///   - _type:
             public init(
-                cache_control: Components.Schemas.TextEditor_20250728.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 max_characters: Swift.Int? = nil,
                 name: Components.Schemas.TextEditor_20250728.namePayload,
                 _type: Components.Schemas.TextEditor_20250728._typePayload
@@ -23820,7 +22558,7 @@ public enum Components {
             public init(from decoder: any Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.TextEditor_20250728.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.max_characters = try container.decodeIfPresent(
@@ -23976,40 +22714,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/Tool/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/Tool/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/Tool/cache_control`.
-            public var cache_control: Components.Schemas.Tool.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// Creates a new `Tool`.
             ///
             /// - Parameters:
@@ -24023,7 +22728,7 @@ public enum Components {
                 description: Swift.String? = nil,
                 name: Swift.String,
                 input_schema: Components.Schemas.InputSchema,
-                cache_control: Components.Schemas.Tool.cache_controlPayload? = nil
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil
             ) {
                 self._type = _type
                 self.description = description
@@ -24057,7 +22762,7 @@ public enum Components {
                     forKey: .input_schema
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.Tool.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 try decoder.ensureNoAdditionalProperties(knownKeys: [
@@ -24520,40 +23225,7 @@ public enum Components {
             /// Create a cache control breakpoint at this content block.
             ///
             /// - Remark: Generated from `#/components/schemas/WebSearchTool_20250305/cache_control`.
-            @frozen public enum cache_controlPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/WebSearchTool_20250305/cache_control/CacheControlEphemeral`.
-                case ephemeral(Components.Schemas.CacheControlEphemeral)
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-                public init(from decoder: any Decoder) throws {
-                    let container = try decoder.container(keyedBy: CodingKeys.self)
-                    let discriminator = try container.decode(
-                        Swift.String.self,
-                        forKey: ._type
-                    )
-                    switch discriminator {
-                    case "ephemeral":
-                        self = .ephemeral(try .init(from: decoder))
-                    default:
-                        throw Swift.DecodingError.unknownOneOfDiscriminator(
-                            discriminatorKey: CodingKeys._type,
-                            discriminatorValue: discriminator,
-                            codingPath: decoder.codingPath
-                        )
-                    }
-                }
-                public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .ephemeral(value):
-                        try value.encode(to: encoder)
-                    }
-                }
-            }
-            /// Create a cache control breakpoint at this content block.
-            ///
-            /// - Remark: Generated from `#/components/schemas/WebSearchTool_20250305/cache_control`.
-            public var cache_control: Components.Schemas.WebSearchTool_20250305.cache_controlPayload?
+            public var cache_control: Components.Schemas.CacheControlEphemeral?
             /// Maximum number of times the tool can be used in the API request.
             ///
             /// - Remark: Generated from `#/components/schemas/WebSearchTool_20250305/max_uses`.
@@ -24595,7 +23267,7 @@ public enum Components {
             public init(
                 allowed_domains: [Swift.String]? = nil,
                 blocked_domains: [Swift.String]? = nil,
-                cache_control: Components.Schemas.WebSearchTool_20250305.cache_controlPayload? = nil,
+                cache_control: Components.Schemas.CacheControlEphemeral? = nil,
                 max_uses: Swift.Int? = nil,
                 name: Components.Schemas.WebSearchTool_20250305.namePayload,
                 _type: Components.Schemas.WebSearchTool_20250305._typePayload,
@@ -24629,7 +23301,7 @@ public enum Components {
                     forKey: .blocked_domains
                 )
                 self.cache_control = try container.decodeIfPresent(
-                    Components.Schemas.WebSearchTool_20250305.cache_controlPayload.self,
+                    Components.Schemas.CacheControlEphemeral.self,
                     forKey: .cache_control
                 )
                 self.max_uses = try container.decodeIfPresent(
@@ -24754,38 +23426,50 @@ public enum Components {
             /// A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://docs.claude.com/en/docs/system-prompts).
             ///
             /// - Remark: Generated from `#/components/schemas/CreateMessageParamsWithoutStream/system`.
-            @frozen public enum systemPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/CreateMessageParamsWithoutStream/system/case1`.
-                case case1(Swift.String)
-                /// - Remark: Generated from `#/components/schemas/CreateMessageParamsWithoutStream/system/case2`.
-                case case2([Components.Schemas.RequestTextBlock])
+            public struct systemPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/CreateMessageParamsWithoutStream/system/value1`.
+                public var value1: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/CreateMessageParamsWithoutStream/system/value2`.
+                public var value2: [Components.Schemas.RequestTextBlock]?
+                /// Creates a new `systemPayload`.
+                ///
+                /// - Parameters:
+                ///   - value1:
+                ///   - value2:
+                public init(
+                    value1: Swift.String? = nil,
+                    value2: [Components.Schemas.RequestTextBlock]? = nil
+                ) {
+                    self.value1 = value1
+                    self.value2 = value2
+                }
                 public init(from decoder: any Decoder) throws {
                     var errors: [any Error] = []
                     do {
-                        self = .case1(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value1 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
                     do {
-                        self = .case2(try decoder.decodeFromSingleValueContainer())
-                        return
+                        self.value2 = try decoder.decodeFromSingleValueContainer()
                     } catch {
                         errors.append(error)
                     }
-                    throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                    try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                        [
+                            self.value1,
+                            self.value2
+                        ],
                         type: Self.self,
                         codingPath: decoder.codingPath,
                         errors: errors
                     )
                 }
                 public func encode(to encoder: any Encoder) throws {
-                    switch self {
-                    case let .case1(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    case let .case2(value):
-                        try encoder.encodeToSingleValueContainer(value)
-                    }
+                    try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                        self.value1,
+                        self.value2
+                    ])
                 }
             }
             /// System prompt.
@@ -25157,11 +23841,11 @@ public enum Components {
             }
         }
         /// - Remark: Generated from `#/components/schemas/AnthropicBeta`.
-        @frozen public enum AnthropicBeta: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AnthropicBeta/case1`.
-            case case1(Swift.String)
-            /// - Remark: Generated from `#/components/schemas/AnthropicBeta/case2`.
-            @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
+        public struct AnthropicBeta: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AnthropicBeta/value1`.
+            public var value1: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AnthropicBeta/value2`.
+            @frozen public enum Value2Payload: String, Codable, Hashable, Sendable, CaseIterable {
                 case message_hyphen_batches_hyphen_2024_hyphen_09_hyphen_24 = "message-batches-2024-09-24"
                 case prompt_hyphen_caching_hyphen_2024_hyphen_07_hyphen_31 = "prompt-caching-2024-07-31"
                 case computer_hyphen_use_hyphen_2024_hyphen_10_hyphen_22 = "computer-use-2024-10-22"
@@ -25182,35 +23866,47 @@ public enum Components {
                 case model_hyphen_context_hyphen_window_hyphen_exceeded_hyphen_2025_hyphen_08_hyphen_26 = "model-context-window-exceeded-2025-08-26"
                 case skills_hyphen_2025_hyphen_10_hyphen_02 = "skills-2025-10-02"
             }
-            /// - Remark: Generated from `#/components/schemas/AnthropicBeta/case2`.
-            case case2(Components.Schemas.AnthropicBeta.Case2Payload)
+            /// - Remark: Generated from `#/components/schemas/AnthropicBeta/value2`.
+            public var value2: Components.Schemas.AnthropicBeta.Value2Payload?
+            /// Creates a new `AnthropicBeta`.
+            ///
+            /// - Parameters:
+            ///   - value1:
+            ///   - value2:
+            public init(
+                value1: Swift.String? = nil,
+                value2: Components.Schemas.AnthropicBeta.Value2Payload? = nil
+            ) {
+                self.value1 = value1
+                self.value2 = value2
+            }
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
                 do {
-                    self = .case1(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value1 = try decoder.decodeFromSingleValueContainer()
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case2(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value2 = try decoder.decodeFromSingleValueContainer()
                 } catch {
                     errors.append(error)
                 }
-                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                    [
+                        self.value1,
+                        self.value2
+                    ],
                     type: Self.self,
                     codingPath: decoder.codingPath,
                     errors: errors
                 )
             }
             public func encode(to encoder: any Encoder) throws {
-                switch self {
-                case let .case1(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case2(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                }
+                try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                    self.value1,
+                    self.value2
+                ])
             }
         }
         /// Configuration for enabling Claude's extended thinking.
@@ -25811,388 +24507,318 @@ public enum Components {
         /// The model that will complete your prompt.\n\nSee [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
         ///
         /// - Remark: Generated from `#/components/schemas/Model`.
-        @frozen public enum Model: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/Model/case1`.
-            case case1(Swift.String)
+        public struct Model: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/Model/value1`.
+            public var value1: Swift.String?
             /// Premium model combining maximum intelligence with practical performance
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case2`.
-            @frozen public enum Case2Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_opus_hyphen_4_hyphen_5_hyphen_20251101 = "claude-opus-4-5-20251101"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value2`.
+            public var value2: OpenAPIRuntime.OpenAPIValueContainer?
             /// Premium model combining maximum intelligence with practical performance
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case2`.
-            case case2(Components.Schemas.Model.Case2Payload)
-            /// Premium model combining maximum intelligence with practical performance
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case3`.
-            @frozen public enum Case3Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_opus_hyphen_4_hyphen_5 = "claude-opus-4-5"
-            }
-            /// Premium model combining maximum intelligence with practical performance
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case3`.
-            case case3(Components.Schemas.Model.Case3Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value3`.
+            public var value3: OpenAPIRuntime.OpenAPIValueContainer?
             /// High-performance model with early extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case4`.
-            @frozen public enum Case4Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_7_hyphen_sonnet_hyphen_latest = "claude-3-7-sonnet-latest"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value4`.
+            public var value4: OpenAPIRuntime.OpenAPIValueContainer?
             /// High-performance model with early extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case4`.
-            case case4(Components.Schemas.Model.Case4Payload)
-            /// High-performance model with early extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case5`.
-            @frozen public enum Case5Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_7_hyphen_sonnet_hyphen_20250219 = "claude-3-7-sonnet-20250219"
-            }
-            /// High-performance model with early extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case5`.
-            case case5(Components.Schemas.Model.Case5Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value5`.
+            public var value5: OpenAPIRuntime.OpenAPIValueContainer?
             /// Fastest and most compact model for near-instant responsiveness
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case6`.
-            @frozen public enum Case6Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_5_hyphen_haiku_hyphen_latest = "claude-3-5-haiku-latest"
-            }
-            /// Fastest and most compact model for near-instant responsiveness
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case6`.
-            case case6(Components.Schemas.Model.Case6Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value6`.
+            public var value6: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our fastest model
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case7`.
-            @frozen public enum Case7Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_5_hyphen_haiku_hyphen_20241022 = "claude-3-5-haiku-20241022"
-            }
-            /// Our fastest model
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case7`.
-            case case7(Components.Schemas.Model.Case7Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value7`.
+            public var value7: OpenAPIRuntime.OpenAPIValueContainer?
             /// Hybrid model, capable of near-instant responses and extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case8`.
-            @frozen public enum Case8Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_haiku_hyphen_4_hyphen_5 = "claude-haiku-4-5"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value8`.
+            public var value8: OpenAPIRuntime.OpenAPIValueContainer?
             /// Hybrid model, capable of near-instant responses and extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case8`.
-            case case8(Components.Schemas.Model.Case8Payload)
-            /// Hybrid model, capable of near-instant responses and extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case9`.
-            @frozen public enum Case9Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_haiku_hyphen_4_hyphen_5_hyphen_20251001 = "claude-haiku-4-5-20251001"
-            }
-            /// Hybrid model, capable of near-instant responses and extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case9`.
-            case case9(Components.Schemas.Model.Case9Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value9`.
+            public var value9: OpenAPIRuntime.OpenAPIValueContainer?
             /// High-performance model with extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case10`.
-            @frozen public enum Case10Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_sonnet_hyphen_4_hyphen_20250514 = "claude-sonnet-4-20250514"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value10`.
+            public var value10: OpenAPIRuntime.OpenAPIValueContainer?
             /// High-performance model with extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case10`.
-            case case10(Components.Schemas.Model.Case10Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value11`.
+            public var value11: OpenAPIRuntime.OpenAPIValueContainer?
             /// High-performance model with extended thinking
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case11`.
-            @frozen public enum Case11Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_sonnet_hyphen_4_hyphen_0 = "claude-sonnet-4-0"
-            }
-            /// High-performance model with extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case11`.
-            case case11(Components.Schemas.Model.Case11Payload)
-            /// High-performance model with extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case12`.
-            @frozen public enum Case12Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_4_hyphen_sonnet_hyphen_20250514 = "claude-4-sonnet-20250514"
-            }
-            /// High-performance model with extended thinking
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case12`.
-            case case12(Components.Schemas.Model.Case12Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value12`.
+            public var value12: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our best model for real-world agents and coding
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case13`.
-            @frozen public enum Case13Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_sonnet_hyphen_4_hyphen_5 = "claude-sonnet-4-5"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value13`.
+            public var value13: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our best model for real-world agents and coding
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case13`.
-            case case13(Components.Schemas.Model.Case13Payload)
-            /// Our best model for real-world agents and coding
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case14`.
-            @frozen public enum Case14Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_sonnet_hyphen_4_hyphen_5_hyphen_20250929 = "claude-sonnet-4-5-20250929"
-            }
-            /// Our best model for real-world agents and coding
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case14`.
-            case case14(Components.Schemas.Model.Case14Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value14`.
+            public var value14: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our most capable model
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case15`.
-            @frozen public enum Case15Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_opus_hyphen_4_hyphen_0 = "claude-opus-4-0"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value15`.
+            public var value15: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our most capable model
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case15`.
-            case case15(Components.Schemas.Model.Case15Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value16`.
+            public var value16: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our most capable model
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case16`.
-            @frozen public enum Case16Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_opus_hyphen_4_hyphen_20250514 = "claude-opus-4-20250514"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value17`.
+            public var value17: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our most capable model
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case16`.
-            case case16(Components.Schemas.Model.Case16Payload)
-            /// Our most capable model
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case17`.
-            @frozen public enum Case17Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_4_hyphen_opus_hyphen_20250514 = "claude-4-opus-20250514"
-            }
-            /// Our most capable model
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case17`.
-            case case17(Components.Schemas.Model.Case17Payload)
-            /// Our most capable model
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case18`.
-            @frozen public enum Case18Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_opus_hyphen_4_hyphen_1_hyphen_20250805 = "claude-opus-4-1-20250805"
-            }
-            /// Our most capable model
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case18`.
-            case case18(Components.Schemas.Model.Case18Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value18`.
+            public var value18: OpenAPIRuntime.OpenAPIValueContainer?
             /// Excels at writing and complex tasks
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case19`.
-            @frozen public enum Case19Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_opus_hyphen_latest = "claude-3-opus-latest"
-            }
+            /// - Remark: Generated from `#/components/schemas/Model/value19`.
+            public var value19: OpenAPIRuntime.OpenAPIValueContainer?
             /// Excels at writing and complex tasks
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case19`.
-            case case19(Components.Schemas.Model.Case19Payload)
-            /// Excels at writing and complex tasks
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case20`.
-            @frozen public enum Case20Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_opus_hyphen_20240229 = "claude-3-opus-20240229"
-            }
-            /// Excels at writing and complex tasks
-            ///
-            /// - Remark: Generated from `#/components/schemas/Model/case20`.
-            case case20(Components.Schemas.Model.Case20Payload)
+            /// - Remark: Generated from `#/components/schemas/Model/value20`.
+            public var value20: OpenAPIRuntime.OpenAPIValueContainer?
             /// Our previous most fast and cost-effective
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case21`.
-            @frozen public enum Case21Payload: String, Codable, Hashable, Sendable, CaseIterable {
-                case claude_hyphen_3_hyphen_haiku_hyphen_20240307 = "claude-3-haiku-20240307"
-            }
-            /// Our previous most fast and cost-effective
+            /// - Remark: Generated from `#/components/schemas/Model/value21`.
+            public var value21: OpenAPIRuntime.OpenAPIValueContainer?
+            /// Creates a new `Model`.
             ///
-            /// - Remark: Generated from `#/components/schemas/Model/case21`.
-            case case21(Components.Schemas.Model.Case21Payload)
+            /// - Parameters:
+            ///   - value1:
+            ///   - value2: Premium model combining maximum intelligence with practical performance
+            ///   - value3: Premium model combining maximum intelligence with practical performance
+            ///   - value4: High-performance model with early extended thinking
+            ///   - value5: High-performance model with early extended thinking
+            ///   - value6: Fastest and most compact model for near-instant responsiveness
+            ///   - value7: Our fastest model
+            ///   - value8: Hybrid model, capable of near-instant responses and extended thinking
+            ///   - value9: Hybrid model, capable of near-instant responses and extended thinking
+            ///   - value10: High-performance model with extended thinking
+            ///   - value11: High-performance model with extended thinking
+            ///   - value12: High-performance model with extended thinking
+            ///   - value13: Our best model for real-world agents and coding
+            ///   - value14: Our best model for real-world agents and coding
+            ///   - value15: Our most capable model
+            ///   - value16: Our most capable model
+            ///   - value17: Our most capable model
+            ///   - value18: Our most capable model
+            ///   - value19: Excels at writing and complex tasks
+            ///   - value20: Excels at writing and complex tasks
+            ///   - value21: Our previous most fast and cost-effective
+            public init(
+                value1: Swift.String? = nil,
+                value2: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value3: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value4: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value5: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value6: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value7: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value8: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value9: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value10: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value11: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value12: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value13: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value14: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value15: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value16: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value17: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value18: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value19: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value20: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                value21: OpenAPIRuntime.OpenAPIValueContainer? = nil
+            ) {
+                self.value1 = value1
+                self.value2 = value2
+                self.value3 = value3
+                self.value4 = value4
+                self.value5 = value5
+                self.value6 = value6
+                self.value7 = value7
+                self.value8 = value8
+                self.value9 = value9
+                self.value10 = value10
+                self.value11 = value11
+                self.value12 = value12
+                self.value13 = value13
+                self.value14 = value14
+                self.value15 = value15
+                self.value16 = value16
+                self.value17 = value17
+                self.value18 = value18
+                self.value19 = value19
+                self.value20 = value20
+                self.value21 = value21
+            }
             public init(from decoder: any Decoder) throws {
                 var errors: [any Error] = []
                 do {
-                    self = .case1(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value1 = try decoder.decodeFromSingleValueContainer()
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case2(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value2 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case3(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value3 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case4(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value4 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case5(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value5 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case6(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value6 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case7(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value7 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case8(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value8 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case9(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value9 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case10(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value10 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case11(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value11 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case12(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value12 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case13(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value13 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case14(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value14 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case15(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value15 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case16(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value16 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case17(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value17 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case18(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value18 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case19(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value19 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case20(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value20 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
                 do {
-                    self = .case21(try decoder.decodeFromSingleValueContainer())
-                    return
+                    self.value21 = try .init(from: decoder)
                 } catch {
                     errors.append(error)
                 }
-                throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                    [
+                        self.value1,
+                        self.value2,
+                        self.value3,
+                        self.value4,
+                        self.value5,
+                        self.value6,
+                        self.value7,
+                        self.value8,
+                        self.value9,
+                        self.value10,
+                        self.value11,
+                        self.value12,
+                        self.value13,
+                        self.value14,
+                        self.value15,
+                        self.value16,
+                        self.value17,
+                        self.value18,
+                        self.value19,
+                        self.value20,
+                        self.value21
+                    ],
                     type: Self.self,
                     codingPath: decoder.codingPath,
                     errors: errors
                 )
             }
             public func encode(to encoder: any Encoder) throws {
-                switch self {
-                case let .case1(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case2(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case3(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case4(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case5(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case6(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case7(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case8(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case9(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case10(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case11(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case12(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case13(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case14(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case15(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case16(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case17(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case18(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case19(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case20(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                case let .case21(value):
-                    try encoder.encodeToSingleValueContainer(value)
-                }
+                try encoder.encodeFirstNonNilValueToSingleValueContainer([
+                    self.value1
+                ])
+                try self.value2?.encode(to: encoder)
+                try self.value3?.encode(to: encoder)
+                try self.value4?.encode(to: encoder)
+                try self.value5?.encode(to: encoder)
+                try self.value6?.encode(to: encoder)
+                try self.value7?.encode(to: encoder)
+                try self.value8?.encode(to: encoder)
+                try self.value9?.encode(to: encoder)
+                try self.value10?.encode(to: encoder)
+                try self.value11?.encode(to: encoder)
+                try self.value12?.encode(to: encoder)
+                try self.value13?.encode(to: encoder)
+                try self.value14?.encode(to: encoder)
+                try self.value15?.encode(to: encoder)
+                try self.value16?.encode(to: encoder)
+                try self.value17?.encode(to: encoder)
+                try self.value18?.encode(to: encoder)
+                try self.value19?.encode(to: encoder)
+                try self.value20?.encode(to: encoder)
+                try self.value21?.encode(to: encoder)
             }
         }
         /// - Remark: Generated from `#/components/schemas/BetaMemoryTool_20250818_ViewCommand`.
@@ -30153,23 +28779,12 @@ public enum Operations {
                 }
             }
             public var headers: Operations.create_skill_v1_skills_post.Input.Headers
-            /// - Remark: Generated from `#/paths/v1/skills/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1/skills/POST/requestBody/content/multipart\/form-data`.
-                case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.Body_create_skill_v1_skills_post>)
-            }
-            public var body: Operations.create_skill_v1_skills_post.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - headers:
-            ///   - body:
-            public init(
-                headers: Operations.create_skill_v1_skills_post.Input.Headers = .init(),
-                body: Operations.create_skill_v1_skills_post.Input.Body
-            ) {
+            public init(headers: Operations.create_skill_v1_skills_post.Input.Headers = .init()) {
                 self.headers = headers
-                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
@@ -31035,26 +29650,17 @@ public enum Operations {
                 }
             }
             public var headers: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Headers
-            /// - Remark: Generated from `#/paths/v1/skills/{skill_id}/versions/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1/skills/{skill_id}/versions/POST/requestBody/content/multipart\/form-data`.
-                case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.Body_create_skill_version_v1_skills__skill_id__versions_post>)
-            }
-            public var body: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - headers:
-            ///   - body:
             public init(
                 path: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Path,
-                headers: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init(),
-                body: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Body
+                headers: Operations.create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init()
             ) {
                 self.path = path
                 self.headers = headers
-                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
@@ -35145,23 +33751,12 @@ public enum Operations {
                 }
             }
             public var headers: Operations.beta_create_skill_v1_skills_post.Input.Headers
-            /// - Remark: Generated from `#/paths/v1/skills?beta=true/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1/skills?beta=true/POST/requestBody/content/multipart\/form-data`.
-                case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.BetaBody_create_skill_v1_skills_post>)
-            }
-            public var body: Operations.beta_create_skill_v1_skills_post.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - headers:
-            ///   - body:
-            public init(
-                headers: Operations.beta_create_skill_v1_skills_post.Input.Headers = .init(),
-                body: Operations.beta_create_skill_v1_skills_post.Input.Body
-            ) {
+            public init(headers: Operations.beta_create_skill_v1_skills_post.Input.Headers = .init()) {
                 self.headers = headers
-                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {
@@ -36027,26 +34622,17 @@ public enum Operations {
                 }
             }
             public var headers: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Headers
-            /// - Remark: Generated from `#/paths/v1/skills/{skill_id}/versions?beta=true/POST/requestBody`.
-            @frozen public enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/paths/v1/skills/{skill_id}/versions?beta=true/POST/requestBody/content/multipart\/form-data`.
-                case multipartForm(OpenAPIRuntime.MultipartBody<Components.Schemas.BetaBody_create_skill_version_v1_skills__skill_id__versions_post>)
-            }
-            public var body: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Body
             /// Creates a new `Input`.
             ///
             /// - Parameters:
             ///   - path:
             ///   - headers:
-            ///   - body:
             public init(
                 path: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Path,
-                headers: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init(),
-                body: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Body
+                headers: Operations.beta_create_skill_version_v1_skills__skill_id__versions_post.Input.Headers = .init()
             ) {
                 self.path = path
                 self.headers = headers
-                self.body = body
             }
         }
         @frozen public enum Output: Sendable, Hashable {

@@ -12200,12 +12200,16 @@
           {
             "const": "claude-3-5-haiku-latest",
             "description": "Fastest and most compact model for near-instant responsiveness",
-            "x-stainless-nominal": false
+            "x-stainless-nominal": false,
+            "deprecated": true,
+            "x-stainless-deprecation-message": "Will reach end-of-life on February 19th, 2026. Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
           },
           {
             "const": "claude-3-5-haiku-20241022",
             "description": "Our fastest model",
-            "x-stainless-nominal": false
+            "x-stainless-nominal": false,
+            "deprecated": true,
+            "x-stainless-deprecation-message": "Will reach end-of-life on February 19th, 2026. Please migrate to a newer model. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information."
           },
           {
             "const": "claude-haiku-4-5",
