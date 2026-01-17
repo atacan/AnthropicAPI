@@ -112,4 +112,74 @@ struct AnthropicAPITests {
             throw NSError(domain: "AnthropicAPI", code: statusCode)
         }
     }
+
+    @Test func testStreamingChatCompletion() async throws {
+        let response = try await client.messages_post(
+            .init(
+                body: .json(
+                    .init(
+                        model: .init(value1: "claude-haiku-4-5"),
+                        messages: [
+                            .init(
+                                content: .init(value1: "Say hello in exactly 3 words."),
+                                role: .user
+                            )
+                        ],
+                        max_tokens: 100,
+                        stream: true
+                    )
+                )
+            )
+        )
+
+        switch response {
+        case .ok(let okResponse):
+            // Access rate limit headers
+            if let requestId = okResponse.headers.request_hyphen_id {
+                print("Request ID: \(requestId)")
+            }
+
+            // Get SSE stream with typed decoding
+            let stream = try okResponse.body.text_event_hyphen_stream
+                .asDecodedServerSentEventsWithJSONData(of: Components.Schemas.MessageStreamEvent.self)
+
+            var messageContent = ""
+
+            for try await event in stream {
+                guard let streamEvent = event.data else { continue }
+
+                switch streamEvent {
+                case .message_start(let messageStart):
+                    print("Message started: \(messageStart.message.id)")
+                case .content_block_start(let blockStart):
+                    print("Content block started: \(blockStart.index)")
+                case .content_block_delta(let delta):
+                    if case .text_delta(let textDelta) = delta.delta {
+                        messageContent += textDelta.text
+                        print(textDelta.text, terminator: "")
+                    }
+                case .content_block_stop:
+                    print("\n[Block stopped]")
+                case .message_delta(let messageDelta):
+                    print("Stop reason: \(messageDelta.delta.stop_reason.rawValue)")
+                case .message_stop:
+                    print("Message complete")
+                case .ping:
+                    print("[ping]")
+                }
+            }
+
+            print("\nFull response: \(messageContent)")
+            #expect(!messageContent.isEmpty)
+
+        case .clientError(let statusCode, let errorResponse):
+            let errorBody = try errorResponse.body.json
+            print("Client Error (\(statusCode)): \(errorBody._type)")
+            throw NSError(domain: "AnthropicAPI", code: statusCode)
+
+        case .undocumented(let statusCode, _):
+            print("Undocumented Error (\(statusCode))")
+            throw NSError(domain: "AnthropicAPI", code: statusCode)
+        }
+    }
 }

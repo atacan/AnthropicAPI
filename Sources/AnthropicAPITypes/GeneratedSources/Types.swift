@@ -6956,7 +6956,7 @@ public enum Components {
             /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMessage/stop_reason`.
-            public var stop_reason: Components.Schemas.BetaStopReason
+            public var stop_reason: Components.Schemas.BetaStopReason?
             /// Which custom stop sequence was generated, if any.
             ///
             /// This value will be a non-null string if one of your custom stop sequences was generated.
@@ -7006,7 +7006,7 @@ public enum Components {
                 role: Components.Schemas.BetaMessage.rolePayload,
                 content: [Components.Schemas.BetaContentBlock],
                 model: Components.Schemas.Model,
-                stop_reason: Components.Schemas.BetaStopReason,
+                stop_reason: Components.Schemas.BetaStopReason? = nil,
                 stop_sequence: Swift.String? = nil,
                 usage: Components.Schemas.BetaUsage,
                 context_management: Components.Schemas.BetaResponseContextManagement,
@@ -7480,6 +7480,8 @@ public enum Components {
             case message_start(Components.Schemas.BetaMessageStartEvent)
             /// - Remark: Generated from `#/components/schemas/BetaMessageStreamEvent/BetaMessageStopEvent`.
             case message_stop(Components.Schemas.BetaMessageStopEvent)
+            /// - Remark: Generated from `#/components/schemas/BetaMessageStreamEvent/BetaPingEvent`.
+            case ping(Components.Schemas.BetaPingEvent)
             public enum CodingKeys: String, CodingKey {
                 case _type = "type"
             }
@@ -7502,6 +7504,8 @@ public enum Components {
                     self = .message_start(try .init(from: decoder))
                 case "message_stop":
                     self = .message_stop(try .init(from: decoder))
+                case "ping":
+                    self = .ping(try .init(from: decoder))
                 default:
                     throw Swift.DecodingError.unknownOneOfDiscriminator(
                         discriminatorKey: CodingKeys._type,
@@ -7523,6 +7527,8 @@ public enum Components {
                 case let .message_start(value):
                     try value.encode(to: encoder)
                 case let .message_stop(value):
+                    try value.encode(to: encoder)
+                case let .ping(value):
                     try value.encode(to: encoder)
                 }
             }
@@ -18974,7 +18980,7 @@ public enum Components {
             /// In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
             ///
             /// - Remark: Generated from `#/components/schemas/Message/stop_reason`.
-            public var stop_reason: Components.Schemas.StopReason
+            public var stop_reason: Components.Schemas.StopReason?
             /// Which custom stop sequence was generated, if any.
             ///
             /// This value will be a non-null string if one of your custom stop sequences was generated.
@@ -19010,7 +19016,7 @@ public enum Components {
                 role: Components.Schemas.Message.rolePayload,
                 content: [Components.Schemas.ContentBlock],
                 model: Components.Schemas.Model,
-                stop_reason: Components.Schemas.StopReason,
+                stop_reason: Components.Schemas.StopReason? = nil,
                 stop_sequence: Swift.String? = nil,
                 usage: Components.Schemas.Usage
             ) {
@@ -19460,6 +19466,8 @@ public enum Components {
             case message_start(Components.Schemas.MessageStartEvent)
             /// - Remark: Generated from `#/components/schemas/MessageStreamEvent/MessageStopEvent`.
             case message_stop(Components.Schemas.MessageStopEvent)
+            /// - Remark: Generated from `#/components/schemas/MessageStreamEvent/PingEvent`.
+            case ping(Components.Schemas.PingEvent)
             public enum CodingKeys: String, CodingKey {
                 case _type = "type"
             }
@@ -19482,6 +19490,8 @@ public enum Components {
                     self = .message_start(try .init(from: decoder))
                 case "message_stop":
                     self = .message_stop(try .init(from: decoder))
+                case "ping":
+                    self = .ping(try .init(from: decoder))
                 default:
                     throw Swift.DecodingError.unknownOneOfDiscriminator(
                         discriminatorKey: CodingKeys._type,
@@ -19503,6 +19513,8 @@ public enum Components {
                 case let .message_start(value):
                     try value.encode(to: encoder)
                 case let .message_stop(value):
+                    try value.encode(to: encoder)
+                case let .ping(value):
                     try value.encode(to: encoder)
                 }
             }
@@ -25136,6 +25148,48 @@ public enum Components {
                 }
             }
         }
+        /// A ping event sent periodically during streaming to keep the connection alive.
+        ///
+        /// - Remark: Generated from `#/components/schemas/PingEvent`.
+        public struct PingEvent: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/PingEvent/type`.
+            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case ping = "ping"
+            }
+            /// - Remark: Generated from `#/components/schemas/PingEvent/type`.
+            public var _type: Components.Schemas.PingEvent._typePayload
+            /// Creates a new `PingEvent`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            public init(_type: Components.Schemas.PingEvent._typePayload) {
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+            }
+        }
+        /// A ping event sent periodically during streaming to keep the connection alive.
+        ///
+        /// - Remark: Generated from `#/components/schemas/BetaPingEvent`.
+        public struct BetaPingEvent: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/BetaPingEvent/type`.
+            @frozen public enum _typePayload: String, Codable, Hashable, Sendable, CaseIterable {
+                case ping = "ping"
+            }
+            /// - Remark: Generated from `#/components/schemas/BetaPingEvent/type`.
+            public var _type: Components.Schemas.BetaPingEvent._typePayload
+            /// Creates a new `BetaPingEvent`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            public init(_type: Components.Schemas.BetaPingEvent._typePayload) {
+                self._type = _type
+            }
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+            }
+        }
     }
     /// Types generated from the `#/components/parameters` section of the OpenAPI document.
     public enum Parameters {}
@@ -25206,6 +25260,82 @@ public enum Operations {
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-requests-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-requests-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-requests-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-input-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-input-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-input-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-output-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-output-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/anthropic-ratelimit-output-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/headers/request-id`.
+                    public var request_hyphen_id: Swift.String?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset:
+                    ///   - request_hyphen_id:
+                    public init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        request_hyphen_id: Swift.String? = nil
+                    ) {
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset
+                        self.request_hyphen_id = request_hyphen_id
+                    }
+                }
+                /// Received HTTP response headers
+                public var headers: Operations.messages_post.Output.Ok.Headers
                 /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/content/application\/json`.
@@ -25219,6 +25349,30 @@ public enum Operations {
                             switch self {
                             case let .json(body):
                                 return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "application/json",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/200/content/text\/event-stream`.
+                    case text_event_hyphen_stream(OpenAPIRuntime.HTTPBody)
+                    /// The associated value of the enum case if `self` is `.text_event_hyphen_stream`.
+                    ///
+                    /// - Throws: An error if `self` is not `.text_event_hyphen_stream`.
+                    /// - SeeAlso: `.text_event_hyphen_stream`.
+                    public var text_event_hyphen_stream: OpenAPIRuntime.HTTPBody {
+                        get throws {
+                            switch self {
+                            case let .text_event_hyphen_stream(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "text/event-stream",
+                                    body: self
+                                )
                             }
                         }
                     }
@@ -25228,12 +25382,17 @@ public enum Operations {
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.messages_post.Output.Ok.Body) {
+                public init(
+                    headers: Operations.messages_post.Output.Ok.Headers = .init(),
+                    body: Operations.messages_post.Output.Ok.Body
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
-            /// Message object.
+            /// Message object or SSE stream.
             ///
             /// - Remark: Generated from `#/paths//v1/messages/post(messages_post)/responses/200`.
             ///
@@ -25257,6 +25416,82 @@ public enum Operations {
                 }
             }
             public struct ClientError: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-requests-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-requests-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-requests-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-input-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-input-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-input-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-output-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-output-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/anthropic-ratelimit-output-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/headers/request-id`.
+                    public var request_hyphen_id: Swift.String?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset:
+                    ///   - request_hyphen_id:
+                    public init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        request_hyphen_id: Swift.String? = nil
+                    ) {
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset
+                        self.request_hyphen_id = request_hyphen_id
+                    }
+                }
+                /// Received HTTP response headers
+                public var headers: Operations.messages_post.Output.ClientError.Headers
                 /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/v1/messages/POST/responses/4XX/content/application\/json`.
@@ -25279,8 +25514,13 @@ public enum Operations {
                 /// Creates a new `ClientError`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.messages_post.Output.ClientError.Body) {
+                public init(
+                    headers: Operations.messages_post.Output.ClientError.Headers = .init(),
+                    body: Operations.messages_post.Output.ClientError.Body
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -25316,11 +25556,14 @@ public enum Operations {
         }
         @frozen public enum AcceptableContentType: AcceptableProtocol {
             case json
+            case text_event_hyphen_stream
             case other(Swift.String)
             public init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/event-stream":
+                    self = .text_event_hyphen_stream
                 default:
                     self = .other(rawValue)
                 }
@@ -25331,11 +25574,14 @@ public enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .text_event_hyphen_stream:
+                    return "text/event-stream"
                 }
             }
             public static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .text_event_hyphen_stream
                 ]
             }
         }
@@ -30315,6 +30561,82 @@ public enum Operations {
         }
         @frozen public enum Output: Sendable, Hashable {
             public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-requests-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-requests-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-requests-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-input-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-input-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-input-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-output-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-output-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/anthropic-ratelimit-output-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/headers/request-id`.
+                    public var request_hyphen_id: Swift.String?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset:
+                    ///   - request_hyphen_id:
+                    public init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        request_hyphen_id: Swift.String? = nil
+                    ) {
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset
+                        self.request_hyphen_id = request_hyphen_id
+                    }
+                }
+                /// Received HTTP response headers
+                public var headers: Operations.beta_messages_post.Output.Ok.Headers
                 /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/content/application\/json`.
@@ -30328,6 +30650,30 @@ public enum Operations {
                             switch self {
                             case let .json(body):
                                 return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "application/json",
+                                    body: self
+                                )
+                            }
+                        }
+                    }
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/200/content/text\/event-stream`.
+                    case text_event_hyphen_stream(OpenAPIRuntime.HTTPBody)
+                    /// The associated value of the enum case if `self` is `.text_event_hyphen_stream`.
+                    ///
+                    /// - Throws: An error if `self` is not `.text_event_hyphen_stream`.
+                    /// - SeeAlso: `.text_event_hyphen_stream`.
+                    public var text_event_hyphen_stream: OpenAPIRuntime.HTTPBody {
+                        get throws {
+                            switch self {
+                            case let .text_event_hyphen_stream(body):
+                                return body
+                            default:
+                                try throwUnexpectedResponseBody(
+                                    expectedContent: "text/event-stream",
+                                    body: self
+                                )
                             }
                         }
                     }
@@ -30337,12 +30683,17 @@ public enum Operations {
                 /// Creates a new `Ok`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.beta_messages_post.Output.Ok.Body) {
+                public init(
+                    headers: Operations.beta_messages_post.Output.Ok.Headers = .init(),
+                    body: Operations.beta_messages_post.Output.Ok.Body
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
-            /// Message object.
+            /// BetaMessage object or SSE stream.
             ///
             /// - Remark: Generated from `#/paths//v1/messages?beta=true/post(beta_messages_post)/responses/200`.
             ///
@@ -30366,6 +30717,82 @@ public enum Operations {
                 }
             }
             public struct ClientError: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-requests-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-requests-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-requests-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-input-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-input-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-input-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-output-tokens-limit`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-output-tokens-remaining`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/anthropic-ratelimit-output-tokens-reset`.
+                    public var anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date?
+                    /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/headers/request-id`.
+                    public var request_hyphen_id: Swift.String?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining:
+                    ///   - anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset:
+                    ///   - request_hyphen_id:
+                    public init(
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining: Swift.Int? = nil,
+                        anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset: Foundation.Date? = nil,
+                        request_hyphen_id: Swift.String? = nil
+                    ) {
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_requests_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_input_hyphen_tokens_hyphen_reset
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_limit
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_remaining
+                        self.anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset = anthropic_hyphen_ratelimit_hyphen_output_hyphen_tokens_hyphen_reset
+                        self.request_hyphen_id = request_hyphen_id
+                    }
+                }
+                /// Received HTTP response headers
+                public var headers: Operations.beta_messages_post.Output.ClientError.Headers
                 /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/v1/messages?beta=true/POST/responses/4XX/content/application\/json`.
@@ -30388,8 +30815,13 @@ public enum Operations {
                 /// Creates a new `ClientError`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.beta_messages_post.Output.ClientError.Body) {
+                public init(
+                    headers: Operations.beta_messages_post.Output.ClientError.Headers = .init(),
+                    body: Operations.beta_messages_post.Output.ClientError.Body
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -30425,11 +30857,14 @@ public enum Operations {
         }
         @frozen public enum AcceptableContentType: AcceptableProtocol {
             case json
+            case text_event_hyphen_stream
             case other(Swift.String)
             public init?(rawValue: Swift.String) {
                 switch rawValue.lowercased() {
                 case "application/json":
                     self = .json
+                case "text/event-stream":
+                    self = .text_event_hyphen_stream
                 default:
                     self = .other(rawValue)
                 }
@@ -30440,11 +30875,14 @@ public enum Operations {
                     return string
                 case .json:
                     return "application/json"
+                case .text_event_hyphen_stream:
+                    return "text/event-stream"
                 }
             }
             public static var allCases: [Self] {
                 [
-                    .json
+                    .json,
+                    .text_event_hyphen_stream
                 ]
             }
         }

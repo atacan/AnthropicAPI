@@ -25,11 +25,87 @@
         ],
         "responses": {
           "200": {
-            "description": "Message object.",
+            "description": "Message object or SSE stream.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Message"
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageStreamEvent"
+                }
+              }
+            },
+            "headers": {
+              "anthropic-ratelimit-requests-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "request-id": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -40,6 +116,77 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "anthropic-ratelimit-requests-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "request-id": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1989,11 +2136,87 @@
         ],
         "responses": {
           "200": {
-            "description": "Message object.",
+            "description": "BetaMessage object or SSE stream.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BetaMessage"
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/BetaMessageStreamEvent"
+                }
+              }
+            },
+            "headers": {
+              "anthropic-ratelimit-requests-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "request-id": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -2004,6 +2227,77 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BetaErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "anthropic-ratelimit-requests-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-requests-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-input-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "anthropic-ratelimit-output-tokens-reset": {
+                "schema": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "request-id": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -7168,7 +7462,6 @@
           "role",
           "content",
           "model",
-          "stop_reason",
           "usage",
           "context_management",
           "container"
@@ -7497,16 +7790,18 @@
       },
       "BetaMessageStreamEvent": {
         "discriminator": {
+          "propertyName": "type",
           "mapping": {
             "content_block_delta": "#/components/schemas/BetaContentBlockDeltaEvent",
             "content_block_start": "#/components/schemas/BetaContentBlockStartEvent",
             "content_block_stop": "#/components/schemas/BetaContentBlockStopEvent",
             "message_delta": "#/components/schemas/BetaMessageDeltaEvent",
             "message_start": "#/components/schemas/BetaMessageStartEvent",
-            "message_stop": "#/components/schemas/BetaMessageStopEvent"
-          },
-          "propertyName": "type"
+            "message_stop": "#/components/schemas/BetaMessageStopEvent",
+            "ping": "#/components/schemas/BetaPingEvent"
+          }
         },
+        "title": "MessageStreamEvent",
         "oneOf": [
           {
             "$ref": "#/components/schemas/BetaMessageStartEvent"
@@ -7525,9 +7820,11 @@
           },
           {
             "$ref": "#/components/schemas/BetaContentBlockStopEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BetaPingEvent"
           }
-        ],
-        "title": "MessageStreamEvent"
+        ]
       },
       "BetaMetadata": {
         "additionalProperties": false,
@@ -14220,7 +14517,6 @@
           "role",
           "content",
           "model",
-          "stop_reason",
           "usage"
         ]
       },
@@ -14552,15 +14848,22 @@
       },
       "MessageStreamEvent": {
         "discriminator": {
+          "propertyName": "type",
           "mapping": {
             "content_block_delta": "#/components/schemas/ContentBlockDeltaEvent",
             "content_block_start": "#/components/schemas/ContentBlockStartEvent",
             "content_block_stop": "#/components/schemas/ContentBlockStopEvent",
             "message_delta": "#/components/schemas/MessageDeltaEvent",
             "message_start": "#/components/schemas/MessageStartEvent",
-            "message_stop": "#/components/schemas/MessageStopEvent"
-          },
-          "propertyName": "type"
+            "message_stop": "#/components/schemas/MessageStopEvent",
+            "ping": "#/components/schemas/PingEvent"
+          }
+        },
+        "title": "MessageStreamEvent",
+        "x-stainless-naming": {
+          "go": {
+            "model_name": "MessageStreamEvent"
+          }
         },
         "oneOf": [
           {
@@ -14580,14 +14883,11 @@
           },
           {
             "$ref": "#/components/schemas/ContentBlockStopEvent"
+          },
+          {
+            "$ref": "#/components/schemas/PingEvent"
           }
-        ],
-        "title": "MessageStreamEvent",
-        "x-stainless-naming": {
-          "go": {
-            "model_name": "MessageStreamEvent"
-          }
-        }
+        ]
       },
       "Metadata": {
         "additionalProperties": false,
@@ -17927,6 +18227,34 @@
             "rename": "#/components/schemas/BetaMemoryTool_20250818_RenameCommand"
           }
         }
+      },
+      "PingEvent": {
+        "type": "object",
+        "title": "PingEvent",
+        "description": "A ping event sent periodically during streaming to keep the connection alive.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "ping"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "BetaPingEvent": {
+        "type": "object",
+        "title": "BetaPingEvent",
+        "description": "A ping event sent periodically during streaming to keep the connection alive.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "ping"
+          }
+        },
+        "required": [
+          "type"
+        ]
       }
     }
   },
