@@ -10,21 +10,106 @@ import UsefulThings
 @preconcurrency import struct Foundation.URL
 @preconcurrency import struct Foundation.Data
 @preconcurrency import struct Foundation.Date
+@preconcurrency import class Foundation.NSError
 #else
 import struct Foundation.URL
 import struct Foundation.Data
 import struct Foundation.Date
+import class Foundation.NSError
 #endif
 
 struct AnthropicAPITests {
-    // let client = {
-    //         let envFileUrl = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent(".env")
-    //         return try! createClient(apiKey: getEnvironmentVariable("API_KEY", from: envFileUrl)!)
-    // }()
+    let client = {
+        let envFileUrl = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent(".env")
+        let apiKey = getEnvironmentVariable("API_KEY", from: envFileUrl)!
+        let baseURL = if let BASE_URL = getEnvironmentVariable("BASE_URL", from: envFileUrl) {
+            URL(string: BASE_URL)
+        } else {
+            URL(string: "https://api.anthropic.com")
+        }
 
-    @Test func example() async throws {
-        // let response = try await client.<#method#>(
-        //
-        // )
+        return Client(
+            serverURL: baseURL!,
+            transport: AsyncHTTPClientTransport(),
+            middlewares: [
+                AuthenticationMiddleware(apiKey: apiKey)
+            ]
+        )
+    }()
+
+    @Test func testChatCompletion() async throws {
+        let response = try await client.messages_post(
+            .init(
+                body: .json(
+                    .init(
+                        model: .init(value1: "claude-haiku-4-5"),
+                        messages: [
+                            .init(
+                                content: .init(value1: "Hello, Claude! How are you?"),
+                                role: .user
+                            )
+                        ],
+                        max_tokens: 1024
+                    )
+                )
+            )
+        )
+
+        switch response {
+        case .ok(let okResponse):
+            let message = try okResponse.body.json
+            print("Message ID: \(message.id)")
+            print("Model: \(message.model.value1 ?? "unknown")")
+            print("Role: \(message.role)")
+            print("Stop Reason: \(message.stop_reason.rawValue)")
+
+            for content in message.content {
+                switch content {
+                case .text(let textBlock):
+                    print("Text: \(textBlock.text)")
+                case .tool_use(let toolUse):
+                    print("Tool Use: \(toolUse.name)")
+                case .thinking(let thinkingBlock):
+                    print("Thinking: \(thinkingBlock.thinking)")
+                case .redacted_thinking:
+                    print("Redacted Thinking")
+                case .server_tool_use:
+                    print("Server Tool Use")
+                case .web_search_tool_result:
+                    print("Web Search Result")
+                }
+            }
+
+        case .clientError(let statusCode, let errorResponse):
+            let errorBody = try errorResponse.body.json
+            print("Client Error (\(statusCode)): \(errorBody._type)")
+
+            // Extract message from the error enum
+            switch errorBody.error {
+            case .api_error(let error):
+                print("API Error: \(error.message)")
+            case .authentication_error(let error):
+                print("Authentication Error: \(error.message)")
+            case .billing_error(let error):
+                print("Billing Error: \(error.message)")
+            case .invalid_request_error(let error):
+                print("Invalid Request Error: \(error.message)")
+            case .not_found_error(let error):
+                print("Not Found Error: \(error.message)")
+            case .overloaded_error(let error):
+                print("Overloaded Error: \(error.message)")
+            case .permission_error(let error):
+                print("Permission Error: \(error.message)")
+            case .rate_limit_error(let error):
+                print("Rate Limit Error: \(error.message)")
+            case .timeout_error(let error):
+                print("Timeout Error: \(error.message)")
+            }
+            throw NSError(domain: "AnthropicAPI", code: statusCode)
+
+        case .undocumented(let statusCode, _):
+            print("Undocumented Error (\(statusCode))")
+            throw NSError(domain: "AnthropicAPI", code: statusCode)
+        }
     }
 }
