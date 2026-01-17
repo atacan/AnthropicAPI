@@ -12052,7 +12052,7 @@ public enum Components {
             /// Citation configuration for the document
             ///
             /// - Remark: Generated from `#/components/schemas/BetaResponseDocumentBlock/citations`.
-            public var citations: Components.Schemas.BetaResponseCitationsConfig
+            public var citations: Components.Schemas.BetaResponseCitationsConfig?
             /// - Remark: Generated from `#/components/schemas/BetaResponseDocumentBlock/source`.
             @frozen public enum sourcePayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/BetaResponseDocumentBlock/source/BetaBase64PDFSource`.
@@ -12110,7 +12110,7 @@ public enum Components {
             ///   - title: The title of the document
             ///   - _type:
             public init(
-                citations: Components.Schemas.BetaResponseCitationsConfig,
+                citations: Components.Schemas.BetaResponseCitationsConfig? = nil,
                 source: Components.Schemas.BetaResponseDocumentBlock.sourcePayload,
                 title: Swift.String,
                 _type: Components.Schemas.BetaResponseDocumentBlock._typePayload
@@ -12599,7 +12599,7 @@ public enum Components {
             /// The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaResponseTextBlock/citations`.
-            public var citations: Components.Schemas.BetaResponseTextBlock.citationsPayload
+            public var citations: Components.Schemas.BetaResponseTextBlock.citationsPayload?
             /// - Remark: Generated from `#/components/schemas/BetaResponseTextBlock/text`.
             public var text: Swift.String
             /// - Remark: Generated from `#/components/schemas/BetaResponseTextBlock/type`.
@@ -12615,7 +12615,7 @@ public enum Components {
             ///   - text:
             ///   - _type:
             public init(
-                citations: Components.Schemas.BetaResponseTextBlock.citationsPayload,
+                citations: Components.Schemas.BetaResponseTextBlock.citationsPayload? = nil,
                 text: Swift.String,
                 _type: Components.Schemas.BetaResponseTextBlock._typePayload
             ) {
@@ -21786,7 +21786,7 @@ public enum Components {
             /// The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
             ///
             /// - Remark: Generated from `#/components/schemas/ResponseTextBlock/citations`.
-            public var citations: Components.Schemas.ResponseTextBlock.citationsPayload
+            public var citations: Components.Schemas.ResponseTextBlock.citationsPayload?
             /// - Remark: Generated from `#/components/schemas/ResponseTextBlock/text`.
             public var text: Swift.String
             /// - Remark: Generated from `#/components/schemas/ResponseTextBlock/type`.
@@ -21802,7 +21802,7 @@ public enum Components {
             ///   - text:
             ///   - _type:
             public init(
-                citations: Components.Schemas.ResponseTextBlock.citationsPayload,
+                citations: Components.Schemas.ResponseTextBlock.citationsPayload? = nil,
                 text: Swift.String,
                 _type: Components.Schemas.ResponseTextBlock._typePayload
             ) {
