@@ -4120,6 +4120,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -4127,8 +4128,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "name": {
             "description": "Name of the tool.\n\nThis is how the tool will be called by the model and in `tool_use` blocks.",
@@ -4307,6 +4307,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -4314,8 +4315,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -4374,6 +4374,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -4381,8 +4382,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -4681,6 +4681,7 @@
             "title": "Exclude Tools"
           },
           "keep": {
+            "$ref": "#/components/schemas/BetaToolUsesKeep",
             "description": "Number of tool uses to retain in the conversation",
             "discriminator": {
               "mapping": {
@@ -4688,8 +4689,7 @@
               },
               "propertyName": "type"
             },
-            "title": "Keep",
-            "$ref": "#/components/schemas/BetaToolUsesKeep"
+            "title": "Keep"
           },
           "trigger": {
             "description": "Condition that triggers the context management strategy",
@@ -4749,6 +4749,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -4756,8 +4757,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -4806,6 +4806,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -4813,8 +4814,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -4863,6 +4863,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -4870,8 +4871,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -4950,6 +4950,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -4957,8 +4958,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -5037,6 +5037,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -5044,8 +5045,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -6948,6 +6948,7 @@
         "description": "Configuration for a group of tools from an MCP server.\n\nAllows configuring enabled status and defer_loading for all tools\nfrom an MCP server, with optional per-tool overrides.",
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -6955,8 +6956,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "configs": {
             "additionalProperties": {
@@ -7007,6 +7007,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -7014,8 +7015,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -7793,6 +7793,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -7800,8 +7801,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -7979,6 +7979,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -7986,8 +7987,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -8052,6 +8052,7 @@
         "description": "A content block that represents a file to be uploaded to the container\nFiles uploaded via this block will be available in the container's input directory.",
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8059,8 +8060,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "file_id": {
             "title": "File Id",
@@ -8189,6 +8189,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8196,8 +8197,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "$ref": "#/components/schemas/BetaRequestCitationsConfig"
@@ -8262,6 +8262,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8269,8 +8270,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "source": {
             "discriminator": {
@@ -8365,6 +8365,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8372,8 +8373,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -8419,6 +8419,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8426,8 +8427,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "id": {
             "pattern": "^[a-zA-Z0-9_-]+$",
@@ -8538,6 +8538,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8545,8 +8546,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "$ref": "#/components/schemas/BetaRequestCitationsConfig"
@@ -8636,6 +8636,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8643,8 +8644,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "caller": {
             "discriminator": {
@@ -8708,6 +8708,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8715,8 +8716,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "items": {
@@ -8837,6 +8837,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8844,8 +8845,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -8986,6 +8986,7 @@
         "description": "Tool reference block that can be included in tool_result content.",
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -8993,8 +8994,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "tool_name": {
             "maxLength": 64,
@@ -9022,6 +9022,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -9029,8 +9030,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -9113,6 +9113,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -9120,8 +9121,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -9205,6 +9205,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -9212,8 +9213,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "caller": {
             "discriminator": {
@@ -9302,6 +9302,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -9309,8 +9310,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -9446,6 +9446,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -9453,8 +9454,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -10022,14 +10022,13 @@
             ]
           }
         },
+        "title": "ResponseDocumentBlock",
+        "type": "object",
         "required": [
-          "citations",
           "source",
           "title",
           "type"
-        ],
-        "title": "ResponseDocumentBlock",
-        "type": "object"
+        ]
       },
       "BetaResponseMCPToolResultBlock": {
         "properties": {
@@ -10354,13 +10353,12 @@
             ]
           }
         },
+        "title": "ResponseTextBlock",
+        "type": "object",
         "required": [
-          "citations",
           "text",
           "type"
-        ],
-        "title": "ResponseTextBlock",
-        "type": "object"
+        ]
       },
       "BetaResponseTextEditorCodeExecutionCreateResultBlock": {
         "properties": {
@@ -11253,6 +11251,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11260,8 +11259,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -11320,6 +11318,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11327,8 +11326,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -11387,6 +11385,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11394,8 +11393,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -11454,6 +11452,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11461,8 +11460,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -11648,6 +11646,7 @@
             ]
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11655,8 +11654,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "strict": {
             "title": "Strict",
@@ -11805,6 +11803,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11812,8 +11811,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -11863,6 +11861,7 @@
             "type": "array"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -11870,8 +11869,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -12185,6 +12183,7 @@
             "title": "Blocked Domains"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -12192,8 +12191,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "$ref": "#/components/schemas/BetaRequestCitationsConfig",
@@ -12285,6 +12283,7 @@
             "title": "Blocked Domains"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/BetaCacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/BetaCacheControlEphemeral"
@@ -12292,8 +12291,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/BetaCacheControlEphemeral"
+            "title": "Cache Control"
           },
           "defer_loading": {
             "description": "If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.",
@@ -14947,6 +14945,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -14954,8 +14953,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "$ref": "#/components/schemas/RequestCitationsConfig"
@@ -15016,6 +15014,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15023,8 +15022,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "source": {
             "discriminator": {
@@ -15131,6 +15129,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15138,8 +15137,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "$ref": "#/components/schemas/RequestCitationsConfig"
@@ -15229,6 +15227,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15236,8 +15235,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "id": {
             "pattern": "^srvtoolu_[a-zA-Z0-9_]+$",
@@ -15277,6 +15275,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15284,8 +15283,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "citations": {
             "items": {
@@ -15371,6 +15369,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15378,8 +15377,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -15458,6 +15456,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15465,8 +15464,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "id": {
             "pattern": "^[a-zA-Z0-9_-]+$",
@@ -15582,6 +15580,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -15589,8 +15588,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "content": {
             "anyOf": [
@@ -15960,13 +15958,12 @@
             ]
           }
         },
+        "title": "ResponseTextBlock",
+        "type": "object",
         "required": [
-          "citations",
           "text",
           "type"
-        ],
-        "title": "ResponseTextBlock",
-        "type": "object"
+        ]
       },
       "ResponseThinkingBlock": {
         "properties": {
@@ -16399,6 +16396,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -16406,8 +16404,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "name": {
             "description": "Name of the tool.\n\nThis is how the tool will be called by the model and in `tool_use` blocks.",
@@ -16436,6 +16433,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -16443,8 +16441,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "name": {
             "description": "Name of the tool.\n\nThis is how the tool will be called by the model and in `tool_use` blocks.",
@@ -16473,6 +16470,7 @@
         "additionalProperties": false,
         "properties": {
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -16480,8 +16478,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "max_characters": {
             "minimum": 1,
@@ -16628,6 +16625,7 @@
             ]
           },
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -16635,8 +16633,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           }
         },
         "required": [
@@ -16949,6 +16946,7 @@
             "title": "Blocked Domains"
           },
           "cache_control": {
+            "$ref": "#/components/schemas/CacheControlEphemeral",
             "discriminator": {
               "mapping": {
                 "ephemeral": "#/components/schemas/CacheControlEphemeral"
@@ -16956,8 +16954,7 @@
               "propertyName": "type"
             },
             "description": "Create a cache control breakpoint at this content block.",
-            "title": "Cache Control",
-            "$ref": "#/components/schemas/CacheControlEphemeral"
+            "title": "Cache Control"
           },
           "max_uses": {
             "exclusiveMinimum": 0,

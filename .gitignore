@@ -37,3 +37,4 @@ venv/
 *.tmp
 *~
 .claude-trace/
+.claude/settings.local.json

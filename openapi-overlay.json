@@ -5,5 +5,42 @@
     "title": "AnthropicAPI API Overlay",
     "version": "1.0.0"
   },
-  "actions": []
+  "actions": [
+    {
+      "target": "$.components.schemas.ResponseTextBlock.required",
+      "description": "Remove citations from ResponseTextBlock required array - API doesn't always return it",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.ResponseTextBlock",
+      "description": "Re-add required array without citations",
+      "update": {
+        "required": ["text", "type"]
+      }
+    },
+    {
+      "target": "$.components.schemas.BetaResponseTextBlock.required",
+      "description": "Remove citations from BetaResponseTextBlock required array - API doesn't always return it",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.BetaResponseTextBlock",
+      "description": "Re-add required array without citations",
+      "update": {
+        "required": ["text", "type"]
+      }
+    },
+    {
+      "target": "$.components.schemas.BetaResponseDocumentBlock.required",
+      "description": "Remove citations from BetaResponseDocumentBlock required array - API doesn't always return it",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.BetaResponseDocumentBlock",
+      "description": "Re-add required array without citations",
+      "update": {
+        "required": ["source", "title", "type"]
+      }
+    }
+  ]
 }
