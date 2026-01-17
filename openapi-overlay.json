@@ -1,0 +1,9 @@
+{
+  "_comment": "OpenAPI Overlay for AnthropicAPI. For syntax, see: https://github.com/OAI/Overlay-Specification",
+  "overlay": "1.0.0",
+  "info": {
+    "title": "AnthropicAPI API Overlay",
+    "version": "1.0.0"
+  },
+  "actions": []
+}

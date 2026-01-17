@@ -1,16 +1,16 @@
-.DS_Store
-/.build
-/.swiftpm
-/.devContainer
+# Swift Package Manager
+.build/
+.netrc
+.swiftpm/
 /Packages
-/*.xcodeproj
+DerivedData/
 xcuserdata/
-# /.vscode/*
-!/.vscode/hummingbird.code-snippets
-.env.*
+
+# Environment files (keep .env.example, ignore actual .env)
 .env
 **/*.env
 
+# Audio files
 *.m4a
 *.wav
 *.mp3
@@ -19,9 +19,21 @@ xcuserdata/
 *.avi
 *.mkv
 
-.claude-trace/
+# macOS
+.DS_Store
 
-# Scripts dependencies
-scripts/node_modules/
-scripts/package-lock.json
-scripts/test-output.yaml
+# IDE
+.vscode/
+.idea/
+
+# Python (if using the bootstrapper locally)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files
+*.swp
+*.tmp
+*~
+.claude-trace/

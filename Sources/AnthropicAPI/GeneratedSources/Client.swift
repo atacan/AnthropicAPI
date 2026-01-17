@@ -1930,59 +1930,7 @@ public struct Client: APIProtocol {
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
                 )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case let .multipartForm(value):
-                    body = try converter.setRequiredRequestBodyAsMultipart(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "multipart/form-data",
-                        allowsUnknownParts: true,
-                        requiredExactlyOncePartNames: [],
-                        requiredAtLeastOncePartNames: [],
-                        atMostOncePartNames: [
-                            "display_title"
-                        ],
-                        zeroOrMoreTimesPartNames: [
-                            "files"
-                        ],
-                        encoding: { part in
-                            switch part {
-                            case let .display_title(wrapped):
-                                var headerFields: HTTPTypes.HTTPFields = .init()
-                                let value = wrapped.payload
-                                let body = try converter.setRequiredRequestBodyAsBinary(
-                                    value.body,
-                                    headerFields: &headerFields,
-                                    contentType: "text/plain"
-                                )
-                                return .init(
-                                    name: "display_title",
-                                    filename: wrapped.filename,
-                                    headerFields: headerFields,
-                                    body: body
-                                )
-                            case let .files(wrapped):
-                                var headerFields: HTTPTypes.HTTPFields = .init()
-                                let value = wrapped.payload
-                                let body = try converter.setRequiredRequestBodyAsBinary(
-                                    value.body,
-                                    headerFields: &headerFields,
-                                    contentType: "text/plain"
-                                )
-                                return .init(
-                                    name: "files",
-                                    filename: wrapped.filename,
-                                    headerFields: headerFields,
-                                    body: body
-                                )
-                            case let .undocumented(value):
-                                return value
-                            }
-                        }
-                    )
-                }
-                return (request, body)
+                return (request, nil)
             },
             deserializer: { response, responseBody in
                 switch response.status.code {
@@ -2399,43 +2347,7 @@ public struct Client: APIProtocol {
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
                 )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case let .multipartForm(value):
-                    body = try converter.setRequiredRequestBodyAsMultipart(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "multipart/form-data",
-                        allowsUnknownParts: true,
-                        requiredExactlyOncePartNames: [],
-                        requiredAtLeastOncePartNames: [],
-                        atMostOncePartNames: [],
-                        zeroOrMoreTimesPartNames: [
-                            "files"
-                        ],
-                        encoding: { part in
-                            switch part {
-                            case let .files(wrapped):
-                                var headerFields: HTTPTypes.HTTPFields = .init()
-                                let value = wrapped.payload
-                                let body = try converter.setRequiredRequestBodyAsBinary(
-                                    value.body,
-                                    headerFields: &headerFields,
-                                    contentType: "text/plain"
-                                )
-                                return .init(
-                                    name: "files",
-                                    filename: wrapped.filename,
-                                    headerFields: headerFields,
-                                    body: body
-                                )
-                            case let .undocumented(value):
-                                return value
-                            }
-                        }
-                    )
-                }
-                return (request, body)
+                return (request, nil)
             },
             deserializer: { response, responseBody in
                 switch response.status.code {
@@ -4526,59 +4438,7 @@ public struct Client: APIProtocol {
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
                 )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case let .multipartForm(value):
-                    body = try converter.setRequiredRequestBodyAsMultipart(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "multipart/form-data",
-                        allowsUnknownParts: true,
-                        requiredExactlyOncePartNames: [],
-                        requiredAtLeastOncePartNames: [],
-                        atMostOncePartNames: [
-                            "display_title"
-                        ],
-                        zeroOrMoreTimesPartNames: [
-                            "files"
-                        ],
-                        encoding: { part in
-                            switch part {
-                            case let .display_title(wrapped):
-                                var headerFields: HTTPTypes.HTTPFields = .init()
-                                let value = wrapped.payload
-                                let body = try converter.setRequiredRequestBodyAsBinary(
-                                    value.body,
-                                    headerFields: &headerFields,
-                                    contentType: "text/plain"
-                                )
-                                return .init(
-                                    name: "display_title",
-                                    filename: wrapped.filename,
-                                    headerFields: headerFields,
-                                    body: body
-                                )
-                            case let .files(wrapped):
-                                var headerFields: HTTPTypes.HTTPFields = .init()
-                                let value = wrapped.payload
-                                let body = try converter.setRequiredRequestBodyAsBinary(
-                                    value.body,
-                                    headerFields: &headerFields,
-                                    contentType: "text/plain"
-                                )
-                                return .init(
-                                    name: "files",
-                                    filename: wrapped.filename,
-                                    headerFields: headerFields,
-                                    body: body
-                                )
-                            case let .undocumented(value):
-                                return value
-                            }
-                        }
-                    )
-                }
-                return (request, body)
+                return (request, nil)
             },
             deserializer: { response, responseBody in
                 switch response.status.code {
@@ -4995,43 +4855,7 @@ public struct Client: APIProtocol {
                     in: &request.headerFields,
                     contentTypes: input.headers.accept
                 )
-                let body: OpenAPIRuntime.HTTPBody?
-                switch input.body {
-                case let .multipartForm(value):
-                    body = try converter.setRequiredRequestBodyAsMultipart(
-                        value,
-                        headerFields: &request.headerFields,
-                        contentType: "multipart/form-data",
-                        allowsUnknownParts: true,
-                        requiredExactlyOncePartNames: [],
-                        requiredAtLeastOncePartNames: [],
-                        atMostOncePartNames: [],
-                        zeroOrMoreTimesPartNames: [
-                            "files"
-                        ],
-                        encoding: { part in
-                            switch part {
-                            case let .files(wrapped):
-                                var headerFields: HTTPTypes.HTTPFields = .init()
-                                let value = wrapped.payload
-                                let body = try converter.setRequiredRequestBodyAsBinary(
-                                    value.body,
-                                    headerFields: &headerFields,
-                                    contentType: "text/plain"
-                                )
-                                return .init(
-                                    name: "files",
-                                    filename: wrapped.filename,
-                                    headerFields: headerFields,
-                                    body: body
-                                )
-                            case let .undocumented(value):
-                                return value
-                            }
-                        }
-                    )
-                }
-                return (request, body)
+                return (request, nil)
             },
             deserializer: { response, responseBody in
                 switch response.status.code {
