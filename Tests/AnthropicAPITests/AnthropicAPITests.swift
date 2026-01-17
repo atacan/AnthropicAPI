@@ -61,7 +61,7 @@ struct AnthropicAPITests {
             print("Message ID: \(message.id)")
             print("Model: \(message.model.value1 ?? "unknown")")
             print("Role: \(message.role)")
-            print("Stop Reason: \(message.stop_reason.rawValue)")
+            print("Stop Reason: \(message.stop_reason?.rawValue ?? "none")")
 
             for content in message.content {
                 switch content {
@@ -154,9 +154,18 @@ struct AnthropicAPITests {
                 case .content_block_start(let blockStart):
                     print("Content block started: \(blockStart.index)")
                 case .content_block_delta(let delta):
-                    if case .text_delta(let textDelta) = delta.delta {
+                    switch delta.delta {
+                    case .text_delta(let textDelta):
                         messageContent += textDelta.text
                         print(textDelta.text, terminator: "")
+                    case .input_json_delta(let jsonDelta):
+                        print("JSON delta: \(jsonDelta.partial_json)")
+                    case .thinking_delta(let thinkingDelta):
+                        print("Thinking: \(thinkingDelta.thinking)")
+                    case .signature_delta(let signatureDelta):
+                        print("Signature: \(signatureDelta.signature)")
+                    case .citations_delta(let citationsDelta):
+                        print("Citations: \(citationsDelta.citation)")
                     }
                 case .content_block_stop:
                     print("\n[Block stopped]")
