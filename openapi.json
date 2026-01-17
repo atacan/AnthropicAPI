@@ -7157,6 +7157,11 @@
             "description": "Information about the container used in this request.\n\nThis will be non-null if a container tool (e.g. code execution) was used."
           }
         },
+        "title": "Message",
+        "type": "object",
+        "x-stainless-python-custom-imports": [
+          "from .beta_content_block import BetaContentBlock as BetaContentBlock"
+        ],
         "required": [
           "id",
           "type",
@@ -7164,15 +7169,9 @@
           "content",
           "model",
           "stop_reason",
-          "stop_sequence",
           "usage",
           "context_management",
           "container"
-        ],
-        "title": "Message",
-        "type": "object",
-        "x-stainless-python-custom-imports": [
-          "from .beta_content_block import BetaContentBlock as BetaContentBlock"
         ]
       },
       "BetaMessageBatch": {
@@ -7364,13 +7363,12 @@
             "title": "Stop Sequence"
           }
         },
+        "title": "MessageDelta",
+        "type": "object",
         "required": [
           "container",
-          "stop_reason",
-          "stop_sequence"
-        ],
-        "title": "MessageDelta",
-        "type": "object"
+          "stop_reason"
+        ]
       },
       "BetaMessageDeltaEvent": {
         "properties": {
@@ -14213,6 +14211,11 @@
             ]
           }
         },
+        "title": "Message",
+        "type": "object",
+        "x-stainless-python-custom-imports": [
+          "from .content_block import ContentBlock as ContentBlock"
+        ],
         "required": [
           "id",
           "type",
@@ -14220,13 +14223,7 @@
           "content",
           "model",
           "stop_reason",
-          "stop_sequence",
           "usage"
-        ],
-        "title": "Message",
-        "type": "object",
-        "x-stainless-python-custom-imports": [
-          "from .content_block import ContentBlock as ContentBlock"
         ]
       },
       "MessageBatch": {
@@ -14414,12 +14411,11 @@
             "title": "Stop Sequence"
           }
         },
-        "required": [
-          "stop_reason",
-          "stop_sequence"
-        ],
         "title": "MessageDelta",
-        "type": "object"
+        "type": "object",
+        "required": [
+          "stop_reason"
+        ]
       },
       "MessageDeltaEvent": {
         "properties": {

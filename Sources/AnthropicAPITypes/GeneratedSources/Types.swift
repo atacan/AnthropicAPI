@@ -6962,7 +6962,7 @@ public enum Components {
             /// This value will be a non-null string if one of your custom stop sequences was generated.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMessage/stop_sequence`.
-            public var stop_sequence: Swift.String
+            public var stop_sequence: Swift.String?
             /// Billing and rate-limit usage.
             ///
             /// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
@@ -7007,7 +7007,7 @@ public enum Components {
                 content: [Components.Schemas.BetaContentBlock],
                 model: Components.Schemas.Model,
                 stop_reason: Components.Schemas.BetaStopReason,
-                stop_sequence: Swift.String,
+                stop_sequence: Swift.String? = nil,
                 usage: Components.Schemas.BetaUsage,
                 context_management: Components.Schemas.BetaResponseContextManagement,
                 container: Components.Schemas.BetaContainer
@@ -7296,7 +7296,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/BetaMessageDelta/stop_reason`.
             public var stop_reason: Components.Schemas.BetaStopReason
             /// - Remark: Generated from `#/components/schemas/BetaMessageDelta/stop_sequence`.
-            public var stop_sequence: Swift.String
+            public var stop_sequence: Swift.String?
             /// Creates a new `BetaMessageDelta`.
             ///
             /// - Parameters:
@@ -7306,7 +7306,7 @@ public enum Components {
             public init(
                 container: Components.Schemas.BetaContainer,
                 stop_reason: Components.Schemas.BetaStopReason,
-                stop_sequence: Swift.String
+                stop_sequence: Swift.String? = nil
             ) {
                 self.container = container
                 self.stop_reason = stop_reason
@@ -18980,7 +18980,7 @@ public enum Components {
             /// This value will be a non-null string if one of your custom stop sequences was generated.
             ///
             /// - Remark: Generated from `#/components/schemas/Message/stop_sequence`.
-            public var stop_sequence: Swift.String
+            public var stop_sequence: Swift.String?
             /// Billing and rate-limit usage.
             ///
             /// Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
@@ -19011,7 +19011,7 @@ public enum Components {
                 content: [Components.Schemas.ContentBlock],
                 model: Components.Schemas.Model,
                 stop_reason: Components.Schemas.StopReason,
-                stop_sequence: Swift.String,
+                stop_sequence: Swift.String? = nil,
                 usage: Components.Schemas.Usage
             ) {
                 self.id = id
@@ -19288,7 +19288,7 @@ public enum Components {
             /// - Remark: Generated from `#/components/schemas/MessageDelta/stop_reason`.
             public var stop_reason: Components.Schemas.StopReason
             /// - Remark: Generated from `#/components/schemas/MessageDelta/stop_sequence`.
-            public var stop_sequence: Swift.String
+            public var stop_sequence: Swift.String?
             /// Creates a new `MessageDelta`.
             ///
             /// - Parameters:
@@ -19296,7 +19296,7 @@ public enum Components {
             ///   - stop_sequence:
             public init(
                 stop_reason: Components.Schemas.StopReason,
-                stop_sequence: Swift.String
+                stop_sequence: Swift.String? = nil
             ) {
                 self.stop_reason = stop_reason
                 self.stop_sequence = stop_sequence
