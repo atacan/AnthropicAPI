@@ -6,4 +6,77 @@
 
 import OpenAPIRuntime
 
-// Add your custom type extensions here
+// MARK: - Model Enum
+
+/// Claude model identifiers for the Anthropic API.
+///
+/// Use these instead of raw strings when specifying models in API requests.
+/// Models are organized into current (recommended) and legacy versions.
+public enum Model: String, Sendable, Codable, CaseIterable {
+    // MARK: - Current Models (Recommended)
+
+    /// Claude Opus 4.5 - Premium model combining maximum intelligence with practical performance.
+    /// Context: 200K tokens, Max output: 64K tokens
+    case opus4_5 = "claude-opus-4-5-20251101"
+
+    /// Claude Sonnet 4.5 - Smart model for complex agents and coding.
+    /// Context: 200K tokens (1M with beta), Max output: 64K tokens
+    case sonnet4_5 = "claude-sonnet-4-5-20250929"
+
+    /// Claude Haiku 4.5 - Fastest model with near-frontier intelligence.
+    /// Context: 200K tokens, Max output: 64K tokens
+    case haiku4_5 = "claude-haiku-4-5-20251001"
+
+    // MARK: - Legacy Models
+
+    /// Claude Opus 4.1 - Legacy model, consider migrating to Opus 4.5.
+    /// Context: 200K tokens, Max output: 32K tokens
+    case opus4_1 = "claude-opus-4-1-20250805"
+
+    /// Claude Opus 4 - Legacy model, consider migrating to Opus 4.5.
+    /// Context: 200K tokens, Max output: 32K tokens
+    case opus4 = "claude-opus-4-20250514"
+
+    /// Claude Sonnet 4 - Legacy model, consider migrating to Sonnet 4.5.
+    /// Context: 200K tokens (1M with beta), Max output: 64K tokens
+    case sonnet4 = "claude-sonnet-4-20250514"
+
+    /// Claude Sonnet 3.7 - Legacy model, consider migrating to Sonnet 4.5.
+    /// Context: 200K tokens, Max output: 64K tokens (128K with beta)
+    case sonnet3_7 = "claude-3-7-sonnet-20250219"
+
+    /// Claude Haiku 3 - Legacy model, consider migrating to Haiku 4.5.
+    /// Context: 200K tokens, Max output: 4K tokens
+    case haiku3 = "claude-3-haiku-20240307"
+}
+
+// MARK: - Model Aliases
+
+extension Model {
+    /// Returns the alias version of the model ID (e.g., "claude-opus-4-5" instead of "claude-opus-4-5-20251101").
+    ///
+    /// Aliases automatically point to the most recent model snapshot.
+    /// - Note: Use specific model versions in production for consistent behavior.
+    public var alias: String? {
+        switch self {
+        case .opus4_5: return "claude-opus-4-5"
+        case .sonnet4_5: return "claude-sonnet-4-5"
+        case .haiku4_5: return "claude-haiku-4-5"
+        case .opus4_1: return "claude-opus-4-1"
+        case .opus4: return "claude-opus-4-0"
+        case .sonnet4: return "claude-sonnet-4-0"
+        case .sonnet3_7: return "claude-3-7-sonnet-latest"
+        case .haiku3: return nil  // No alias available
+        }
+    }
+
+    /// Current recommended models.
+    public static var current: [Model] {
+        [.opus4_5, .sonnet4_5, .haiku4_5]
+    }
+
+    /// Legacy models - consider migrating to current versions.
+    public static var legacy: [Model] {
+        [.opus4_1, .opus4, .sonnet4, .sonnet3_7, .haiku3]
+    }
+}
