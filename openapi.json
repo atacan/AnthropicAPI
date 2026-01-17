@@ -7448,15 +7448,14 @@
             "description": "The number of server tool requests."
           }
         },
+        "title": "MessageDeltaUsage",
+        "type": "object",
         "required": [
           "cache_creation_input_tokens",
           "cache_read_input_tokens",
           "input_tokens",
-          "output_tokens",
-          "server_tool_use"
-        ],
-        "title": "MessageDeltaUsage",
-        "type": "object"
+          "output_tokens"
+        ]
       },
       "BetaMessageStartEvent": {
         "properties": {
@@ -12059,17 +12058,16 @@
             "title": "Service Tier"
           }
         },
+        "title": "Usage",
+        "type": "object",
         "required": [
           "cache_creation",
           "cache_creation_input_tokens",
           "cache_read_input_tokens",
           "input_tokens",
           "output_tokens",
-          "server_tool_use",
           "service_tier"
-        ],
-        "title": "Usage",
-        "type": "object"
+        ]
       },
       "BetaUserLocation": {
         "additionalProperties": false,
@@ -14495,15 +14493,14 @@
             "description": "The number of server tool requests."
           }
         },
+        "title": "MessageDeltaUsage",
+        "type": "object",
         "required": [
           "cache_creation_input_tokens",
           "cache_read_input_tokens",
           "input_tokens",
-          "output_tokens",
-          "server_tool_use"
-        ],
-        "title": "MessageDeltaUsage",
-        "type": "object"
+          "output_tokens"
+        ]
       },
       "MessageStartEvent": {
         "properties": {
@@ -16834,17 +16831,16 @@
             "title": "Service Tier"
           }
         },
+        "title": "Usage",
+        "type": "object",
         "required": [
           "cache_creation",
           "cache_creation_input_tokens",
           "cache_read_input_tokens",
           "input_tokens",
           "output_tokens",
-          "server_tool_use",
           "service_tier"
-        ],
-        "title": "Usage",
-        "type": "object"
+        ]
       },
       "UserLocation": {
         "additionalProperties": false,

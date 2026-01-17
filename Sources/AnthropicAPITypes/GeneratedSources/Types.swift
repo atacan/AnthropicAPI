@@ -7390,7 +7390,7 @@ public enum Components {
             /// The number of server tool requests.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaMessageDeltaUsage/server_tool_use`.
-            public var server_tool_use: Components.Schemas.BetaServerToolUsage
+            public var server_tool_use: Components.Schemas.BetaServerToolUsage?
             /// Creates a new `BetaMessageDeltaUsage`.
             ///
             /// - Parameters:
@@ -7404,7 +7404,7 @@ public enum Components {
                 cache_read_input_tokens: Swift.Int,
                 input_tokens: Swift.Int,
                 output_tokens: Swift.Int,
-                server_tool_use: Components.Schemas.BetaServerToolUsage
+                server_tool_use: Components.Schemas.BetaServerToolUsage? = nil
             ) {
                 self.cache_creation_input_tokens = cache_creation_input_tokens
                 self.cache_read_input_tokens = cache_read_input_tokens
@@ -15386,7 +15386,7 @@ public enum Components {
             /// The number of server tool requests.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaUsage/server_tool_use`.
-            public var server_tool_use: Components.Schemas.BetaServerToolUsage
+            public var server_tool_use: Components.Schemas.BetaServerToolUsage?
             /// If the request used the priority, standard, or batch tier.
             ///
             /// - Remark: Generated from `#/components/schemas/BetaUsage/service_tier`.
@@ -15415,7 +15415,7 @@ public enum Components {
                 cache_read_input_tokens: Swift.Int,
                 input_tokens: Swift.Int,
                 output_tokens: Swift.Int,
-                server_tool_use: Components.Schemas.BetaServerToolUsage,
+                server_tool_use: Components.Schemas.BetaServerToolUsage? = nil,
                 service_tier: Components.Schemas.BetaUsage.service_tierPayload
             ) {
                 self.cache_creation = cache_creation
@@ -19370,7 +19370,7 @@ public enum Components {
             /// The number of server tool requests.
             ///
             /// - Remark: Generated from `#/components/schemas/MessageDeltaUsage/server_tool_use`.
-            public var server_tool_use: Components.Schemas.ServerToolUsage
+            public var server_tool_use: Components.Schemas.ServerToolUsage?
             /// Creates a new `MessageDeltaUsage`.
             ///
             /// - Parameters:
@@ -19384,7 +19384,7 @@ public enum Components {
                 cache_read_input_tokens: Swift.Int,
                 input_tokens: Swift.Int,
                 output_tokens: Swift.Int,
-                server_tool_use: Components.Schemas.ServerToolUsage
+                server_tool_use: Components.Schemas.ServerToolUsage? = nil
             ) {
                 self.cache_creation_input_tokens = cache_creation_input_tokens
                 self.cache_read_input_tokens = cache_read_input_tokens
@@ -23071,7 +23071,7 @@ public enum Components {
             /// The number of server tool requests.
             ///
             /// - Remark: Generated from `#/components/schemas/Usage/server_tool_use`.
-            public var server_tool_use: Components.Schemas.ServerToolUsage
+            public var server_tool_use: Components.Schemas.ServerToolUsage?
             /// If the request used the priority, standard, or batch tier.
             ///
             /// - Remark: Generated from `#/components/schemas/Usage/service_tier`.
@@ -23100,7 +23100,7 @@ public enum Components {
                 cache_read_input_tokens: Swift.Int,
                 input_tokens: Swift.Int,
                 output_tokens: Swift.Int,
-                server_tool_use: Components.Schemas.ServerToolUsage,
+                server_tool_use: Components.Schemas.ServerToolUsage? = nil,
                 service_tier: Components.Schemas.Usage.service_tierPayload
             ) {
                 self.cache_creation = cache_creation
