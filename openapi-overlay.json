@@ -89,6 +89,54 @@
       "update": {
         "required": ["container", "stop_reason"]
       }
+    },
+    {
+      "target": "$.components.schemas.Usage.required",
+      "description": "Remove server_tool_use from Usage required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.Usage",
+      "description": "Re-add required array without server_tool_use",
+      "update": {
+        "required": ["cache_creation", "cache_creation_input_tokens", "cache_read_input_tokens", "input_tokens", "output_tokens", "service_tier"]
+      }
+    },
+    {
+      "target": "$.components.schemas.BetaUsage.required",
+      "description": "Remove server_tool_use from BetaUsage required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.BetaUsage",
+      "description": "Re-add required array without server_tool_use",
+      "update": {
+        "required": ["cache_creation", "cache_creation_input_tokens", "cache_read_input_tokens", "input_tokens", "output_tokens", "service_tier"]
+      }
+    },
+    {
+      "target": "$.components.schemas.MessageDeltaUsage.required",
+      "description": "Remove server_tool_use from MessageDeltaUsage required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.MessageDeltaUsage",
+      "description": "Re-add required array without server_tool_use",
+      "update": {
+        "required": ["cache_creation_input_tokens", "cache_read_input_tokens", "input_tokens", "output_tokens"]
+      }
+    },
+    {
+      "target": "$.components.schemas.BetaMessageDeltaUsage.required",
+      "description": "Remove server_tool_use from BetaMessageDeltaUsage required array - API returns null",
+      "remove": true
+    },
+    {
+      "target": "$.components.schemas.BetaMessageDeltaUsage",
+      "description": "Re-add required array without server_tool_use",
+      "update": {
+        "required": ["cache_creation_input_tokens", "cache_read_input_tokens", "input_tokens", "output_tokens"]
+      }
     }
   ]
 }
