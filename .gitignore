@@ -8,7 +8,13 @@ xcuserdata/
 
 # Environment files (keep .env.example, ignore actual .env)
 .env
+.env.*
 **/*.env
+*.key
+*.pem
+*.p12
+credentials.json
+!.env.example
 
 # Audio files
 *.m4a
@@ -38,3 +44,6 @@ venv/
 *~
 .claude-trace/
 .claude/settings.local.json
+# Secret scanning reports
+gitleaks-report.json
+trufflehog-report.json
