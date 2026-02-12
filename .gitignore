@@ -1,8 +1,49 @@
-.DS_Store
-/.build
-/Packages
-xcuserdata/
-DerivedData/
-.swiftpm/configuration/registries.json
-.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+# Swift Package Manager
+.build/
 .netrc
+.swiftpm/
+/Packages
+DerivedData/
+xcuserdata/
+
+# Environment files (keep .env.example, ignore actual .env)
+.env
+.env.*
+**/*.env
+*.key
+*.pem
+*.p12
+credentials.json
+!.env.example
+
+# Audio files
+*.m4a
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Python (if using the bootstrapper locally)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files
+*.swp
+*.tmp
+*~
+.claude-trace/
+.claude/settings.local.json
+# Secret scanning reports
+gitleaks-report.json
+trufflehog-report.json
