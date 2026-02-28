@@ -22,7 +22,7 @@ repos:
       - id: trufflehog
         name: trufflehog (local)
         language: system
-        entry: trufflehog git file://. --since-commit HEAD --results=verified,unknown --exclude-paths=.trufflehog-exclude-paths.txt --fail
+        entry: bash -c 'git diff --staged | trufflehog stdin --results=verified,unknown --fail'
         stages: [pre-commit]
         pass_filenames: false
         always_run: true
